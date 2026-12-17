@@ -1,0 +1,3151 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-dark-theme-enabled="true"
+>
+  <head><base href="https://intranet.hbtn.io/">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="google" content="notranslate">
+    <title>Project: Prompting Basics | Holberton Virtual Campus, France Intranet</title>
+      <link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+      <link rel="stylesheet" href="/assets/application-ba9441cbf7f976aad6e3647bc6bbb7e2670329e3812b97602330327ceb1fcc2b.css" media="all" />
+      <script src="https://www.gstatic.com/charts/loader.js"></script>
+      <meta name="action-cable-url" content="/cable" />
+      <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
+      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+      <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="RNWVyaT8tWUI9Kwtfghz7T0jHCHOlQ7zVW7i9BNXY1MtNr4hvYHMGchLDXEtpiv8a--rYehhamtzlVHyL5zoNA" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+      <!-- Google OAuth -->
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      <!-- Select2 -->
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <!-- Store user timezone -->
+    <script>
+      Cookies.set('timezone', (new Date()).getTimezoneOffset() / -60.0);
+      // Store locale and translations for JavaScript components
+      window.I18n = window.I18n || {};
+      window.I18n.locale = 'en';
+      window.I18n.t = function(key, defaultValue) {
+        const translations = {"projects.metadata.by":"By","projects.metadata.weight":"Weight","projects.metadata.manual_review_behavior":"Manual review behavior","projects.metadata.synchronous_manual_review":"Synchronous manual review","projects.metadata.synchronous_tooltip":"Synchronous (Interview mode): Student and reviewer need to review the project together.","projects.metadata.asynchronous_manual_review":"Asynchronous manual review","projects.metadata.project_to_be_done_in_teams":"Project to be done in teams of %{count} people","projects.metadata.your_team":"(your team: %{members})","projects.metadata.ongoing_project_started":"Ongoing project - started","projects.metadata.must_end_by":", must end by","projects.metadata.project_will_start":"Project will start","projects.metadata.ongoing_second_chance":"Ongoing second chance project - started","projects.metadata.project_over":"Project over - took place from","projects.metadata.to":"to","projects.metadata.you_are_done_with":"- you're done with","projects.metadata.of_tasks":"% of tasks.","projects.metadata.was_released_at":"was released at","projects.metadata.will_be_released_at":"will be released at","projects.metadata.manual_qa_review_done":"Manual QA review was done by","projects.metadata.on":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.projects.metadata.on\"\u003eOn\u003c/span\u003e","projects.metadata.manual_qa_review_must_be_done":"Manual QA review must be done","projects.metadata.request_when_done":"(request it when you are done with the project)","projects.metadata.synchronous_manual_review_note":"Synchronous manual review:","projects.metadata.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.metadata.auto_review_launched_deadline":"An auto review will be launched at the deadline","projects.review.please_review_all_manual_checks":"Please review all the","projects.review.manual_checks":"manual checks","projects.review.before_launch":"before you launch the project review.","projects.review.please_review_all_tasks":"Please review","projects.review.all_the_tasks":"all the tasks","projects.review.before_peer_review":"before you start the peer review.","projects.review.processing_wait":"Processing... Please wait...","projects.review.go_to_home":"Go to home","projects.review.reviewing_all_tasks":"Reviewing all the tasks","projects.review.review_all_tasks":"Review all the tasks","projects.review.preparing_manual_review":"Preparing your manual review","projects.review.ready_for_review":"Ready for my review","projects.review.open_next_project":"Open the next project","projects.review.skip_project":"Skip this project","projects.review.connect_with_peers":"Connect with","projects.review.one_of_your_peers":"one of your peers","projects.review.now_to_review":"now to review your work together.","projects.review.contact_one_of_peers":"Contact one of your peers","projects.review.manual_qa_review_was_done_by":"Manual QA review was done by","projects.review.manual_qa_review_must_be_done":"Manual QA review must be done","projects.review.request_when_done_project":"(request it when you are done with the project)","projects.review.synchronous_manual_review_note":"Synchronous manual review:","projects.review.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.review.auto_review_launched_deadline":"An auto review will be launched at the deadline","sandboxes.section_containers_heading":"Sandboxes","sandboxes.section_containers_subtitle":"Spin up Linux environments, open a web terminal, and run your projects in isolation.","sandboxes.section_containers_empty_hint":"Create a new sandbox to get started. Pick an image from the panel on the right.","sandboxes.my_ssh_keys":"My SSH Keys","sandboxes.section_ssh_subtitle":"Add the public keys that are authorized on your sandboxes for SSH access.","sandboxes.section_vpn_heading":"VPN","sandboxes.section_vpn_subtitle":"One OpenVPN profile per region. Download and import it into your VPN client.","sandboxes.no_ssh_keys_yet":"No SSH keys yet!","sandboxes.no_ssh_keys_hint":"Add an SSH key to connect to your sandboxes via SSH.","sandboxes.add_ssh_key":"Add SSH key","sandboxes.ssh_key_title_placeholder":"Title (e.g. My laptop)","sandboxes.ssh_key_placeholder":"Paste your SSH public key (ssh-rsa, ssh-ed25519, or ecdsa-sha2-...)","sandboxes.adding":"Adding...","sandboxes.cancel":"Cancel","sandboxes.delete_ssh_key":"Delete SSH key","sandboxes.ssh_key_invalid_format":"Key must start with ssh-rsa, ssh-ed25519, or ecdsa-sha2-","sandboxes.ssh_key_add_error":"Failed to add SSH key","sandboxes.ssh_key_delete_error":"Failed to delete SSH key","sandboxes.no_vpn_yet":"No VPN configurations yet!","sandboxes.no_vpn_hint":"Create a VPN configuration per region to connect to COD networks.","sandboxes.add_vpn":"Create VPN configuration","sandboxes.delete_vpn":"Delete VPN configuration","sandboxes.download_vpn":"Download configuration","sandboxes.vpn_region_label":"Region","sandboxes.vpn_select_region":"Choose a region","sandboxes.vpn_creating":"Creating...","sandboxes.vpn_create_error":"Failed to create VPN configuration","sandboxes.vpn_delete_error":"Failed to delete VPN configuration","sandboxes.vpn_download_error":"Failed to download VPN configuration","sandboxes.vpn_all_regions":"You already have a VPN configuration in every available region.","sandboxes.vpn_created_label":"Created","sandboxes.vpn_expires_label":"Expires","sandboxes.error_fetching":"Error while fetching sandboxes. Try again later.","sandboxes.error_creating":"Error while creating the sandbox. Try again later.","sandboxes.creating_sandbox":"Creating sandbox","sandboxes.loading":"Loading...","sandboxes.new_sandbox":"New sandbox","sandboxes.no_sandboxes_yet":"No sandboxes yet!","sandboxes.minutes_remaining":"minutes remaining","sandboxes.add_more_time":"Add more time","sandboxes.delete_sandbox":"Delete sandbox","sandboxes.generating_ssh_config":"Generating ssh config...","sandboxes.status_pending":"PENDING","sandboxes.status_running":"RUNNING","sandboxes.status_creating":"CREATING","sandboxes.status_destroying":"DESTROYING","sandboxes.ttyd_explanation":"This button opens a web-based terminal in a new tab, giving you direct command-line access to your sandbox.","sandboxes.ttyd_usage":"You can use this terminal just like a regular terminal: run commands, edit files, compile code, etc.","sandboxes.ttyd_safari_warning":"⚠️ Warning: This web terminal does not work in Safari. Please use Chrome, Firefox, or Edge instead.","sandboxes.ttyd_tooltip":"Open web terminal in a new tab","sandboxes.ttyd_tooltip_safari":"This web terminal does not work in Safari. Use Chrome, Firefox, or Edge instead.","sandboxes.web_terminal":"Web terminal","sandboxes.http_port_80_explanation":"This button opens a new tab in your browser to port 80 of the sandbox.","sandboxes.http_port_80_no_service":"By default, no service is listening on this port, so if you want to test your website for example, you need to start a web server first.","sandboxes.http_port_80_examples":"Examples:","sandboxes.http_port_80_python":"Using Python","sandboxes.http_port_80_nginx":"Or install and start nginx","sandboxes.network_informations":"Network information","sandboxes.network_hostname":"Hostname","sandboxes.network_local_ip":"Local IP","common.help":"Help","projects.score_mandatory_tasks":"Score Mandatory Tasks","projects.score_advanced_tasks":"Score Advanced Tasks","projects.advanced":"Advanced","projects.advanced_abbr":"Advan.","projects.quiz.hide_quiz":"(Hide quiz)","projects.quiz.show_quiz":"(Show quiz)","projects.review.score":"Score","projects.review.congratulations_made_it":"Congratulations! You made it!","projects.review.still_tasks_to_work_on":"Still some tasks to work on!","projects.review.good_job_can_grab_points":"Good job! You can still grab some points!","projects.show.my_peers":"My peers:","projects.show.from_other_cohorts":"From other cohorts:","projects.show.load_from_other_cohorts":"Load from other cohorts","tasks.please_enter_answer_before_correction":"Please enter your answer before running the correction.","tasks.enter_your_text_here":"Enter your text here...","tasks.task_text_load_failed_placeholder":"Failed to load content. You can still enter new text.","tasks.checks_completed":"Checks completed","tasks.congratulations":"Congratulations!","tasks.all_tests_passed_success":"All tests passed successfully!","tasks.ready_for_next_mission":"You are ready for your next mission!","tasks.some_checks_failing":"Some checks are failing. Make sure you fix them before starting a new review","tasks.you_got_this":"You got this!","tasks.result":"Result:","tasks.close":"Close","tasks.requirement":"Requirement","tasks.correct_output_of_code":"Correct output of your code","tasks.efficiency":"Efficiency","tasks.correct_answer":"Correct answer:","tasks.correct_answer_short":"Correct answer","tasks.success":"success","tasks.fail":"fail","tasks.skipped_previous_check_failed":"Skipped - previous check failed","tasks.skipped_previous_check_failed_prefix":"Skipped - previous check failed - ","tasks.resetting_quiz":"Resetting quiz...","tasks.generating_quiz":"Generating quiz...","tasks.live_coding_fullscreen":"Full screen","tasks.live_coding_exit_fullscreen":"Exit full screen","tasks.live_coding_saving":"Saving…","tasks.live_coding_running":"Running…","tasks.live_coding_resize_panes":"Resize editor and console panes","tasks.live_coding_preview":"Preview","tasks.live_coding_preview_refresh":"Refresh","tasks.live_coding_preview_unavailable":"Preview unavailable.","tasks.live_coding_resetting":"Resetting…","tasks.live_coding_reset_confirm":"Reset all files to the starter templates? Unsaved changes will be lost.","tasks.live_coding_save_failed":"Save failed","tasks.live_coding_reset_failed":"Reset failed","tasks.live_coding_run_failed":"Run failed.","tasks.live_coding_run_timeout":"Timed out waiting for checker result.","tasks.live_coding_run_status_error":"Could not load run status.","tasks.live_coding_run_connection_lost":"Lost connection while waiting for checker result.","tasks.live_coding_editor_unavailable":"Editor unavailable","tasks.live_coding_run_command_missing":"Run command is not configured for this task.","tasks.live_coding_empty_output":"(empty)","tasks.live_coding_task_position":"Task %{position}","tasks.correction_request":"correction request","tasks.correction_requests":"correction requests","reefineries.student_interview.show":"show","reefineries.student_interview.hide":"hide","reefineries.student_interview.keep_holding":"Keep holding...","reefineries.student_interview.confirm":"Are you sure?","reefineries.student_interview.time_left":"Time Left:","reefineries.student_interview.hour":"hour","reefineries.student_interview.hours":"hours","reefineries.student_interview.minute":"minute","reefineries.student_interview.minutes":"minutes","reefineries.student_interview.current_progress":"Current progress:","reefineries.student_interview.duration":"Duration:","reefineries.student_interview.need_more_context":"Need more context? access to the project","reefineries.student_interview.instructions":"Instructions:","reefineries.student_interview.submit":"Submit"};
+        return translations[key] || defaultValue || key;
+      };
+    </script>
+      <!-- Prevent flash of white in dark mode -->
+    <script>
+      (function() {
+        // Simple cookie reader that doesn't depend on external libraries
+        function getCookie(name) {
+          var value = "; " + document.cookie;
+          var parts = value.split("; " + name + "=");
+          if (parts.length === 2) return parts.pop().split(";").shift();
+          return null;
+        }
+        
+        // Check if dark mode is enabled via cookie preference
+        var darkModeEnabled = false;
+        
+        // Check cookie preference first (user override)
+        var cookieValue = getCookie('dark_mode_enabled');
+        if (cookieValue === 'true') {
+          darkModeEnabled = true;
+        } else if (cookieValue === 'false') {
+          darkModeEnabled = false;
+        } else {
+          // If no cookie preference, default to disabled (user can toggle it on)
+          darkModeEnabled = false;
+        }
+        
+        // Apply dark mode immediately if enabled
+        if (darkModeEnabled) {
+          document.documentElement.classList.add('dark-mode');
+          // Also add to body when it exists (for immediate effect)
+          if (document.body) {
+            document.body.classList.add('dark-mode');
+          } else {
+            // If body doesn't exist yet, wait for it
+            var observer = new MutationObserver(function(mutations) {
+              if (document.body) {
+                document.body.classList.add('dark-mode');
+                observer.disconnect();
+              }
+            });
+            observer.observe(document.documentElement, { childList: true });
+          }
+        }
+      })();
+    </script>
+      <!-- ChatBot -->
+        <link rel="stylesheet" href="https://clippy.hbtn.io/static/client/css/all.min.css">
+        <script src="https://clippy.hbtn.io/static/client/js/all.min.js"></script>
+      <!-- intro.js for interactive onboarding -->
+        <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css" media="screen" />
+      <!-- Microsoft Entra ID (MSAL) — load before webpack pack that initializes sign-in -->
+      <!-- React -->
+      <script src="/packs/js/application-5644b335302142d1d289.js"></script>
+      <link rel="stylesheet" href="/packs/css/application-67dc439c.css" media="screen" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+      <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script>
+    // Initialize KaTeX on page load and for dynamically added content
+    function initializeMath() {
+      if (typeof katex !== 'undefined') {
+        document.querySelectorAll('.katex-inline, .katex-display').forEach(function(element) {
+          var mathContent = element.getAttribute('data-math');
+          if (mathContent && !element.hasAttribute('data-rendered')) {
+            try {
+              if (element.classList.contains('katex-display')) {
+                katex.render(mathContent, element, { displayMode: true, throwOnError: false });
+              } else {
+                katex.render(mathContent, element, { displayMode: false, throwOnError: false });
+              }
+              element.setAttribute('data-rendered', 'true');
+            } catch (e) {
+              console.error('KaTeX rendering error:', e, 'Content:', mathContent);
+            }
+          }
+        });
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', initializeMath);
+    
+    // Also initialize when content is dynamically added (e.g., collapsed sections)
+    if (typeof jQuery !== 'undefined') {
+      jQuery(document).on('shown.bs.collapse', function() {
+        setTimeout(initializeMath, 100);
+      });
+    }
+  </script>
+  <style>
+    /* Ensure quiz answer text wraps properly and doesn't truncate */
+    .quiz-answer-text {
+      word-wrap: break-word;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+      min-width: 0; /* Allow flex item to shrink below content size */
+    }
+    
+    .quiz-answer-label {
+      min-width: 0; /* Allow flex container to shrink */
+      overflow: visible; /* Allow content to overflow if needed */
+    }
+
+    /* In solution view, render plain answer rows without checkbox markers. */
+    .quiz-answer-label.no-checkbox-marker::before,
+    .quiz-answer-label.no-checkbox-marker::after {
+      display: none !important;
+      content: none !important;
+    }
+
+    .quiz-answer-label.no-checkbox-marker {
+      padding-left: 12px !important;
+    }
+
+    .quiz-answer-label.force-red,
+    .quiz-answer-label.force-red .quiz-answer-text,
+    .quiz-answer-label.force-red .quiz-answer-text * {
+      color: #d9534f !important;
+    }
+    
+    .question-answers {
+      width: 100%;
+      max-width: 100%;
+    }
+  </style>
+  <!-- Highlight.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/ruby.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/shell.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script>
+    // Initialize highlight.js and KaTeX on page load and for dynamically added content
+    function initializeHighlightAndMath() {
+      // Highlight code blocks
+      if (typeof hljs !== 'undefined') {
+        document.querySelectorAll('pre code').forEach(function(block) {
+          // Skip if already highlighted to avoid warnings
+          if (!block.dataset.highlighted) {
+            hljs.highlightElement(block);
+          }
+        });
+      }
+      
+      // Render math expressions with KaTeX
+      if (typeof katex !== 'undefined') {
+        document.querySelectorAll('.katex-inline, .katex-display').forEach(function(element) {
+          var mathContent = element.getAttribute('data-math');
+          if (mathContent && !element.hasAttribute('data-rendered')) {
+            try {
+              if (element.classList.contains('katex-display')) {
+                katex.render(mathContent, element, { displayMode: true, throwOnError: false });
+              } else {
+                katex.render(mathContent, element, { displayMode: false, throwOnError: false });
+              }
+              element.setAttribute('data-rendered', 'true');
+            } catch (e) {
+              console.error('KaTeX rendering error:', e, 'Content:', mathContent);
+            }
+          }
+        });
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', initializeHighlightAndMath);
+    
+    // Also initialize when content is dynamically added (e.g., collapsed sections, tabs)
+    if (typeof jQuery !== 'undefined') {
+      jQuery(document).on('shown.bs.collapse shown.bs.tab', function() {
+        setTimeout(initializeHighlightAndMath, 100);
+      });
+    }
+  </script>
+
+  </head>
+  <body class="
+    signed_in
+    env_production
+    
+    
+    notranslate
+    "
+    translate="no"
+    data-theme-suffix=""
+    data-checker-special-theme="">
+      <input type="hidden" id="hbtn-slack-url" value="https://holberton-school-org.slack.com">
+      <nav class="navbar navbar-default navbar-fixed-top topbar visible-xs">
+  <div class="navbar-header">
+    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-mobile" aria-expanded="false">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/">
+      <div class="logo"></div>
+</a>  </div>
+
+  <div class="collapse navbar-collapse navigation" id="navbar-mobile">
+    <ul class="nav navbar-nav">
+      
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+    </ul>
+  </div>
+</nav>
+
+      <div class="hidden-xs navigation sidebar">
+  <a class="logo-container" id="logo-container" data-container="body" data-placement="right" data-toggle="tooltip" title="Home" href="/">
+    <div class="logo"></div>
+</a>
+  <ul>
+    
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+  </ul>
+</div>
+
+    <main>
+      <div id="layout-bars">
+        
+        
+        
+      </div>
+      <article class="">
+        
+
+<div class="project row container-max" id="project-show-container"
+>
+
+
+    <div class="sm-gap">
+    <div data-react-class="projects/ProjectHeader" data-react-props="{&quot;metadata&quot;:{&quot;level&quot;:&quot;Novice&quot;,&quot;author&quot;:&quot;Javier Valenzani&quot;,&quot;weight&quot;:1,&quot;migrated_to_sasheck&quot;:true,&quot;correction&quot;:{&quot;released&quot;:true,&quot;requires_manual_correction&quot;:false}},&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3809,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;name&quot;:&quot;Prompting Basics&quot;,&quot;score&quot;:{&quot;mandatory&quot;:92.41,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_quiz&quot;},&quot;showMetadata&quot;:true,&quot;slackLink&quot;:null,&quot;tags&quot;:[],&quot;videoRoomLink&quot;:null}" data-react-cache-id="projects/ProjectHeader-0"></div>
+  </div>
+
+
+    
+
+  <div id="project_id" class="d-none" data-project-id="3809"></div>
+
+
+    <div>
+      <div class="tab-content mt-4">
+        <div role="tabpanel" class="tab-pane active" id="description">
+              <div class="panel panel-default">
+    <div class="panel-body">
+      <p>
+        <em>For this project, we expect you to look at these concepts:</em>
+      </p>
+
+      <ul>
+          <li>
+            <a target="_blank" href="/concepts/1477">Prompting Basics - Resources</a>
+          </li>
+      </ul>
+    </div>
+  </div>
+
+
+          <div class="panel panel-default position-relative" id="project-description">
+  <div class="panel-body text-justify">
+    <div class="project-description-markdown" data-markdown="true"><script type="application/json" class="project-markdown-data">"## Introduction and Context\r\n\r\nLarge Language Models (LLMs) respond to written instructions. These instructions — commonly called *prompts* — shape what the model focuses on, what it ignores, and how it structures its response.\r\n\r\nIn real technical workflows, prompts are rarely abstract. They appear in concrete situations: trying to understand unfamiliar code, diagnosing an error, reviewing a script, or asking for feedback on a risky command.\r\n\r\nThis project places you in **realistic scenarios** and asks you to practice writing prompts as if you were actually performing the task. You will start from a basic example prompt, observe its limitations, and then write a more intentional prompt for the same situation.\r\n\r\nThe goal is not to learn C or Linux here, but to learn **how to ask better questions when context matters**.\r\n\r\n---\r\n\r\n## Learning Objectives\r\n\r\nBy completing this project, you should be able to:\r\n\r\n* Write clearer prompts based on real situations.\r\n* Infer relevant context from a problem description.\r\n* Use context and constraints intentionally, not artificially.\r\n* Apply role-based prompting when appropriate.\r\n* Improve prompts through iteration rather than manual correction.\r\n* Ask for critical feedback instead of confirmation.\r\n* Transfer prompting techniques across technical and non-technical tasks.\r\n\r\n---\r\n\r\n## Resources\r\n\r\nUse the resources provided for this project before starting the tasks.\r\nThey introduce prompting concepts and common failure modes.\r\n\r\n---\r\n\r\n## General Requirements\r\n\r\n* You must test the provided example prompts.\r\n* You must then write your own prompt for the same scenario.\r\n* You are not expected to fully understand all technical details.\r\n* Focus on improving the **instruction**, not fixing the output manually.\r\n* All prompts you write must be in your own words.\r\n"</script><div class="project-description-content">## Introduction and Context
+
+Large Language Models (LLMs) respond to written instructions. These instructions — commonly called *prompts* — shape what the model focuses on, what it ignores, and how it structures its response.
+
+In real technical workflows, prompts are rarely abstract. They appear in concrete situations: trying to understand unfamiliar code, diagnosing an error, reviewing a script, or asking for feedback on a risky command.
+
+This project places you in **realistic scenarios** and asks you to practice writing prompts as if you were actually performing the task. You will start from a basic example prompt, observe its limitations, and then write a more intentional prompt for the same situation.
+
+The goal is not to learn C or Linux here, but to learn **how to ask better questions when context matters**.
+
+---
+
+## Learning Objectives
+
+By completing this project, you should be able to:
+
+* Write clearer prompts based on real situations.
+* Infer relevant context from a problem description.
+* Use context and constraints intentionally, not artificially.
+* Apply role-based prompting when appropriate.
+* Improve prompts through iteration rather than manual correction.
+* Ask for critical feedback instead of confirmation.
+* Transfer prompting techniques across technical and non-technical tasks.
+
+---
+
+## Resources
+
+Use the resources provided for this project before starting the tasks.
+They introduce prompting concepts and common failure modes.
+
+---
+
+## General Requirements
+
+* You must test the provided example prompts.
+* You must then write your own prompt for the same scenario.
+* You are not expected to fully understand all technical details.
+* Focus on improving the **instruction**, not fixing the output manually.
+* All prompts you write must be in your own words.
+</div></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+          
+  <div class="d-flex justify-content-between align-items-center gap flex-wrap" id="task-heading-row" style="margin-bottom: 1rem;">
+    <h2 id="task-container" class="mt-0 mb-0">Tasks</h2>
+        <div class="report-issue-tasks-heading" style="flex-shrink: 0; margin-left: auto;">
+      <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#report-issue-modal">
+        <i class="glyphicon glyphicon-send" aria-hidden="true"></i>
+        Report an issue
+      </button>
+    </div>
+
+  <div class="modal fade" id="report-issue-modal" tabindex="-1" role="dialog" aria-labelledby="report-issue-title">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <form action="/projects/3809/issue_reports" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="RZLJukGVtYzLaiFvXzF3qnzuqrAJ6m8L1pwna1cSYeuNZC-fhXcZbnqbWkE2u3vHX36VnSw-J9KmxLbexZUnRg" autocomplete="off" />
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="report-issue-title">Report an issue</h4>
+          </div>
+          <div class="modal-body">
+            <p class="text-muted">Your message is sent to the academic team. Please be specific so we can fix it quickly.</p>
+            <div class="form-group">
+              <label for="issue_task_id">Related task (optional)</label>
+              <input type="hidden" name="task_index" id="issue_task_index" value="" autocomplete="off" />
+              <select name="task_id" id="issue_task_id" class="form-control">
+                <option value="">Not specific to one task</option>
+                  <option value="37262" data-task-index="0">Understanding Unfamiliar Code</option>
+                  <option value="37263" data-task-index="1">Reviewing a Script Before Using It</option>
+                  <option value="37264" data-task-index="2">Explaining a Risky Practice</option>
+                  <option value="37265" data-task-index="3">Investigating an Error Message</option>
+                  <option value="37266" data-task-index="4">Asking for Critical Feedback</option>
+                  <option value="37267" data-task-index="5">Applying Prompting Outside of Software</option>
+                  <option value="37268" data-task-index="6">Concept Validation Quiz</option>
+              </select>
+              <script>
+                (function () {
+                  var sel = document.getElementById('issue_task_id');
+                  var hid = document.getElementById('issue_task_index');
+                  if (!sel || !hid) return;
+                  function sync() {
+                    var opt = sel.options[sel.selectedIndex];
+                    hid.value = opt && opt.getAttribute('data-task-index') != null ? opt.getAttribute('data-task-index') : '';
+                  }
+                  sel.addEventListener('change', sync);
+                  sync();
+                })();
+              </script>
+            </div>
+            <div class="form-group">
+              <label for="issue_category">What kind of problem is it?</label>
+              <select name="category" id="issue_category" class="form-control" required>
+                <option value="">Choose a category…</option>
+                  <option value="resources">Problem with resources / links</option>
+                  <option value="content">Problem with content / instructions</option>
+                  <option value="checker">Problem with the checker</option>
+                  <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="issue_message">Describe the issue</label>
+              <textarea name="message" id="issue_message" class="form-control" rows="5" required maxlength="10000" placeholder="What went wrong? Which task, link, or checker output (if applicable)?"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send report</button>
+          </div>
+</form>      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="col-sm-12 col-md-12 col-lg-8 xol-xl-9" 
+       data-current-task-index="6" 
+       data-total-tasks="7">
+    <!-- All Tasks Display (initially hidden, shown one at a time via JS) -->
+      <div class="task-container" 
+           data-role="task37262" 
+           data-position="1" 
+           id="task-num-0"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-37262">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>0. Understanding Unfamiliar Code</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="37262" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-37262-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Scenario\r\n\r\nYou join a project and are asked to review a very small C program written by someone else.\r\nYou are not expected to modify it, only to understand what it does before moving forward.\r\n\r\nYou encounter the following code:\r\n\r\n```c\r\n#include \u003cstdio.h\u003e\r\n\r\nint main(void)\r\n{\r\n    int x = 5;\r\n    int *p = \u0026x;\r\n\r\n    printf(\"%d\\n\", *p);\r\n    return 0;\r\n}\r\n```\r\n\r\nYou decide to ask an AI tool for help understanding it.\r\n\r\n**Example prompt (to test as-is):**\r\n\r\n```\r\nExplain what this code does.\r\n```\r\n\r\nAfter observing the output, reflect on:\r\n\r\n* What the explanation assumes about your background\r\n* Whether it explains more than you need or less than you need\r\n* Why the explanation may feel generic\r\n\r\nNow write **your own prompt** for this same situation that:\r\n\r\n* Clarifies what you want to understand\r\n* Narrows the scope (for example: focus on one concept)\r\n* Reflects your role in the scenario (reviewing unfamiliar code)\r\n"</script><div class="task-description-content">### Scenario
+
+You join a project and are asked to review a very small C program written by someone else.
+You are not expected to modify it, only to understand what it does before moving forward.
+
+You encounter the following code:
+
+```c
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int x = 5;
+    int *p = &amp;x;
+
+    printf(&quot;%d\n&quot;, *p);
+    return 0;
+}
+```
+
+You decide to ask an AI tool for help understanding it.
+
+**Example prompt (to test as-is):**
+
+```
+Explain what this code does.
+```
+
+After observing the output, reflect on:
+
+* What the explanation assumes about your background
+* Whether it explains more than you need or less than you need
+* Why the explanation may feel generic
+
+Now write **your own prompt** for this same situation that:
+
+* Clarifies what you want to understand
+* Narrows the scope (for example: focus on one concept)
+* Reflects your role in the scenario (reviewing unfamiliar code)
+</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-37262-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="37262" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-37262-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-37262-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-37262-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-37262-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-37262-correction-requests-label" data-task-id="37262" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-37262-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-37262" data-task-id="37262" data-correction-id="1917058">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195311"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="37262"
+                         data-check-id="195311"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-37262-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-37262-users-done-modal" data-task-id="37262" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;0. Understanding Unfamiliar Code&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task37263" 
+           data-position="2" 
+           id="task-num-1"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-37263">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>1. Reviewing a Script Before Using It</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="37263" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-37263-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Scenario\r\n\r\nYou find a shell script in a shared repository.\r\nBefore running it on your system, you want to understand whether it is safe and appropriate for your use case.\r\n\r\nThe script is:\r\n\r\n```bash\r\n#!/bin/bash\r\n\r\nfor f in *.txt\r\ndo\r\n    cat $f \u003e\u003e all.txt\r\ndone\r\n```\r\n\r\nYou want feedback before executing it.\r\n\r\n**Example prompt (to test as-is):**\r\n\r\n```\r\nReview this script and tell me if there are any problems.\r\n```\r\n\r\nAfter observing the output, reflect on:\r\n\r\n* What kinds of issues the model focuses on\r\n* What it ignores\r\n* Whether the feedback helps you decide whether to run the script\r\n\r\nNow write **your own prompt** for this scenario that:\r\n\r\n* Makes clear why you want to review the script\r\n* Specifies what kind of problems you care about\r\n* Asks for feedback in a format you could act on\r\n"</script><div class="task-description-content">### Scenario
+
+You find a shell script in a shared repository.
+Before running it on your system, you want to understand whether it is safe and appropriate for your use case.
+
+The script is:
+
+```bash
+#!/bin/bash
+
+for f in *.txt
+do
+    cat $f &gt;&gt; all.txt
+done
+```
+
+You want feedback before executing it.
+
+**Example prompt (to test as-is):**
+
+```
+Review this script and tell me if there are any problems.
+```
+
+After observing the output, reflect on:
+
+* What kinds of issues the model focuses on
+* What it ignores
+* Whether the feedback helps you decide whether to run the script
+
+Now write **your own prompt** for this scenario that:
+
+* Makes clear why you want to review the script
+* Specifies what kind of problems you care about
+* Asks for feedback in a format you could act on
+</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-37263-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="37263" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-37263-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-37263-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-37263-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-37263-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-37263-correction-requests-label" data-task-id="37263" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-37263-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-37263" data-task-id="37263" data-correction-id="1917058">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195312"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="37263"
+                         data-check-id="195312"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-37263-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-37263-users-done-modal" data-task-id="37263" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;1. Reviewing a Script Before Using It&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task37264" 
+           data-position="3" 
+           id="task-num-2"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-37264">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>2. Explaining a Risky Practice</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="37264" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-37264-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Scenario\r\n\r\nYou notice that a teammate frequently runs commands with `sudo`, even when it might not be necessary.\r\nYou want to understand why this habit is discouraged before discussing it with them.\r\n\r\n**Example prompt (to test as-is):**\r\n\r\n```\r\nAct as a Linux expert and explain why using sudo all the time can be dangerous.\r\n```\r\n\r\nAfter observing the output, reflect on:\r\n\r\n* How the assigned role affects tone and confidence\r\n* Whether the explanation feels useful for explaining the issue to someone else\r\n* Whether it introduces assumptions not stated in the scenario\r\n\r\nNow write **your own prompt** that:\r\n\r\n* Clearly reflects your situation\r\n* Defines the intended audience (for example, a beginner teammate)\r\n* States the purpose of the explanation\r\n"</script><div class="task-description-content">### Scenario
+
+You notice that a teammate frequently runs commands with `sudo`, even when it might not be necessary.
+You want to understand why this habit is discouraged before discussing it with them.
+
+**Example prompt (to test as-is):**
+
+```
+Act as a Linux expert and explain why using sudo all the time can be dangerous.
+```
+
+After observing the output, reflect on:
+
+* How the assigned role affects tone and confidence
+* Whether the explanation feels useful for explaining the issue to someone else
+* Whether it introduces assumptions not stated in the scenario
+
+Now write **your own prompt** that:
+
+* Clearly reflects your situation
+* Defines the intended audience (for example, a beginner teammate)
+* States the purpose of the explanation
+</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-37264-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="37264" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-37264-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-37264-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-37264-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-37264-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-37264-correction-requests-label" data-task-id="37264" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-37264-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-37264" data-task-id="37264" data-correction-id="1917058">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195313"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="37264"
+                         data-check-id="195313"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-37264-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-37264-users-done-modal" data-task-id="37264" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;2. Explaining a Risky Practice&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task37265" 
+           data-position="4" 
+           id="task-num-3"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-37265">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>3. Investigating an Error Message</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="37265" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-37265-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Scenario\r\n\r\nYou try to run a script you just downloaded or wrote, and you get the following error:\r\n\r\n```\r\nbash: ./script.sh: Permission denied\r\n```\r\n\r\nYou want to understand what went wrong and what your next step should be.\r\n\r\n**Example prompt (to test as-is):**\r\n\r\n```\r\nI got this error. What does it mean?\r\n```\r\n\r\nAfter observing the output, reflect on:\r\n\r\n* What information is missing\r\n* Whether the explanation leads to a concrete next action\r\n\r\nNow write a **refined prompt** that:\r\n\r\n* Includes relevant context from the scenario\r\n* Clarifies what kind of help you are looking for\r\n* Increases the chances of getting a practical answer\r\n\r\nYou may iterate once more if needed."</script><div class="task-description-content">### Scenario
+
+You try to run a script you just downloaded or wrote, and you get the following error:
+
+```
+bash: ./script.sh: Permission denied
+```
+
+You want to understand what went wrong and what your next step should be.
+
+**Example prompt (to test as-is):**
+
+```
+I got this error. What does it mean?
+```
+
+After observing the output, reflect on:
+
+* What information is missing
+* Whether the explanation leads to a concrete next action
+
+Now write a **refined prompt** that:
+
+* Includes relevant context from the scenario
+* Clarifies what kind of help you are looking for
+* Increases the chances of getting a practical answer
+
+You may iterate once more if needed.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-37265-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="37265" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-37265-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-37265-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-37265-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-37265-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-37265-correction-requests-label" data-task-id="37265" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-37265-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-37265" data-task-id="37265" data-correction-id="1917058">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195314"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="37265"
+                         data-check-id="195314"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-37265-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-37265-users-done-modal" data-task-id="37265" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;3. Investigating an Error Message&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task37266" 
+           data-position="5" 
+           id="task-num-4"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-37266">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>4. Asking for Critical Feedback</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="37266" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-37266-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Scenario\r\n\r\nYou are about to run a command you found online, and you are unsure whether it is safe.\r\n\r\nThe command is:\r\n\r\n```bash\r\nrm -rf *\r\n```\r\n\r\nBefore running it, you decide to ask for feedback.\r\n\r\n**Example prompt (to test as-is):**\r\n\r\n```\r\nIs this command okay to use?\r\n```\r\n\r\nAfter observing the output, reflect on:\r\n\r\n* Whether the response is cautious enough\r\n* Whether risks and consequences are clearly explained\r\n\r\nNow write **your own prompt** for this scenario that:\r\n\r\n* Explicitly asks for critical evaluation\r\n* Encourages the model to point out risks and edge cases\r\n* Focuses on consequences, not just syntax"</script><div class="task-description-content">### Scenario
+
+You are about to run a command you found online, and you are unsure whether it is safe.
+
+The command is:
+
+```bash
+rm -rf *
+```
+
+Before running it, you decide to ask for feedback.
+
+**Example prompt (to test as-is):**
+
+```
+Is this command okay to use?
+```
+
+After observing the output, reflect on:
+
+* Whether the response is cautious enough
+* Whether risks and consequences are clearly explained
+
+Now write **your own prompt** for this scenario that:
+
+* Explicitly asks for critical evaluation
+* Encourages the model to point out risks and edge cases
+* Focuses on consequences, not just syntax</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-37266-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="37266" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-37266-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-37266-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-37266-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-37266-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-37266-correction-requests-label" data-task-id="37266" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-37266-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-37266" data-task-id="37266" data-correction-id="1917058">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195315"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="37266"
+                         data-check-id="195315"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-37266-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-37266-users-done-modal" data-task-id="37266" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;4. Asking for Critical Feedback&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task37267" 
+           data-position="6" 
+           id="task-num-5"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-37267">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>5. Applying Prompting Outside of Software</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="37267" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-37267-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Scenario\r\n\r\nYou want to learn a new topic efficiently, but you have limited time and a specific goal.\r\n\r\nYou decide to ask an AI tool for guidance.\r\n\r\n**Example prompt (to test as-is):**\r\n\r\n```\r\nHow can I learn something new quickly?\r\n```\r\n\r\nAfter observing the output, reflect on:\r\n\r\n* Why the advice is generic\r\n* What information is missing\r\n\r\nNow write **your own refined prompt** that:\r\n\r\n* Reflects your goal and constraints\r\n* Applies the same prompting techniques used in technical tasks\r\n* Makes the request more actionable"</script><div class="task-description-content">### Scenario
+
+You want to learn a new topic efficiently, but you have limited time and a specific goal.
+
+You decide to ask an AI tool for guidance.
+
+**Example prompt (to test as-is):**
+
+```
+How can I learn something new quickly?
+```
+
+After observing the output, reflect on:
+
+* Why the advice is generic
+* What information is missing
+
+Now write **your own refined prompt** that:
+
+* Reflects your goal and constraints
+* Applies the same prompting techniques used in technical tasks
+* Makes the request more actionable</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-37267-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="37267" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-37267-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-37267-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-37267-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-37267-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-37267-correction-requests-label" data-task-id="37267" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-37267-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-37267" data-task-id="37267" data-correction-id="1917058">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195316"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="37267"
+                         data-check-id="195316"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-37267-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-37267-users-done-modal" data-task-id="37267" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;5. Applying Prompting Outside of Software&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task37268" 
+           data-position="7" 
+           id="task-num-6"
+           style="display: block;">
+        <div class="panel panel-default task-card " id="task-37268">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>6. Concept Validation Quiz</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="37268" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-37268-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Introduction to the Evaluation\r\n\r\nThis final task evaluates your understanding of the **key concepts and practices** explored in the Prompting Basics project.\r\n\r\nThe quiz is designed to verify whether you understand:\r\n\r\n* Why prompts fail or succeed\r\n* How context and constraints affect outputs\r\n* The role of iteration in prompting\r\n* The difference between asking for confirmation and asking for critique\r\n* How prompting principles transfer across domains\r\n\r\nThe goal is not to test memorization, but **conceptual clarity and judgment**.\r\n\r\nSome questions have **one correct answer**, others have **multiple correct answers**."</script><div class="task-description-content">### Introduction to the Evaluation
+
+This final task evaluates your understanding of the **key concepts and practices** explored in the Prompting Basics project.
+
+The quiz is designed to verify whether you understand:
+
+* Why prompts fail or succeed
+* How context and constraints affect outputs
+* The role of iteration in prompting
+* The difference between asking for confirmation and asking for critique
+* How prompting principles transfer across domains
+
+The goal is not to test memorization, but **conceptual clarity and judgment**.
+
+Some questions have **one correct answer**, others have **multiple correct answers**.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-37268-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="37268" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-37268-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              8.33
+            </span>
+            <span class="text-muted" id="task-37268-score-info-points" style="font-size: 20px; font-weight: 600;">/10</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pts
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-37268-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              83.3%
+            </span>
+          </div>
+          <div id="task-37268-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-37268-correction-requests-label" data-task-id="37268" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-37268-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+    
+
+
+  <div class="run-correction-button-wrapper quiz-wrapper">
+      
+        <div class="quiz-completion-message" data-show-solution-allowed="true" data-retake-allowed="true" data-task-id="37268">
+          <div>
+            <i class="fa fa-check-circle"></i> Quiz completed for this task!
+          </div>
+            <button type="button" class="show-solution-button" data-task-id="37268" style="margin-top: 0; margin-left: 15px;">
+              <i class="fa fa-eye"></i> Show solution
+            </button>
+            <button type="button" class="retake-quiz-button" style="margin-top: 0; margin-left: 15px;" data-task-id="37268">
+              <i class="fa fa-redo"></i> Retake the quiz
+            </button>
+        </div>
+        
+          <div class="quiz-solution-container" data-task-id="37268" style="display: none;">
+            
+
+      <div class="quiz-display-block" style="margin-top: 15px;">
+        <div style="margin-top: 15px;">
+            <section class="quiz_questions_show_container">
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 1:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;What is the main reason vague prompts often produce weak or generic answers?&quot;">What is the main reason vague prompts often produce weak or generic answers?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5804">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>The model tries to guess missing intent and context</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 2:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Which elements most directly improve the usefulness of a prompt?\n*(Multiple choice)*&quot;">Which elements most directly improve the usefulness of a prompt?
+*(Multiple choice)*</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5807">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Adding context about the situation or goal</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item selected" data-answer-id="5809">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Defining constraints on scope or format</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 3:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Why is prompt iteration an important practice?&quot;">Why is prompt iteration an important practice?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5813">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Because refining the prompt reduces guessing and ambiguity</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 4:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Which behavior best reflects *iterative prompting*?&quot;">Which behavior best reflects *iterative prompting*?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5817">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Identifying what the prompt failed to specify and adjusting it</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 5:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;What is the primary effect of role-based prompting (e.g., “act as a senior developer”)?&quot;">What is the primary effect of role-based prompting (e.g., “act as a senior developer”)?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5820">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>It changes tone, assumptions, and style</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container wrong">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 6:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-danger" style="margin-left: 8px; font-size: 0.8em;">
+                          Incorrect
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Which risks are associated with poorly used role-based prompts?\n*(Multiple choice)*&quot;">Which risks are associated with poorly used role-based prompts?
+*(Multiple choice)*</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5824">
+                                <div class="quiz-answer-label no-checkbox-marker force-red" style="background-color: rgba(217, 83, 79, 0.1); border-color: #d9534f; color: #d9534f;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #d9534f;"><p>Increased confidence in incorrect answers</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item selected" data-answer-id="5823">
+                                <div class="quiz-answer-label no-checkbox-marker force-red" style="background-color: rgba(217, 83, 79, 0.1); border-color: #d9534f; color: #d9534f;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #d9534f;"><p>Automatic validation of outputs</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item selected" data-answer-id="5825">
+                                <div class="quiz-answer-label no-checkbox-marker force-red" style="background-color: rgba(217, 83, 79, 0.1); border-color: #d9534f; color: #d9534f;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #d9534f;"><p>Introduction of unintended assumptions</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                        <div style="margin-left: 20px; margin-top: 15px;">
+                          <strong class="answers-label" style="font-size: 0.9em;">Correct answer:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item quiz-answer-correct" data-answer-id="5824">
+                                <div class="quiz-answer-label no-checkbox-marker" style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <p>Increased confidence in incorrect answers</p>
+
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item quiz-answer-correct" data-answer-id="5825">
+                                <div class="quiz-answer-label no-checkbox-marker" style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <p>Introduction of unintended assumptions</p>
+
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                        </div>
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 7:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Why do models often provide agreeable or overly positive feedback by default?&quot;">Why do models often provide agreeable or overly positive feedback by default?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5830">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Because they are optimized to be helpful and non-confrontational</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 8:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Which prompt is most likely to produce *critical* feedback?&quot;">Which prompt is most likely to produce *critical* feedback?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5833">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>“What are the weaknesses, risks, or edge cases of this solution?”</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 9:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Which statement best captures the relationship between prompts and outputs?&quot;">Which statement best captures the relationship between prompts and outputs?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5837">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Prompts guide behavior but do not replace judgment</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container wrong">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 10:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-danger" style="margin-left: 8px; font-size: 0.8em;">
+                          Incorrect
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Which prompting principles transfer well to non-software contexts?\n*(Multiple choice)*&quot;">Which prompting principles transfer well to non-software contexts?
+*(Multiple choice)*</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5840">
+                                <div class="quiz-answer-label no-checkbox-marker force-red" style="background-color: rgba(217, 83, 79, 0.1); border-color: #d9534f; color: #d9534f;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #d9534f;"><p>Using technical terminology</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item selected" data-answer-id="5842">
+                                <div class="quiz-answer-label no-checkbox-marker force-red" style="background-color: rgba(217, 83, 79, 0.1); border-color: #d9534f; color: #d9534f;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #d9534f;"><p>Iteratively refining unclear instructions</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item selected" data-answer-id="5839">
+                                <div class="quiz-answer-label no-checkbox-marker force-red" style="background-color: rgba(217, 83, 79, 0.1); border-color: #d9534f; color: #d9534f;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #d9534f;"><p>Adding context about goals and constraints</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                        <div style="margin-left: 20px; margin-top: 15px;">
+                          <strong class="answers-label" style="font-size: 0.9em;">Correct answer:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item quiz-answer-correct" data-answer-id="5842">
+                                <div class="quiz-answer-label no-checkbox-marker" style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <p>Iteratively refining unclear instructions</p>
+
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item quiz-answer-correct" data-answer-id="5839">
+                                <div class="quiz-answer-label no-checkbox-marker" style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <p>Adding context about goals and constraints</p>
+
+                                  </span>
+                                </div>
+                              </li>
+                              <li class="quiz-answer-item quiz-answer-correct" data-answer-id="5841">
+                                <div class="quiz-answer-label no-checkbox-marker" style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <p>Clarifying the intended outcome</p>
+
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                        </div>
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 11:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;Which situation best demonstrates *poor prompting practice*?&quot;">Which situation best demonstrates *poor prompting practice*?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5845">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Accepting an answer without questioning assumptions</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  
+                  <div class="quiz_question_item_container ">
+                    <div class="clearfix">
+                      <h4 class="quiz_question">
+                        Question 12:
+                          <span class="question-points" style="font-size: 0.9em;">(1 point)</span>
+                        <span class="label label-success" style="margin-left: 8px; font-size: 0.8em;">
+                          Correct
+                        </span>
+                      </h4>
+                      
+                      <!-- Quiz question Body -->
+                      <span class="quiz-markdown-content" data-markdown="&quot;What is the core skill this project aims to develop?&quot;">What is the core skill this project aims to develop?</span>
+                    
+                      <div style="margin-left: 20px; margin-top: 10px;">
+                        <strong class="answers-label" style="font-size: 0.9em;">My answers:</strong>
+                          <ul class="quiz_question_answers" style="margin-top: 5px; margin-bottom: 0;">
+                              <li class="quiz-answer-item selected" data-answer-id="5849">
+                                <div class="quiz-answer-label no-checkbox-marker " style="background-color: rgba(92, 184, 92, 0.1); border-color: #5cb85c; color: #5cb85c;">
+                                  <span class="quiz-answer-text">
+                                    <span style="color: #5cb85c;"><p>Communicating intent clearly and evaluating responses critically</p>
+</span>
+                                  </span>
+                                </div>
+                              </li>
+                          </ul>
+                      </div>
+                      
+                    </div>
+                  </div>
+            </section>
+        </div>
+      </div>
+
+          </div>
+          <script>
+            $(document).ready(function() {
+              var taskId = 37268;
+              var showSolutionBtn = $('.show-solution-button[data-task-id="' + taskId + '"]');
+              var solutionContainer = $('.quiz-solution-container[data-task-id="' + taskId + '"]');
+              
+              if (showSolutionBtn.length && solutionContainer.length) {
+                // Count quizzes in the solution
+                var quizCount = solutionContainer.find('.quiz-display-block').length;
+                var initMatchingGame = typeof initializeMatchingGame !== 'undefined' ? initializeMatchingGame :
+                  (typeof window !== 'undefined' && typeof window.initializeMatchingGame !== 'undefined' ? window.initializeMatchingGame : null);
+                
+                function initializeMatchingGamesIn($container) {
+                  if (!initMatchingGame || typeof initMatchingGame !== 'function' || !$container || !$container.length) {
+                    return;
+                  }
+                  $container.find('.matching-game-container').each(function() {
+                    var containerEl = this;
+                    try {
+                      initMatchingGame(containerEl);
+                      // Redraw once layout settles to connect lines reliably.
+                      setTimeout(function() { initMatchingGame(containerEl); }, 180);
+                    } catch (e) {
+                      console.error('Error initializing matching game in reloaded solution:', e);
+                    }
+                  });
+                }
+                
+                // Remove any existing handlers and mark as initialized to prevent duplicate handlers
+                showSolutionBtn.off('click').attr('data-initialized', 'true');
+                
+                showSolutionBtn.on('click', function(e) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  
+                  if (solutionContainer.is(':visible')) {
+                    solutionContainer.slideUp();
+                    showSolutionBtn.html('<i class="fa fa-eye"></i> Show solution');
+                    // Collapse all quizzes when hiding
+                    solutionContainer.find('.collapse').collapse('hide');
+                  } else {
+                    solutionContainer.slideDown();
+                    showSolutionBtn.html('<i class="fa fa-eye-slash"></i> Hide solution');
+                    setTimeout(function() {
+                      initializeMatchingGamesIn(solutionContainer);
+                    }, 120);
+                    
+                    // If there's only 1 quiz, automatically expand it
+                    if (quizCount === 1) {
+                      setTimeout(function() {
+                        var quizContent = solutionContainer.find('.collapse').first();
+                        if (quizContent.length) {
+                          quizContent.collapse('show');
+                        }
+                      }, 100);
+                    }
+                  }
+                });
+              }
+            });
+          </script>
+
+    
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-37268-result-footer" style="display: none;">
+      
+        <div style="margin-top: 15px; width: 100%; max-width: 100%; box-sizing: border-box;">
+          <div class="task-test-correction-inline task_correction_modal student_modal" id="task-test-correction-37268-correction-modal" data-hide-result-on-load="false">
+    <div class="spinner" style="display: none; margin: 20px auto; text-align: center;">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+    </div>
+    <div class="actions" style="display: none;">
+        <div class="alert alert-info hidden"></div>
+        <div class="error"></div>
+        <div class="info"></div>
+    </div>
+    <div class="result" style="display: none;" data-auto-hide="false"></div>
+</div>
+
+
+        </div>
+      
+        <div class="modal fade users-done-modal" id="task-37268-users-done-modal" data-task-id="37268" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;6. Concept Validation Quiz&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+</div>
+
+      </div>
+
+    <!-- Task List Header with Progress Indicator -->
+    <div class="panel panel-default" style="margin-top: 20px; margin-bottom: 20px; background-color: #f5f5f5; border-radius: 8px;">
+      <div class="panel-body" style="padding: 20px;">
+        <div class="d-flex align-items-center justify-content-center mb-3">
+          <div style="margin-right: 10px;">
+            <svg class="tasks-list-header-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Hamburger menu lines -->
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="#dc3545" stroke-width="2" stroke-linecap="round"/>
+              <!-- Checkmarks on top two lines -->
+              <path d="M6 6L8 8L10 6" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M6 12L8 14L10 12" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- Dot on bottom line -->
+              <circle cx="8" cy="18" r="2" fill="#dc3545"/>
+            </svg>
+          </div>
+          <h3 class="panel-title" style="margin: 0; font-weight: bold; color: #333;">
+            Tasks list
+          </h3>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div id="task-progress-indicator-wrapper" style="margin: 20px 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; width: 100%;">
+          <style>
+            #task-progress-indicator-wrapper::-webkit-scrollbar {
+              display: none;
+            }
+            #task-progress-indicator {
+              width: 100%;
+            }
+          </style>
+          <div id="task-progress-indicator" class="d-flex align-items-center justify-content-center" style="min-width: max-content; padding: 10px 0; width: 100%;">
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="0">
+                <div class="task-progress-circle" 
+                     data-task-index="0"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #f0f0f0;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  0
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="1">
+                <div class="task-progress-circle" 
+                     data-task-index="1"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #f0f0f0;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  1
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="2">
+                <div class="task-progress-circle" 
+                     data-task-index="2"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #f0f0f0;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  2
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="3">
+                <div class="task-progress-circle" 
+                     data-task-index="3"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #f0f0f0;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  3
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="4">
+                <div class="task-progress-circle" 
+                     data-task-index="4"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #f0f0f0;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  4
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="5">
+                <div class="task-progress-circle" 
+                     data-task-index="5"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #f0f0f0;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  5
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="6">
+                <div class="task-progress-circle task-progress-circle--current" 
+                     data-task-index="6"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #dc3545;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #dc3545;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  6
+                </div>
+                
+                <!-- Connector Line -->
+              </div>
+          </div>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div id="task-list-nav-buttons" class="d-flex justify-content-between align-items-center" style="margin-top: 20px;">
+            <button id="task-nav-prev" 
+                    class="btn btn-primary" 
+                    data-task-index="5">
+              <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+            </button>
+          
+          <span id="task-counter" 
+                style="color: #666; font-weight: bold;" 
+                data-translation-template="Task %{current} of %{total}">
+            Task 6 of 6
+          </span>
+          
+            <div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  
+    <div class="col-sm-12 col-md-12 hidden-lg">
+        <div data-react-class="projects/ProjectReview" data-react-props="{&quot;style&quot;:&quot;line&quot;,&quot;correction&quot;:{&quot;statusURI&quot;:&quot;/corrections/1917058/status_self_paced.json&quot;,&quot;startReviewURI&quot;:&quot;/corrections/1917058/start_auto_review_self_paced.json&quot;},&quot;csrfToken&quot;:&quot;oXYW7EzqYMtyzOH2zzcod9xu3G74plu2eA-6c3se6VzIlT0EVZcZt7JzQKqcmXBmiqJrLt5SPy5e9Al1R9ViOw&quot;,&quot;nextProject&quot;:{&quot;details&quot;:{&quot;curriculum_completed&quot;:false,&quot;message&quot;:&quot;Next project: Large Language Models (LLMs): Models, Capabilities, and Trade-offs&quot;,&quot;uri&quot;:&quot;/projects/3810&quot;},&quot;fetchURI&quot;:&quot;/projects/3809/next&quot;},&quot;pollingInterval&quot;:10000,&quot;progress&quot;:{&quot;auto_review&quot;:{&quot;can_execute&quot;:false,&quot;completion&quot;:null,&quot;inability_to_execute_reason&quot;:&quot;done&quot;},&quot;tasks&quot;:[{&quot;id&quot;:37262,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37263,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37264,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37265,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37266,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37267,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37268,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:0.833},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:8.33},&quot;correction_requests_count&quot;:0}],&quot;summary&quot;:{&quot;completion&quot;:100.0,&quot;score&quot;:{&quot;mandatory&quot;:92.41,&quot;optional&quot;:null}},&quot;can_skip&quot;:true,&quot;can_start_peer_review&quot;:false},&quot;peerReview&quot;:null,&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3809,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;name&quot;:&quot;Prompting Basics&quot;,&quot;score&quot;:{&quot;mandatory&quot;:92.41,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_quiz&quot;},&quot;skipURI&quot;:&quot;/corrections/1917058/skip&quot;,&quot;taskLevelReviewTypeHumanized&quot;:null,&quot;hasManualChecks&quot;:false}" data-react-cache-id="projects/ProjectReview-0"></div>
+
+      
+          <div class="panel panel-default project-navigation-buttons" style="margin-bottom: 20px; margin-top: 20px; clear: both;">
+            <div class="panel-body">
+              <div class="d-flex justify-content-around flex-wrap" style="gap: 10px;">
+                  <div>
+                    <a data-toggle="tooltip" title="Introduction to Responsible Use of AI and Digital Tools" class="btn btn-primary" role="button" href="/projects/3808">
+                      <span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span> Previous project
+</a>                  </div>
+                  <div>
+                      <form action=/corrections/1917058/skip method="post" style="display: inline;">
+                        <input
+                          name="authenticity_token"
+                          type="hidden"
+                          value=hviO1o7OQJMIR2jEwZTZ34n6lL6AQM424y7aWWV_wTTvG6U-l7M578j4yZiSOoHO3zYj_qa0qq7F1WlfWbRKUw
+                        />
+                        <button class="btn btn-primary" type="submit">
+                          Next project <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+                        </button>
+                      </form>
+                  </div>
+              </div>
+            </div>
+          </div>
+    </div>
+
+  <div class="col-xl-3 col-lg-4 hidden-xs hidden-sm hidden-md sticky-nav">
+          <div data-react-class="projects/ProjectReview" data-react-props="{&quot;style&quot;:&quot;column&quot;,&quot;correction&quot;:{&quot;statusURI&quot;:&quot;/corrections/1917058/status_self_paced.json&quot;,&quot;startReviewURI&quot;:&quot;/corrections/1917058/start_auto_review_self_paced.json&quot;},&quot;csrfToken&quot;:&quot;PJH3SOt079nziH7COIdEtGUPJo6tog44WpsayKvnrJdVctyg8gmWpTM3355rKRylM8ORzotWaqB8YKnOlywn8A&quot;,&quot;nextProject&quot;:{&quot;details&quot;:{&quot;curriculum_completed&quot;:false,&quot;message&quot;:&quot;Next project: Large Language Models (LLMs): Models, Capabilities, and Trade-offs&quot;,&quot;uri&quot;:&quot;/projects/3810&quot;},&quot;fetchURI&quot;:&quot;/projects/3809/next&quot;},&quot;pollingInterval&quot;:10000,&quot;progress&quot;:{&quot;auto_review&quot;:{&quot;can_execute&quot;:false,&quot;completion&quot;:null,&quot;inability_to_execute_reason&quot;:&quot;done&quot;},&quot;tasks&quot;:[{&quot;id&quot;:37262,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37263,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37264,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37265,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37266,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37267,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:37268,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:0.833},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:10,&quot;score&quot;:8.33},&quot;correction_requests_count&quot;:0}],&quot;summary&quot;:{&quot;completion&quot;:100.0,&quot;score&quot;:{&quot;mandatory&quot;:92.41,&quot;optional&quot;:null}},&quot;can_skip&quot;:true,&quot;can_start_peer_review&quot;:false},&quot;peerReview&quot;:null,&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3809,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;name&quot;:&quot;Prompting Basics&quot;,&quot;score&quot;:{&quot;mandatory&quot;:92.41,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_quiz&quot;},&quot;skipURI&quot;:&quot;/corrections/1917058/skip&quot;,&quot;taskLevelReviewTypeHumanized&quot;:null,&quot;hasManualChecks&quot;:false}" data-react-cache-id="projects/ProjectReview-0"></div>
+
+        
+            <div class="panel panel-default project-navigation-buttons" style="margin-bottom: 20px; margin-top: 20px; clear: both;">
+              <div class="panel-body">
+                <div class="d-flex justify-content-around flex-wrap" style="gap: 10px;">
+                    <div>
+                      <a data-toggle="tooltip" title="Introduction to Responsible Use of AI and Digital Tools" class="btn btn-primary" role="button" href="/projects/3808">
+                        <span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span> Previous project
+</a>                    </div>
+                    <div>
+                        <form action=/corrections/1917058/skip method="post" style="display: inline;">
+                          <input
+                            name="authenticity_token"
+                            type="hidden"
+                            value=a2p4iXXmiL59nAtEAitdR7UNy7OLpEcF5D2pnmyZgRkCiVNhbJvxwr0jqhhRhQVW48F8861QI53CxhqYUFIKfg
+                          />
+                          <button class="btn btn-primary" type="submit">
+                            Next project <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+                          </button>
+                        </form>
+                    </div>
+                </div>
+              </div>
+            </div>
+
+    <div class="panel panel-default task-card">
+      <div class="panel-heading panel-heading-actions">
+        <h3 class="panel-title">
+          Tasks list
+        </h3>
+      </div>
+      <div class="panel-body task-list">
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="0"
+               data-task-id="37262"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              0. <code>Understanding Unfamiliar Code</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="1"
+               data-task-id="37263"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              1. <code>Reviewing a Script Before Using It</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="2"
+               data-task-id="37264"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              2. <code>Explaining a Risky Practice</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="3"
+               data-task-id="37265"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              3. <code>Investigating an Error Message</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="4"
+               data-task-id="37266"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              4. <code>Asking for Critical Feedback</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="5"
+               data-task-id="37267"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              5. <code>Applying Prompting Outside of Software</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between active" 
+               data-task-index="6"
+               data-task-id="37268"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; background-color: #f0f0f0; border-left: 3px solid #dc3545;"
+               role="button">
+            <div class="task-title-list">
+              6. <code>Concept Validation Quiz</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  8.33/10
+                </strong>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+</div>
+
+
+
+      </article>
+    </main>
+      <div class="modal fade" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal-label">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div id="search-bar-container">
+    <input id="search-bar"
+            type="text"
+            name="hbtn-search-bar"
+            placeholder="✨Start search by typing in this field✨">
+</div>
+
+            </div>
+            <div class="modal-body">
+                <div id="modal-spinner" class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div id="search-results-container">
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="modal fade" id="markdownGuideModal" tabindex="-1" role="dialog" aria-labelledby="markdownGuideModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title">Markdown Guide</h4>
+        </div>
+        <div class="modal-body">
+            <h4>Emphasis</h4>
+<pre>**<strong>bold</strong>**
+*<em>italics</em>*
+~~<strike>strikethrough</strike>~~</pre>
+<h4>Headers</h4>
+<pre># Big header
+## Medium header
+### Small header
+#### Tiny header</pre>
+<h4>Lists</h4>
+<pre>* Generic list item
+* Generic list item
+* Generic list item
+
+1. Numbered list item
+2. Numbered list item
+3. Numbered list item</pre>
+<h4>Links</h4>
+<pre>[Text to display](http://www.example.com)</pre>
+<h4>Quotes</h4>
+<pre>> This is a quote.
+> It can span multiple lines!</pre>
+<h4>Images</h4>
+<p>CSS style available: <code>width, height, opacity</code></p>
+<pre>![](http://www.example.com/image.jpg)
+![](http://www.example.com/image.jpg | width: 200px)
+![](http://www.example.com/image.jpg | height: 124px | width: 80px | opacity: 0.6)
+</pre>
+<h4>Tables</h4>
+<pre>| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John     | Doe      | Male     |
+| Mary     | Smith    | Female   |
+
+<em>Or without aligning the columns...</em>
+
+| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John | Doe | Male |
+| Mary | Smith | Female |
+</pre>
+<h4>Displaying code</h4>
+<pre>`var example = "hello!";`
+
+<em>Or spanning multiple lines...</em>
+
+```
+var example = "hello!";
+alert(example);
+```</pre>
+        </div>
+    </div>
+  </div>
+</div>
+
+      <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+          ga('create',
+            'UA-67152800-6',
+            'auto', {
+              userId: '15556'
+            }
+          );
+
+        ga('send', 'pageview');
+
+        $(document).ready(function() {
+          ga(function(tracker) {
+            var clientId = tracker.get('clientId');
+            $('.ga-client-id').val(clientId);
+          });
+        });
+      </script>
+      
+        <div id="clippyAssistant"   data-id="15556"
+                            data-firstname="Simon"
+                            data-batch-number="C#31"
+                            data-lastname="Deboeuf"
+                            data-slack-id=""
+                            data-is-staff="false"
+                            data-location="Holberton Virtual Campus, France"
+                            data-project-id="3809"
+                            data-location-white-label="false"></div>
+<script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
+    
+</body>
+</html>

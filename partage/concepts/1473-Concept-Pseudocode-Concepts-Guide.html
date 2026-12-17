@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-dark-theme-enabled="true"
+>
+  <head><base href="https://intranet.hbtn.io/">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="google" content="notranslate">
+    <title>Concept: Pseudocode Concepts Guide | Holberton Virtual Campus, France Intranet</title>
+      <link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+      <link rel="stylesheet" href="/assets/application-ba9441cbf7f976aad6e3647bc6bbb7e2670329e3812b97602330327ceb1fcc2b.css" media="all" />
+      <script src="https://www.gstatic.com/charts/loader.js"></script>
+      <meta name="action-cable-url" content="/cable" />
+      <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
+      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+      <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="VWP6g-o-w3YUHNPA-hDV5r3B8LRk8Cu8aNvJERFGWwU8gNFr80O6CtSjcpypvo336w1H9EIETyROIHoXLY3QYg" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+      <!-- Google OAuth -->
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      <!-- Select2 -->
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <!-- Store user timezone -->
+    <script>
+      Cookies.set('timezone', (new Date()).getTimezoneOffset() / -60.0);
+      // Store locale and translations for JavaScript components
+      window.I18n = window.I18n || {};
+      window.I18n.locale = 'en';
+      window.I18n.t = function(key, defaultValue) {
+        const translations = {"projects.metadata.by":"By","projects.metadata.weight":"Weight","projects.metadata.manual_review_behavior":"Manual review behavior","projects.metadata.synchronous_manual_review":"Synchronous manual review","projects.metadata.synchronous_tooltip":"Synchronous (Interview mode): Student and reviewer need to review the project together.","projects.metadata.asynchronous_manual_review":"Asynchronous manual review","projects.metadata.project_to_be_done_in_teams":"Project to be done in teams of %{count} people","projects.metadata.your_team":"(your team: %{members})","projects.metadata.ongoing_project_started":"Ongoing project - started","projects.metadata.must_end_by":", must end by","projects.metadata.project_will_start":"Project will start","projects.metadata.ongoing_second_chance":"Ongoing second chance project - started","projects.metadata.project_over":"Project over - took place from","projects.metadata.to":"to","projects.metadata.you_are_done_with":"- you're done with","projects.metadata.of_tasks":"% of tasks.","projects.metadata.was_released_at":"was released at","projects.metadata.will_be_released_at":"will be released at","projects.metadata.manual_qa_review_done":"Manual QA review was done by","projects.metadata.on":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.projects.metadata.on\"\u003eOn\u003c/span\u003e","projects.metadata.manual_qa_review_must_be_done":"Manual QA review must be done","projects.metadata.request_when_done":"(request it when you are done with the project)","projects.metadata.synchronous_manual_review_note":"Synchronous manual review:","projects.metadata.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.metadata.auto_review_launched_deadline":"An auto review will be launched at the deadline","projects.review.please_review_all_manual_checks":"Please review all the","projects.review.manual_checks":"manual checks","projects.review.before_launch":"before you launch the project review.","projects.review.please_review_all_tasks":"Please review","projects.review.all_the_tasks":"all the tasks","projects.review.before_peer_review":"before you start the peer review.","projects.review.processing_wait":"Processing... Please wait...","projects.review.go_to_home":"Go to home","projects.review.reviewing_all_tasks":"Reviewing all the tasks","projects.review.review_all_tasks":"Review all the tasks","projects.review.preparing_manual_review":"Preparing your manual review","projects.review.ready_for_review":"Ready for my review","projects.review.open_next_project":"Open the next project","projects.review.skip_project":"Skip this project","projects.review.connect_with_peers":"Connect with","projects.review.one_of_your_peers":"one of your peers","projects.review.now_to_review":"now to review your work together.","projects.review.contact_one_of_peers":"Contact one of your peers","projects.review.manual_qa_review_was_done_by":"Manual QA review was done by","projects.review.manual_qa_review_must_be_done":"Manual QA review must be done","projects.review.request_when_done_project":"(request it when you are done with the project)","projects.review.synchronous_manual_review_note":"Synchronous manual review:","projects.review.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.review.auto_review_launched_deadline":"An auto review will be launched at the deadline","sandboxes.section_containers_heading":"Sandboxes","sandboxes.section_containers_subtitle":"Spin up Linux environments, open a web terminal, and run your projects in isolation.","sandboxes.section_containers_empty_hint":"Create a new sandbox to get started. Pick an image from the panel on the right.","sandboxes.my_ssh_keys":"My SSH Keys","sandboxes.section_ssh_subtitle":"Add the public keys that are authorized on your sandboxes for SSH access.","sandboxes.section_vpn_heading":"VPN","sandboxes.section_vpn_subtitle":"One OpenVPN profile per region. Download and import it into your VPN client.","sandboxes.no_ssh_keys_yet":"No SSH keys yet!","sandboxes.no_ssh_keys_hint":"Add an SSH key to connect to your sandboxes via SSH.","sandboxes.add_ssh_key":"Add SSH key","sandboxes.ssh_key_title_placeholder":"Title (e.g. My laptop)","sandboxes.ssh_key_placeholder":"Paste your SSH public key (ssh-rsa, ssh-ed25519, or ecdsa-sha2-...)","sandboxes.adding":"Adding...","sandboxes.cancel":"Cancel","sandboxes.delete_ssh_key":"Delete SSH key","sandboxes.ssh_key_invalid_format":"Key must start with ssh-rsa, ssh-ed25519, or ecdsa-sha2-","sandboxes.ssh_key_add_error":"Failed to add SSH key","sandboxes.ssh_key_delete_error":"Failed to delete SSH key","sandboxes.no_vpn_yet":"No VPN configurations yet!","sandboxes.no_vpn_hint":"Create a VPN configuration per region to connect to COD networks.","sandboxes.add_vpn":"Create VPN configuration","sandboxes.delete_vpn":"Delete VPN configuration","sandboxes.download_vpn":"Download configuration","sandboxes.vpn_region_label":"Region","sandboxes.vpn_select_region":"Choose a region","sandboxes.vpn_creating":"Creating...","sandboxes.vpn_create_error":"Failed to create VPN configuration","sandboxes.vpn_delete_error":"Failed to delete VPN configuration","sandboxes.vpn_download_error":"Failed to download VPN configuration","sandboxes.vpn_all_regions":"You already have a VPN configuration in every available region.","sandboxes.vpn_created_label":"Created","sandboxes.vpn_expires_label":"Expires","sandboxes.error_fetching":"Error while fetching sandboxes. Try again later.","sandboxes.error_creating":"Error while creating the sandbox. Try again later.","sandboxes.creating_sandbox":"Creating sandbox","sandboxes.loading":"Loading...","sandboxes.new_sandbox":"New sandbox","sandboxes.no_sandboxes_yet":"No sandboxes yet!","sandboxes.minutes_remaining":"minutes remaining","sandboxes.add_more_time":"Add more time","sandboxes.delete_sandbox":"Delete sandbox","sandboxes.generating_ssh_config":"Generating ssh config...","sandboxes.status_pending":"PENDING","sandboxes.status_running":"RUNNING","sandboxes.status_creating":"CREATING","sandboxes.status_destroying":"DESTROYING","sandboxes.ttyd_explanation":"This button opens a web-based terminal in a new tab, giving you direct command-line access to your sandbox.","sandboxes.ttyd_usage":"You can use this terminal just like a regular terminal: run commands, edit files, compile code, etc.","sandboxes.ttyd_safari_warning":"⚠️ Warning: This web terminal does not work in Safari. Please use Chrome, Firefox, or Edge instead.","sandboxes.ttyd_tooltip":"Open web terminal in a new tab","sandboxes.ttyd_tooltip_safari":"This web terminal does not work in Safari. Use Chrome, Firefox, or Edge instead.","sandboxes.web_terminal":"Web terminal","sandboxes.http_port_80_explanation":"This button opens a new tab in your browser to port 80 of the sandbox.","sandboxes.http_port_80_no_service":"By default, no service is listening on this port, so if you want to test your website for example, you need to start a web server first.","sandboxes.http_port_80_examples":"Examples:","sandboxes.http_port_80_python":"Using Python","sandboxes.http_port_80_nginx":"Or install and start nginx","sandboxes.network_informations":"Network information","sandboxes.network_hostname":"Hostname","sandboxes.network_local_ip":"Local IP","common.help":"Help","projects.score_mandatory_tasks":"Score Mandatory Tasks","projects.score_advanced_tasks":"Score Advanced Tasks","projects.advanced":"Advanced","projects.advanced_abbr":"Advan.","projects.quiz.hide_quiz":"(Hide quiz)","projects.quiz.show_quiz":"(Show quiz)","projects.review.score":"Score","projects.review.congratulations_made_it":"Congratulations! You made it!","projects.review.still_tasks_to_work_on":"Still some tasks to work on!","projects.review.good_job_can_grab_points":"Good job! You can still grab some points!","projects.show.my_peers":"My peers:","projects.show.from_other_cohorts":"From other cohorts:","projects.show.load_from_other_cohorts":"Load from other cohorts","tasks.please_enter_answer_before_correction":"Please enter your answer before running the correction.","tasks.enter_your_text_here":"Enter your text here...","tasks.task_text_load_failed_placeholder":"Failed to load content. You can still enter new text.","tasks.checks_completed":"Checks completed","tasks.congratulations":"Congratulations!","tasks.all_tests_passed_success":"All tests passed successfully!","tasks.ready_for_next_mission":"You are ready for your next mission!","tasks.some_checks_failing":"Some checks are failing. Make sure you fix them before starting a new review","tasks.you_got_this":"You got this!","tasks.result":"Result:","tasks.close":"Close","tasks.requirement":"Requirement","tasks.correct_output_of_code":"Correct output of your code","tasks.efficiency":"Efficiency","tasks.correct_answer":"Correct answer:","tasks.correct_answer_short":"Correct answer","tasks.success":"success","tasks.fail":"fail","tasks.skipped_previous_check_failed":"Skipped - previous check failed","tasks.skipped_previous_check_failed_prefix":"Skipped - previous check failed - ","tasks.resetting_quiz":"Resetting quiz...","tasks.generating_quiz":"Generating quiz...","tasks.live_coding_fullscreen":"Full screen","tasks.live_coding_exit_fullscreen":"Exit full screen","tasks.live_coding_saving":"Saving…","tasks.live_coding_running":"Running…","tasks.live_coding_resize_panes":"Resize editor and console panes","tasks.live_coding_preview":"Preview","tasks.live_coding_preview_refresh":"Refresh","tasks.live_coding_preview_unavailable":"Preview unavailable.","tasks.live_coding_resetting":"Resetting…","tasks.live_coding_reset_confirm":"Reset all files to the starter templates? Unsaved changes will be lost.","tasks.live_coding_save_failed":"Save failed","tasks.live_coding_reset_failed":"Reset failed","tasks.live_coding_run_failed":"Run failed.","tasks.live_coding_run_timeout":"Timed out waiting for checker result.","tasks.live_coding_run_status_error":"Could not load run status.","tasks.live_coding_run_connection_lost":"Lost connection while waiting for checker result.","tasks.live_coding_editor_unavailable":"Editor unavailable","tasks.live_coding_run_command_missing":"Run command is not configured for this task.","tasks.live_coding_empty_output":"(empty)","tasks.live_coding_task_position":"Task %{position}","tasks.correction_request":"correction request","tasks.correction_requests":"correction requests","reefineries.student_interview.show":"show","reefineries.student_interview.hide":"hide","reefineries.student_interview.keep_holding":"Keep holding...","reefineries.student_interview.confirm":"Are you sure?","reefineries.student_interview.time_left":"Time Left:","reefineries.student_interview.hour":"hour","reefineries.student_interview.hours":"hours","reefineries.student_interview.minute":"minute","reefineries.student_interview.minutes":"minutes","reefineries.student_interview.current_progress":"Current progress:","reefineries.student_interview.duration":"Duration:","reefineries.student_interview.need_more_context":"Need more context? access to the project","reefineries.student_interview.instructions":"Instructions:","reefineries.student_interview.submit":"Submit"};
+        return translations[key] || defaultValue || key;
+      };
+    </script>
+      <!-- Prevent flash of white in dark mode -->
+    <script>
+      (function() {
+        // Simple cookie reader that doesn't depend on external libraries
+        function getCookie(name) {
+          var value = "; " + document.cookie;
+          var parts = value.split("; " + name + "=");
+          if (parts.length === 2) return parts.pop().split(";").shift();
+          return null;
+        }
+        
+        // Check if dark mode is enabled via cookie preference
+        var darkModeEnabled = false;
+        
+        // Check cookie preference first (user override)
+        var cookieValue = getCookie('dark_mode_enabled');
+        if (cookieValue === 'true') {
+          darkModeEnabled = true;
+        } else if (cookieValue === 'false') {
+          darkModeEnabled = false;
+        } else {
+          // If no cookie preference, default to disabled (user can toggle it on)
+          darkModeEnabled = false;
+        }
+        
+        // Apply dark mode immediately if enabled
+        if (darkModeEnabled) {
+          document.documentElement.classList.add('dark-mode');
+          // Also add to body when it exists (for immediate effect)
+          if (document.body) {
+            document.body.classList.add('dark-mode');
+          } else {
+            // If body doesn't exist yet, wait for it
+            var observer = new MutationObserver(function(mutations) {
+              if (document.body) {
+                document.body.classList.add('dark-mode');
+                observer.disconnect();
+              }
+            });
+            observer.observe(document.documentElement, { childList: true });
+          }
+        }
+      })();
+    </script>
+      <!-- ChatBot -->
+        <link rel="stylesheet" href="https://clippy.hbtn.io/static/client/css/all.min.css">
+        <script src="https://clippy.hbtn.io/static/client/js/all.min.js"></script>
+      <!-- intro.js for interactive onboarding -->
+        <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css" media="screen" />
+      <!-- Microsoft Entra ID (MSAL) — load before webpack pack that initializes sign-in -->
+      <!-- React -->
+      <script src="/packs/js/application-5644b335302142d1d289.js"></script>
+      <link rel="stylesheet" href="/packs/css/application-67dc439c.css" media="screen" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    
+  </head>
+  <body class="
+    signed_in
+    env_production
+    
+    
+    notranslate
+    "
+    translate="no"
+    data-theme-suffix=""
+    data-checker-special-theme="">
+      <input type="hidden" id="hbtn-slack-url" value="https://holberton-school-org.slack.com">
+      <nav class="navbar navbar-default navbar-fixed-top topbar visible-xs">
+  <div class="navbar-header">
+    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-mobile" aria-expanded="false">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/">
+      <div class="logo"></div>
+</a>  </div>
+
+  <div class="collapse navbar-collapse navigation" id="navbar-mobile">
+    <ul class="nav navbar-nav">
+      
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+    </ul>
+  </div>
+</nav>
+
+      <div class="hidden-xs navigation sidebar">
+  <a class="logo-container" id="logo-container" data-container="body" data-placement="right" data-toggle="tooltip" title="Home" href="/">
+    <div class="logo"></div>
+</a>
+  <ul>
+    
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+  </ul>
+</div>
+
+    <main>
+      <div id="layout-bars">
+        
+        
+        
+      </div>
+      <article class="">
+        <h1 class="d-flex flex-column gap-2">
+  <span>
+    Pseudocode Concepts Guide
+  </span>
+</h1>
+<div>
+  
+</div>
+<div class="gap formatted-content">
+    <h1>Pseudocode Concepts Guide</h1>
+
+<p><em>Algorithms, Pseudocode, Keywords, and Operators</em></p>
+
+<hr>
+
+<h2>1. What Is an Algorithm?</h2>
+
+<p>An <strong>algorithm</strong> is a precise sequence of steps used to solve a problem or perform a task.</p>
+
+<p>Algorithms are not exclusive to computers. You already use them in daily life, for example:</p>
+
+<ul>
+<li>Following a recipe</li>
+<li>Assembling furniture</li>
+<li>Giving directions to reach a place</li>
+</ul>
+
+<p>In programming, an algorithm describes <strong>what must be done</strong> and <strong>in which order</strong>, so that the result is always correct and predictable.</p>
+
+<p>Key properties of an algorithm:</p>
+
+<ul>
+<li>It has a <strong>clear start</strong></li>
+<li>It follows a <strong>defined sequence of steps</strong></li>
+<li>It eventually <strong>ends</strong></li>
+<li>It produces a <strong>result</strong></li>
+</ul>
+
+<hr>
+
+<h2>2. What Is Pseudocode?</h2>
+
+<p><strong>Pseudocode</strong> is a way of writing algorithms using a structured, readable format that looks similar to programming languages, but is still easy for humans to understand.</p>
+
+<p>Important characteristics of pseudocode:</p>
+
+<ul>
+<li>It is <strong>not a real programming language</strong></li>
+<li>It cannot be executed directly by a computer</li>
+<li>It focuses on <strong>logic and structure</strong>, not syntax details</li>
+<li>It helps you plan and reason before writing real code</li>
+</ul>
+
+<p>In this project, pseudocode acts as a <strong>bridge</strong> between:</p>
+
+<ul>
+<li>informal algorithm descriptions (plain language), and</li>
+<li>real programming languages you will learn later.</li>
+</ul>
+
+<hr>
+
+<h2>3. Why Use Pseudocode?</h2>
+
+<p>We use pseudocode to:</p>
+
+<ul>
+<li>Think clearly about logic without worrying about language rules</li>
+<li>Communicate ideas unambiguously</li>
+<li>Detect logical errors early</li>
+<li>Practice reasoning in a structured way</li>
+</ul>
+
+<p>If you understand pseudocode, learning real programming languages becomes much easier.</p>
+
+<hr>
+
+<h2>4. Variables</h2>
+
+<p>A <strong>variable</strong> is a named place where a value is stored.</p>
+
+<p>You can think of a variable as a labeled box:</p>
+
+<ul>
+<li>The <strong>name</strong> identifies the box</li>
+<li>The <strong>value</strong> is what is inside the box</li>
+</ul>
+
+<p>Examples of values stored in variables:</p>
+
+<ul>
+<li>Numbers (<code>1</code>, <code>5</code>, <code>24</code>)</li>
+<li>Results of calculations</li>
+</ul>
+
+<p>Variables can change their value over time.</p>
+
+<hr>
+
+<h2>5. <code>SET</code> — Assigning a Value</h2>
+
+<p>The keyword <code>SET</code> is used to assign a value to a variable.</p>
+
+<h3>General form</h3>
+<pre><code>SET variable TO value
+</code></pre>
+<h3>Examples</h3>
+<pre><code>SET N TO 1
+SET SUM TO 0
+SET RESULT TO RESULT * N
+SET N TO N + 1
+</code></pre>
+<p><code>SET</code> is used both to:</p>
+
+<ul>
+<li>initialize a variable (give it its first value)</li>
+<li>update a variable (change its value)</li>
+</ul>
+
+<hr>
+
+<h2>6. <code>PRINT</code> — Displaying a Value</h2>
+
+<p>The keyword <code>PRINT</code> is used to display a value.</p>
+
+<h3>Examples</h3>
+<pre><code>PRINT N
+PRINT SUM
+PRINT RESULT
+PRINT "ZERO"
+</code></pre>
+<p>What is printed can be:</p>
+
+<ul>
+<li>a variable</li>
+<li>a text message (written between quotes)</li>
+</ul>
+
+<p>In the algorithms of this project, <code>PRINT</code> is used to show the <strong>final result</strong> or an intermediate value.</p>
+
+<hr>
+
+<h2>7. Conditions and Comparisons</h2>
+
+<p>Conditions are expressions that can be either <strong>true</strong> or <strong>false</strong>.</p>
+
+<p>They are built using <strong>comparison operators</strong>.</p>
+
+<h3>Comparison operators used in this project</h3>
+<table class="hbtn-table"><tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>is equal to</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>is less than</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>is less than or equal to</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>is greater than</td>
+</tr>
+</table>
+<h3>Examples</h3>
+<pre><code>N == 0
+N < 5
+N <= 4
+A > B
+</code></pre>
+<p>Conditions are used to control decisions and loops.</p>
+
+<hr>
+
+<h2>8. <code>IF</code>, <code>ELSEIF</code>, <code>ELSE</code>, <code>ENDIF</code> — Making Decisions</h2>
+
+<h3><code>IF</code></h3>
+
+<p><code>IF</code> allows the algorithm to choose whether to execute certain steps based on a condition.</p>
+
+<h3>General structure</h3>
+<pre><code>IF condition THEN
+    actions
+ENDIF
+</code></pre>
+<h3>Example</h3>
+<pre><code>IF NUMBER == 0 THEN
+PRINT "ZERO"
+ENDIF
+</code></pre>
+<p>The actions inside the <code>IF</code> block are executed <strong>only if the condition is true</strong>.</p>
+
+<hr>
+
+<h3><code>ELSEIF</code> and <code>ELSE</code></h3>
+
+<p>They allow multiple possible outcomes.</p>
+
+<h3>Structure</h3>
+<pre><code>IF condition1 THEN
+    actions
+ELSEIF condition2 THEN
+    actions
+ELSE
+    actions
+ENDIF
+</code></pre>
+<h3>Example</h3>
+<pre><code>IF A > B THEN
+PRINT "A IS LARGER"
+ELSEIF B > A THEN
+PRINT "B IS LARGER"
+ELSE
+PRINT "A AND B ARE EQUAL"
+ENDIF
+</code></pre>
+<ul>
+<li><code>ELSEIF</code> checks another condition if the previous one was false</li>
+<li><code>ELSE</code> is executed when no previous condition was true</li>
+<li><code>ENDIF</code> marks the end of the decision structure</li>
+</ul>
+
+<hr>
+
+<h2>9. <code>WHILE</code> and <code>ENDWHILE</code> — Repeating Steps</h2>
+
+<p>A <strong>loop</strong> repeats a set of instructions while a condition remains true.</p>
+
+<h3>General structure</h3>
+<pre><code>WHILE condition
+    actions
+ENDWHILE
+</code></pre>
+<h3>Example</h3>
+<pre><code>WHILE N <= 5
+SET SUM TO SUM + N
+SET N TO N + 1
+ENDWHILE
+</code></pre>
+<p>How it works:</p>
+
+<ol>
+<li>The condition is checked</li>
+<li>If it is true, the actions inside the loop run</li>
+<li>The condition is checked again</li>
+<li>The loop stops when the condition becomes false</li>
+</ol>
+
+<p>A loop <strong>must change something</strong> inside it, otherwise it could repeat forever.</p>
+
+<hr>
+
+<h2>10. Arithmetic Operators Used</h2>
+
+<p>The following arithmetic operators appear in this project:</p>
+<table class="hbtn-table"><tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>addition</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>subtraction</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>multiplication</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>division</td>
+</tr>
+</table>
+<h3>Examples</h3>
+<pre><code>SET N TO N + 1
+SET SUM TO SUM + N
+SET RESULT TO RESULT * N
+SET RESULT TO N / N
+</code></pre>
+<hr>
+
+<h2>11. Putting Everything Together</h2>
+
+<p>In this project, you combine:</p>
+
+<ul>
+<li>variables (<code>SET</code>)</li>
+<li>conditions (<code>IF</code>, comparisons)</li>
+<li>loops (<code>WHILE</code>)</li>
+<li>updates (<code>SET variable TO variable + value</code>)</li>
+<li>output (<code>PRINT</code>)</li>
+</ul>
+
+<p>All algorithms follow the same basic ideas:</p>
+
+<ol>
+<li>Initialize variables</li>
+<li>Repeat or decide using conditions</li>
+<li>Update variables to progress</li>
+<li>Stop and display results</li>
+</ol>
+
+<hr>
+
+<h2>12. Why This Matters</h2>
+
+<p>The concepts in this project are <strong>fundamental</strong>.</p>
+
+<p>They appear in every programming language you will learn, including:</p>
+
+<ul>
+<li>C</li>
+<li>Python</li>
+<li>Java</li>
+<li>JavaScript</li>
+</ul>
+
+<p>Once you understand these ideas in pseudocode, learning syntax is just a technical detail.</p>
+
+<hr>
+
+<h2>13. How to Manually Run (Trace) an Algorithm</h2>
+
+<p>Before writing real code, it is very useful to <strong>manually run an algorithm</strong> to check whether it behaves as expected.
+This process is often called a <strong>manual run</strong>, <strong>hand trace</strong>, or <strong>dry run</strong>.</p>
+
+<p>A manual run means that <strong>you simulate the algorithm step by step</strong>, keeping track of how the variables change, exactly as a computer would do.</p>
+
+<p>This skill is essential in programming and will be used frequently when working with languages like C.</p>
+
+<hr>
+
+<h2>14. Why Manual Runs Are Important</h2>
+
+<p>Manual runs help you:</p>
+
+<ul>
+<li>Understand what an algorithm actually does</li>
+<li>Detect logical errors early</li>
+<li>Verify that loops stop when they should</li>
+<li>Check that variables change correctly over time</li>
+<li>Build confidence before writing real code</li>
+</ul>
+
+<p>If you can manually run an algorithm correctly, you truly understand it.</p>
+
+<hr>
+
+<h2>15. How to Perform a Manual Run</h2>
+
+<p>Follow these steps:</p>
+
+<ol>
+<li><strong>List all variables</strong> used in the algorithm.</li>
+<li><strong>Write their initial values</strong> before the algorithm starts.</li>
+<li>Execute the algorithm <strong>one line at a time</strong>.</li>
+<li>Each time a variable changes, <strong>update its value</strong>.</li>
+<li>For loops:</li>
+</ol>
+
+<ul>
+<li>Check the condition</li>
+<li>If it is true, run the loop body</li>
+<li>Repeat until the condition becomes false
+
+<ol>
+<li>Note any values that would be printed.</li>
+</ol></li>
+</ul>
+
+<p>A table is often the easiest way to keep track of this process.</p>
+
+<hr>
+
+<h2>16. Simple Manual Run Example</h2>
+
+<p>Consider the following pseudocode:</p>
+<pre><code>SET N TO 1
+SET SUM TO 0
+WHILE N <= 3
+SET SUM TO SUM + N
+SET N TO N + 1
+ENDWHILE
+PRINT SUM
+</code></pre>
+<p>This algorithm calculates the sum of the numbers from 1 to 3.</p>
+
+<hr>
+
+<h3>Step 1: Identify Variables</h3>
+
+<ul>
+<li><code>N</code></li>
+<li><code>SUM</code></li>
+</ul>
+
+<hr>
+
+<h3>Step 2: Initial Values (Before the Loop)</h3>
+<table class="hbtn-table"><tr>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+<tr>
+<td>N</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SUM</td>
+<td>0</td>
+</tr>
+</table>
+<hr>
+
+<h3>Step 3: Trace Each Loop Iteration</h3>
+<table class="hbtn-table"><tr>
+<th>Iteration</th>
+<th>N (before)</th>
+<th>SUM (before)</th>
+<th>SUM after <code>SUM + N</code></th>
+<th>N after <code>N + 1</code></th>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>6</td>
+<td>4</td>
+</tr>
+</table>
+<hr>
+
+<h3>Step 4: Loop Ends</h3>
+
+<ul>
+<li>When <code>N = 4</code>, the condition <code>N &lt;= 3</code> is <strong>false</strong></li>
+<li>The loop stops</li>
+</ul>
+
+<hr>
+
+<h3>Step 5: Final Output</h3>
+<pre><code>PRINT SUM
+</code></pre>
+<p>The value printed is:</p>
+<pre><code>6
+</code></pre>
+<hr>
+
+<h2>17. Key Things to Watch For</h2>
+
+<p>When doing a manual run, always check:</p>
+
+<ul>
+<li>Are variables initialized correctly?</li>
+<li>Does the loop condition become false at some point?</li>
+<li>Are variables updated inside the loop?</li>
+<li>Is the final result printed <strong>after</strong> the loop, not during it?</li>
+</ul>
+
+<p>Most logical bugs can be found just by carefully tracing the algorithm.</p>
+
+<hr>
+
+<h2>18. Final Advice</h2>
+
+<p>Manual runs may feel slow at first, but they are one of the most powerful tools you have as a programmer.</p>
+
+<p>If an algorithm surprises you when you manually run it, it will almost certainly surprise you when you write real code.</p>
+
+<p><strong>If you can trace it, you understand it.</strong></p>
+
+</div>
+
+      </article>
+    </main>
+      <div class="modal fade" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal-label">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div id="search-bar-container">
+    <input id="search-bar"
+            type="text"
+            name="hbtn-search-bar"
+            placeholder="✨Start search by typing in this field✨">
+</div>
+
+            </div>
+            <div class="modal-body">
+                <div id="modal-spinner" class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div id="search-results-container">
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="modal fade" id="markdownGuideModal" tabindex="-1" role="dialog" aria-labelledby="markdownGuideModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title">Markdown Guide</h4>
+        </div>
+        <div class="modal-body">
+            <h4>Emphasis</h4>
+<pre>**<strong>bold</strong>**
+*<em>italics</em>*
+~~<strike>strikethrough</strike>~~</pre>
+<h4>Headers</h4>
+<pre># Big header
+## Medium header
+### Small header
+#### Tiny header</pre>
+<h4>Lists</h4>
+<pre>* Generic list item
+* Generic list item
+* Generic list item
+
+1. Numbered list item
+2. Numbered list item
+3. Numbered list item</pre>
+<h4>Links</h4>
+<pre>[Text to display](http://www.example.com)</pre>
+<h4>Quotes</h4>
+<pre>> This is a quote.
+> It can span multiple lines!</pre>
+<h4>Images</h4>
+<p>CSS style available: <code>width, height, opacity</code></p>
+<pre>![](http://www.example.com/image.jpg)
+![](http://www.example.com/image.jpg | width: 200px)
+![](http://www.example.com/image.jpg | height: 124px | width: 80px | opacity: 0.6)
+</pre>
+<h4>Tables</h4>
+<pre>| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John     | Doe      | Male     |
+| Mary     | Smith    | Female   |
+
+<em>Or without aligning the columns...</em>
+
+| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John | Doe | Male |
+| Mary | Smith | Female |
+</pre>
+<h4>Displaying code</h4>
+<pre>`var example = "hello!";`
+
+<em>Or spanning multiple lines...</em>
+
+```
+var example = "hello!";
+alert(example);
+```</pre>
+        </div>
+    </div>
+  </div>
+</div>
+
+      <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+          ga('create',
+            'UA-67152800-6',
+            'auto', {
+              userId: '15556'
+            }
+          );
+
+        ga('send', 'pageview');
+
+        $(document).ready(function() {
+          ga(function(tracker) {
+            var clientId = tracker.get('clientId');
+            $('.ga-client-id').val(clientId);
+          });
+        });
+      </script>
+      
+        <div id="clippyAssistant"   data-id="15556"
+                            data-firstname="Simon"
+                            data-batch-number="C#31"
+                            data-lastname="Deboeuf"
+                            data-slack-id=""
+                            data-is-staff="false"
+                            data-location="Holberton Virtual Campus, France"
+                            data-project-id=""
+                            data-location-white-label="false"></div>
+<script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
+    
+</body>
+</html>

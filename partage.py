@@ -1,10 +1,10 @@
-# Fait une copie de export/ à partager entre étudiants, dans D:\AI\intranet-holberton-partage, en retirant seulement :
+# Fait une copie de export/ à partager entre étudiants, dans partage/, en retirant seulement :
 # contact d'urgence + coordonnées perso (adresse, e-mail perso, téléphone), liste des camarades, clé API.
 import os, re, shutil, subprocess, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ICI, "export")
-DST = os.path.join(os.path.dirname(ICI), "intranet-holberton-partage")
+DST = os.path.join(ICI, "partage")
 CHAMPS = r"emergency_contact_name|emergency_contact_relation|emergency_contact_phone_number|address_street|address_city|address_zipcode|address_state|personal_email|phone_number"
 
 # valeurs à traquer partout, lues dans la source (jamais affichées)

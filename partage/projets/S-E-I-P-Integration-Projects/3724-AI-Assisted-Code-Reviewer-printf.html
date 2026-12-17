@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-dark-theme-enabled="true"
+>
+  <head><base href="https://intranet.hbtn.io/">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="google" content="notranslate">
+    <title>Project: AI-Assisted Code Reviewer (printf) | Holberton Virtual Campus, France Intranet</title>
+      <link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+      <link rel="stylesheet" href="/assets/application-ba9441cbf7f976aad6e3647bc6bbb7e2670329e3812b97602330327ceb1fcc2b.css" media="all" />
+      <script src="https://www.gstatic.com/charts/loader.js"></script>
+      <meta name="action-cable-url" content="/cable" />
+      <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
+      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+      <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="p2KxorjwQLHId7yjYTvLWF_Er3Ao13eu5h3c6MaavvjOgZpKoY05zQjIHf8ylZNJCQgYMA4jEzbA5m_u-lE1nw" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+      <!-- Google OAuth -->
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      <!-- Select2 -->
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <!-- Store user timezone -->
+    <script>
+      Cookies.set('timezone', (new Date()).getTimezoneOffset() / -60.0);
+      // Store locale and translations for JavaScript components
+      window.I18n = window.I18n || {};
+      window.I18n.locale = 'en';
+      window.I18n.t = function(key, defaultValue) {
+        const translations = {"projects.metadata.by":"By","projects.metadata.weight":"Weight","projects.metadata.manual_review_behavior":"Manual review behavior","projects.metadata.synchronous_manual_review":"Synchronous manual review","projects.metadata.synchronous_tooltip":"Synchronous (Interview mode): Student and reviewer need to review the project together.","projects.metadata.asynchronous_manual_review":"Asynchronous manual review","projects.metadata.project_to_be_done_in_teams":"Project to be done in teams of %{count} people","projects.metadata.your_team":"(your team: %{members})","projects.metadata.ongoing_project_started":"Ongoing project - started","projects.metadata.must_end_by":", must end by","projects.metadata.project_will_start":"Project will start","projects.metadata.ongoing_second_chance":"Ongoing second chance project - started","projects.metadata.project_over":"Project over - took place from","projects.metadata.to":"to","projects.metadata.you_are_done_with":"- you're done with","projects.metadata.of_tasks":"% of tasks.","projects.metadata.was_released_at":"was released at","projects.metadata.will_be_released_at":"will be released at","projects.metadata.manual_qa_review_done":"Manual QA review was done by","projects.metadata.on":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.projects.metadata.on\"\u003eOn\u003c/span\u003e","projects.metadata.manual_qa_review_must_be_done":"Manual QA review must be done","projects.metadata.request_when_done":"(request it when you are done with the project)","projects.metadata.synchronous_manual_review_note":"Synchronous manual review:","projects.metadata.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.metadata.auto_review_launched_deadline":"An auto review will be launched at the deadline","projects.review.please_review_all_manual_checks":"Please review all the","projects.review.manual_checks":"manual checks","projects.review.before_launch":"before you launch the project review.","projects.review.please_review_all_tasks":"Please review","projects.review.all_the_tasks":"all the tasks","projects.review.before_peer_review":"before you start the peer review.","projects.review.processing_wait":"Processing... Please wait...","projects.review.go_to_home":"Go to home","projects.review.reviewing_all_tasks":"Reviewing all the tasks","projects.review.review_all_tasks":"Review all the tasks","projects.review.preparing_manual_review":"Preparing your manual review","projects.review.ready_for_review":"Ready for my review","projects.review.open_next_project":"Open the next project","projects.review.skip_project":"Skip this project","projects.review.connect_with_peers":"Connect with","projects.review.one_of_your_peers":"one of your peers","projects.review.now_to_review":"now to review your work together.","projects.review.contact_one_of_peers":"Contact one of your peers","projects.review.manual_qa_review_was_done_by":"Manual QA review was done by","projects.review.manual_qa_review_must_be_done":"Manual QA review must be done","projects.review.request_when_done_project":"(request it when you are done with the project)","projects.review.synchronous_manual_review_note":"Synchronous manual review:","projects.review.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.review.auto_review_launched_deadline":"An auto review will be launched at the deadline","sandboxes.section_containers_heading":"Sandboxes","sandboxes.section_containers_subtitle":"Spin up Linux environments, open a web terminal, and run your projects in isolation.","sandboxes.section_containers_empty_hint":"Create a new sandbox to get started. Pick an image from the panel on the right.","sandboxes.my_ssh_keys":"My SSH Keys","sandboxes.section_ssh_subtitle":"Add the public keys that are authorized on your sandboxes for SSH access.","sandboxes.section_vpn_heading":"VPN","sandboxes.section_vpn_subtitle":"One OpenVPN profile per region. Download and import it into your VPN client.","sandboxes.no_ssh_keys_yet":"No SSH keys yet!","sandboxes.no_ssh_keys_hint":"Add an SSH key to connect to your sandboxes via SSH.","sandboxes.add_ssh_key":"Add SSH key","sandboxes.ssh_key_title_placeholder":"Title (e.g. My laptop)","sandboxes.ssh_key_placeholder":"Paste your SSH public key (ssh-rsa, ssh-ed25519, or ecdsa-sha2-...)","sandboxes.adding":"Adding...","sandboxes.cancel":"Cancel","sandboxes.delete_ssh_key":"Delete SSH key","sandboxes.ssh_key_invalid_format":"Key must start with ssh-rsa, ssh-ed25519, or ecdsa-sha2-","sandboxes.ssh_key_add_error":"Failed to add SSH key","sandboxes.ssh_key_delete_error":"Failed to delete SSH key","sandboxes.no_vpn_yet":"No VPN configurations yet!","sandboxes.no_vpn_hint":"Create a VPN configuration per region to connect to COD networks.","sandboxes.add_vpn":"Create VPN configuration","sandboxes.delete_vpn":"Delete VPN configuration","sandboxes.download_vpn":"Download configuration","sandboxes.vpn_region_label":"Region","sandboxes.vpn_select_region":"Choose a region","sandboxes.vpn_creating":"Creating...","sandboxes.vpn_create_error":"Failed to create VPN configuration","sandboxes.vpn_delete_error":"Failed to delete VPN configuration","sandboxes.vpn_download_error":"Failed to download VPN configuration","sandboxes.vpn_all_regions":"You already have a VPN configuration in every available region.","sandboxes.vpn_created_label":"Created","sandboxes.vpn_expires_label":"Expires","sandboxes.error_fetching":"Error while fetching sandboxes. Try again later.","sandboxes.error_creating":"Error while creating the sandbox. Try again later.","sandboxes.creating_sandbox":"Creating sandbox","sandboxes.loading":"Loading...","sandboxes.new_sandbox":"New sandbox","sandboxes.no_sandboxes_yet":"No sandboxes yet!","sandboxes.minutes_remaining":"minutes remaining","sandboxes.add_more_time":"Add more time","sandboxes.delete_sandbox":"Delete sandbox","sandboxes.generating_ssh_config":"Generating ssh config...","sandboxes.status_pending":"PENDING","sandboxes.status_running":"RUNNING","sandboxes.status_creating":"CREATING","sandboxes.status_destroying":"DESTROYING","sandboxes.ttyd_explanation":"This button opens a web-based terminal in a new tab, giving you direct command-line access to your sandbox.","sandboxes.ttyd_usage":"You can use this terminal just like a regular terminal: run commands, edit files, compile code, etc.","sandboxes.ttyd_safari_warning":"⚠️ Warning: This web terminal does not work in Safari. Please use Chrome, Firefox, or Edge instead.","sandboxes.ttyd_tooltip":"Open web terminal in a new tab","sandboxes.ttyd_tooltip_safari":"This web terminal does not work in Safari. Use Chrome, Firefox, or Edge instead.","sandboxes.web_terminal":"Web terminal","sandboxes.http_port_80_explanation":"This button opens a new tab in your browser to port 80 of the sandbox.","sandboxes.http_port_80_no_service":"By default, no service is listening on this port, so if you want to test your website for example, you need to start a web server first.","sandboxes.http_port_80_examples":"Examples:","sandboxes.http_port_80_python":"Using Python","sandboxes.http_port_80_nginx":"Or install and start nginx","sandboxes.network_informations":"Network information","sandboxes.network_hostname":"Hostname","sandboxes.network_local_ip":"Local IP","common.help":"Help","projects.score_mandatory_tasks":"Score Mandatory Tasks","projects.score_advanced_tasks":"Score Advanced Tasks","projects.advanced":"Advanced","projects.advanced_abbr":"Advan.","projects.quiz.hide_quiz":"(Hide quiz)","projects.quiz.show_quiz":"(Show quiz)","projects.review.score":"Score","projects.review.congratulations_made_it":"Congratulations! You made it!","projects.review.still_tasks_to_work_on":"Still some tasks to work on!","projects.review.good_job_can_grab_points":"Good job! You can still grab some points!","projects.show.my_peers":"My peers:","projects.show.from_other_cohorts":"From other cohorts:","projects.show.load_from_other_cohorts":"Load from other cohorts","tasks.please_enter_answer_before_correction":"Please enter your answer before running the correction.","tasks.enter_your_text_here":"Enter your text here...","tasks.task_text_load_failed_placeholder":"Failed to load content. You can still enter new text.","tasks.checks_completed":"Checks completed","tasks.congratulations":"Congratulations!","tasks.all_tests_passed_success":"All tests passed successfully!","tasks.ready_for_next_mission":"You are ready for your next mission!","tasks.some_checks_failing":"Some checks are failing. Make sure you fix them before starting a new review","tasks.you_got_this":"You got this!","tasks.result":"Result:","tasks.close":"Close","tasks.requirement":"Requirement","tasks.correct_output_of_code":"Correct output of your code","tasks.efficiency":"Efficiency","tasks.correct_answer":"Correct answer:","tasks.correct_answer_short":"Correct answer","tasks.success":"success","tasks.fail":"fail","tasks.skipped_previous_check_failed":"Skipped - previous check failed","tasks.skipped_previous_check_failed_prefix":"Skipped - previous check failed - ","tasks.resetting_quiz":"Resetting quiz...","tasks.generating_quiz":"Generating quiz...","tasks.live_coding_fullscreen":"Full screen","tasks.live_coding_exit_fullscreen":"Exit full screen","tasks.live_coding_saving":"Saving…","tasks.live_coding_running":"Running…","tasks.live_coding_resize_panes":"Resize editor and console panes","tasks.live_coding_preview":"Preview","tasks.live_coding_preview_refresh":"Refresh","tasks.live_coding_preview_unavailable":"Preview unavailable.","tasks.live_coding_resetting":"Resetting…","tasks.live_coding_reset_confirm":"Reset all files to the starter templates? Unsaved changes will be lost.","tasks.live_coding_save_failed":"Save failed","tasks.live_coding_reset_failed":"Reset failed","tasks.live_coding_run_failed":"Run failed.","tasks.live_coding_run_timeout":"Timed out waiting for checker result.","tasks.live_coding_run_status_error":"Could not load run status.","tasks.live_coding_run_connection_lost":"Lost connection while waiting for checker result.","tasks.live_coding_editor_unavailable":"Editor unavailable","tasks.live_coding_run_command_missing":"Run command is not configured for this task.","tasks.live_coding_empty_output":"(empty)","tasks.live_coding_task_position":"Task %{position}","tasks.correction_request":"correction request","tasks.correction_requests":"correction requests","reefineries.student_interview.show":"show","reefineries.student_interview.hide":"hide","reefineries.student_interview.keep_holding":"Keep holding...","reefineries.student_interview.confirm":"Are you sure?","reefineries.student_interview.time_left":"Time Left:","reefineries.student_interview.hour":"hour","reefineries.student_interview.hours":"hours","reefineries.student_interview.minute":"minute","reefineries.student_interview.minutes":"minutes","reefineries.student_interview.current_progress":"Current progress:","reefineries.student_interview.duration":"Duration:","reefineries.student_interview.need_more_context":"Need more context? access to the project","reefineries.student_interview.instructions":"Instructions:","reefineries.student_interview.submit":"Submit"};
+        return translations[key] || defaultValue || key;
+      };
+    </script>
+      <!-- Prevent flash of white in dark mode -->
+    <script>
+      (function() {
+        // Simple cookie reader that doesn't depend on external libraries
+        function getCookie(name) {
+          var value = "; " + document.cookie;
+          var parts = value.split("; " + name + "=");
+          if (parts.length === 2) return parts.pop().split(";").shift();
+          return null;
+        }
+        
+        // Check if dark mode is enabled via cookie preference
+        var darkModeEnabled = false;
+        
+        // Check cookie preference first (user override)
+        var cookieValue = getCookie('dark_mode_enabled');
+        if (cookieValue === 'true') {
+          darkModeEnabled = true;
+        } else if (cookieValue === 'false') {
+          darkModeEnabled = false;
+        } else {
+          // If no cookie preference, default to disabled (user can toggle it on)
+          darkModeEnabled = false;
+        }
+        
+        // Apply dark mode immediately if enabled
+        if (darkModeEnabled) {
+          document.documentElement.classList.add('dark-mode');
+          // Also add to body when it exists (for immediate effect)
+          if (document.body) {
+            document.body.classList.add('dark-mode');
+          } else {
+            // If body doesn't exist yet, wait for it
+            var observer = new MutationObserver(function(mutations) {
+              if (document.body) {
+                document.body.classList.add('dark-mode');
+                observer.disconnect();
+              }
+            });
+            observer.observe(document.documentElement, { childList: true });
+          }
+        }
+      })();
+    </script>
+      <!-- ChatBot -->
+        <link rel="stylesheet" href="https://clippy.hbtn.io/static/client/css/all.min.css">
+        <script src="https://clippy.hbtn.io/static/client/js/all.min.js"></script>
+      <!-- intro.js for interactive onboarding -->
+        <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css" media="screen" />
+      <!-- Microsoft Entra ID (MSAL) — load before webpack pack that initializes sign-in -->
+      <!-- React -->
+      <script src="/packs/js/application-5644b335302142d1d289.js"></script>
+      <link rel="stylesheet" href="/packs/css/application-67dc439c.css" media="screen" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+      <!-- Highlight.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/ruby.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/shell.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script>
+    // Initialize highlight.js and KaTeX on page load and for dynamically added content
+    function initializeHighlightAndMath() {
+      // Highlight code blocks
+      if (typeof hljs !== 'undefined') {
+        document.querySelectorAll('pre code').forEach(function(block) {
+          // Skip if already highlighted to avoid warnings
+          if (!block.dataset.highlighted) {
+            hljs.highlightElement(block);
+          }
+        });
+      }
+      
+      // Render math expressions with KaTeX
+      if (typeof katex !== 'undefined') {
+        document.querySelectorAll('.katex-inline, .katex-display').forEach(function(element) {
+          var mathContent = element.getAttribute('data-math');
+          if (mathContent && !element.hasAttribute('data-rendered')) {
+            try {
+              if (element.classList.contains('katex-display')) {
+                katex.render(mathContent, element, { displayMode: true, throwOnError: false });
+              } else {
+                katex.render(mathContent, element, { displayMode: false, throwOnError: false });
+              }
+              element.setAttribute('data-rendered', 'true');
+            } catch (e) {
+              console.error('KaTeX rendering error:', e, 'Content:', mathContent);
+            }
+          }
+        });
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', initializeHighlightAndMath);
+    
+    // Also initialize when content is dynamically added (e.g., collapsed sections, tabs)
+    if (typeof jQuery !== 'undefined') {
+      jQuery(document).on('shown.bs.collapse shown.bs.tab', function() {
+        setTimeout(initializeHighlightAndMath, 100);
+      });
+    }
+  </script>
+
+  </head>
+  <body class="
+    signed_in
+    env_production
+    
+    
+    notranslate
+    "
+    translate="no"
+    data-theme-suffix=""
+    data-checker-special-theme="">
+      <input type="hidden" id="hbtn-slack-url" value="https://holberton-school-org.slack.com">
+      <nav class="navbar navbar-default navbar-fixed-top topbar visible-xs">
+  <div class="navbar-header">
+    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-mobile" aria-expanded="false">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/">
+      <div class="logo"></div>
+</a>  </div>
+
+  <div class="collapse navbar-collapse navigation" id="navbar-mobile">
+    <ul class="nav navbar-nav">
+      
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+    </ul>
+  </div>
+</nav>
+
+      <div class="hidden-xs navigation sidebar">
+  <a class="logo-container" id="logo-container" data-container="body" data-placement="right" data-toggle="tooltip" title="Home" href="/">
+    <div class="logo"></div>
+</a>
+  <ul>
+    
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+  </ul>
+</div>
+
+    <main>
+      <div id="layout-bars">
+        
+        
+        
+      </div>
+      <article class="">
+        
+
+<div class="project row container-max" id="project-show-container"
+>
+
+
+    <div class="sm-gap">
+    <div data-react-class="projects/ProjectHeader" data-react-props="{&quot;metadata&quot;:{&quot;level&quot;:&quot;Novice&quot;,&quot;author&quot;:&quot;Javier Valenzani&quot;,&quot;weight&quot;:1,&quot;migrated_to_sasheck&quot;:false,&quot;correction&quot;:{&quot;released&quot;:true,&quot;requires_manual_correction&quot;:true,&quot;manual_done_by&quot;:&quot;Kevin Viais&quot;,&quot;manual_done_at&quot;:&quot;2026-12-11T14:50:26.000+01:00&quot;}},&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3724,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;name&quot;:&quot;AI-Assisted Code Reviewer (printf)&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_manual&quot;},&quot;showMetadata&quot;:true,&quot;slackLink&quot;:null,&quot;tags&quot;:[],&quot;videoRoomLink&quot;:null}" data-react-cache-id="projects/ProjectHeader-0"></div>
+  </div>
+
+
+    
+
+  <div id="project_id" class="d-none" data-project-id="3724"></div>
+
+
+    <div>
+      <div class="tab-content mt-4">
+        <div role="tabpanel" class="tab-pane active" id="description">
+          <div class="panel panel-default position-relative" id="project-description">
+  <div class="panel-body text-justify">
+    <div class="project-description-markdown" data-markdown="true"><script type="application/json" class="project-markdown-data">"## Introduction and Context\r\n\r\nIn systems programming, **code review is not optional**. In C, subtle errors related to memory management, variadic arguments, pointer arithmetic, or undefined behavior can lead to crashes, vulnerabilities, or silent corruption.\r\n\r\nAt the same time, AI-assisted tools are increasingly used to review code. While these tools can provide fast feedback, they often struggle with:\r\n\r\n* Low-level memory semantics\r\n* Ownership and lifetime reasoning\r\n* Undefined or implementation-defined behavior\r\n* Architectural constraints imposed by real projects\r\n\r\nIn this project, students will use an AI tool as a **code reviewer** for a complete, non-trivial C codebase: an implementation of **`printf`**.\r\n\r\nThe analysis is performed **individually**, even if the `printf` project was originally developed in a team. In team cases, both students may analyze the same codebase, but **must produce independent analyses and reflections**.\r\n\r\nThe goal is not to improve or refactor the code, but to **evaluate the AI’s ability to reason about complex, low-level C code**, and to reflect critically on its strengths and limitations.\r\n\r\n---\r\n\r\n## Learning Objectives\r\n\r\nBy completing this project, the student will be able to:\r\n\r\n* Critically assess AI-generated feedback on a large C codebase\r\n* Identify incorrect assumptions, hallucinations, or unsafe recommendations\r\n* Reason about design decisions and constraints in a `printf` implementation\r\n* Analyze low-level concerns such as memory handling, variadic functions, and buffering\r\n* Distinguish superficial stylistic feedback from meaningful technical insights\r\n* Communicate a structured, technically sound critique in written form\r\n* Develop judgment about when AI-assisted code review is appropriate—and when it is not\r\n\r\n---\r\n\r\n## Resources\r\n\r\nStudents may consult, when needed:\r\n\r\n* The official `printf` project specification (provided)\r\n* `man printf`, `man stdarg`\r\n* GNU C Library documentation\r\n* Valgrind documentation (conceptual reference)\r\n* ISO C standard (selected sections)\r\n* Documentation or usage guidelines of the chosen AI tool\r\n\r\nA **reference implementation of `printf`** will be provided for students who did not complete the integration project.\r\n\r\n---\r\n\r\n## Final Notes\r\n\r\n* This is an **individual project**, even if `printf` was developed in a team.\r\n* Students may analyze the same code but must submit **independent work**.\r\n* AI is treated as a **fallible reviewer**, not an authority.\r\n* Ambiguity and disagreement are part of the learning objective.\r\n\r\n---"</script><div class="project-description-content">## Introduction and Context
+
+In systems programming, **code review is not optional**. In C, subtle errors related to memory management, variadic arguments, pointer arithmetic, or undefined behavior can lead to crashes, vulnerabilities, or silent corruption.
+
+At the same time, AI-assisted tools are increasingly used to review code. While these tools can provide fast feedback, they often struggle with:
+
+* Low-level memory semantics
+* Ownership and lifetime reasoning
+* Undefined or implementation-defined behavior
+* Architectural constraints imposed by real projects
+
+In this project, students will use an AI tool as a **code reviewer** for a complete, non-trivial C codebase: an implementation of **`printf`**.
+
+The analysis is performed **individually**, even if the `printf` project was originally developed in a team. In team cases, both students may analyze the same codebase, but **must produce independent analyses and reflections**.
+
+The goal is not to improve or refactor the code, but to **evaluate the AI’s ability to reason about complex, low-level C code**, and to reflect critically on its strengths and limitations.
+
+---
+
+## Learning Objectives
+
+By completing this project, the student will be able to:
+
+* Critically assess AI-generated feedback on a large C codebase
+* Identify incorrect assumptions, hallucinations, or unsafe recommendations
+* Reason about design decisions and constraints in a `printf` implementation
+* Analyze low-level concerns such as memory handling, variadic functions, and buffering
+* Distinguish superficial stylistic feedback from meaningful technical insights
+* Communicate a structured, technically sound critique in written form
+* Develop judgment about when AI-assisted code review is appropriate—and when it is not
+
+---
+
+## Resources
+
+Students may consult, when needed:
+
+* The official `printf` project specification (provided)
+* `man printf`, `man stdarg`
+* GNU C Library documentation
+* Valgrind documentation (conceptual reference)
+* ISO C standard (selected sections)
+* Documentation or usage guidelines of the chosen AI tool
+
+A **reference implementation of `printf`** will be provided for students who did not complete the integration project.
+
+---
+
+## Final Notes
+
+* This is an **individual project**, even if `printf` was developed in a team.
+* Students may analyze the same code but must submit **independent work**.
+* AI is treated as a **fallible reviewer**, not an authority.
+* Ambiguity and disagreement are part of the learning objective.
+
+---</div></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+          
+  <div class="d-flex justify-content-between align-items-center gap flex-wrap" id="task-heading-row" style="margin-bottom: 1rem;">
+    <h2 id="task-container" class="mt-0 mb-0">Tasks</h2>
+        <div class="report-issue-tasks-heading" style="flex-shrink: 0; margin-left: auto;">
+      <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#report-issue-modal">
+        <i class="glyphicon glyphicon-send" aria-hidden="true"></i>
+        Report an issue
+      </button>
+    </div>
+
+  <div class="modal fade" id="report-issue-modal" tabindex="-1" role="dialog" aria-labelledby="report-issue-title">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <form action="/projects/3724/issue_reports" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="agWQeNBjbXL-wG98FaZY1OEWsMPnNP8fiE0Cft7zvPQLvdWo3qVMinqXFcmj6HqPv8j2sKAewmjSjTgBydTTDw" autocomplete="off" />
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="report-issue-title">Report an issue</h4>
+          </div>
+          <div class="modal-body">
+            <p class="text-muted">Your message is sent to the academic team. Please be specific so we can fix it quickly.</p>
+            <div class="form-group">
+              <label for="issue_task_id">Related task (optional)</label>
+              <input type="hidden" name="task_index" id="issue_task_index" value="" autocomplete="off" />
+              <select name="task_id" id="issue_task_id" class="form-control">
+                <option value="">Not specific to one task</option>
+                  <option value="36383" data-task-index="0">Codebase Confirmation and Global Understanding</option>
+                  <option value="36384" data-task-index="1">Focus Area Selection</option>
+                  <option value="36385" data-task-index="2">AI-Assisted Code Review</option>
+                  <option value="36386" data-task-index="3">Analysis and Critique of AI Feedback</option>
+                  <option value="36387" data-task-index="4">Reflective Technical Blog Post</option>
+                  <option value="36388" data-task-index="5">Mentor Evaluation (Individual Analysis, Shared Codebase)</option>
+              </select>
+              <script>
+                (function () {
+                  var sel = document.getElementById('issue_task_id');
+                  var hid = document.getElementById('issue_task_index');
+                  if (!sel || !hid) return;
+                  function sync() {
+                    var opt = sel.options[sel.selectedIndex];
+                    hid.value = opt && opt.getAttribute('data-task-index') != null ? opt.getAttribute('data-task-index') : '';
+                  }
+                  sel.addEventListener('change', sync);
+                  sync();
+                })();
+              </script>
+            </div>
+            <div class="form-group">
+              <label for="issue_category">What kind of problem is it?</label>
+              <select name="category" id="issue_category" class="form-control" required>
+                <option value="">Choose a category…</option>
+                  <option value="resources">Problem with resources / links</option>
+                  <option value="content">Problem with content / instructions</option>
+                  <option value="checker">Problem with the checker</option>
+                  <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="issue_message">Describe the issue</label>
+              <textarea name="message" id="issue_message" class="form-control" rows="5" required maxlength="10000" placeholder="What went wrong? Which task, link, or checker output (if applicable)?"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send report</button>
+          </div>
+</form>      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="col-sm-12 col-md-12 col-lg-8 xol-xl-9" 
+       data-current-task-index="0" 
+       data-total-tasks="6">
+    <!-- All Tasks Display (initially hidden, shown one at a time via JS) -->
+      <div class="task-container" 
+           data-role="task36383" 
+           data-position="1" 
+           id="task-num-0"
+           style="display: block;">
+        <div class="panel panel-default task-card " id="task-36383">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>0. Codebase Confirmation and Global Understanding</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="36383" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-36383-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Objective\r\n\r\nEstablish context and demonstrate understanding of the full `printf` codebase before involving AI.\r\n\r\n### Instructions\r\n\r\n* Confirm which codebase you will analyze:\r\n    * Your own `printf` implementation, or\r\n    * The provided base implementation (if you did not complete the project).\r\n\r\n* Review **all source and header files**.\r\n* Identify:\r\n\t* Overall architecture\r\n\t* Major components and their responsibilities\r\n\t* Known constraints inherited from the original project\r\n\r\n\u003e You must **not modify** the code.\r\n\r\n### Expected Outcome\r\n\r\nA clear mental model of how the `printf` implementation works as a whole."</script><div class="task-description-content">### Objective
+
+Establish context and demonstrate understanding of the full `printf` codebase before involving AI.
+
+### Instructions
+
+* Confirm which codebase you will analyze:
+    * Your own `printf` implementation, or
+    * The provided base implementation (if you did not complete the project).
+
+* Review **all source and header files**.
+* Identify:
+	* Overall architecture
+	* Major components and their responsibilities
+	* Known constraints inherited from the original project
+
+&gt; You must **not modify** the code.
+
+### Expected Outcome
+
+A clear mental model of how the `printf` implementation works as a whole.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-36383-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="36383" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-36383-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-36383-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-36383-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-36383-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-36383-correction-requests-label" data-task-id="36383" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-36383-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+      <button class="btn btn-default get-sandbox-button" data-toggle="modal" data-target="#sandboxes-modal-task-36383">
+        <i aria-hidden="true" class="fa fa-terminal "></i> Get a sandbox
+</button>    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="36383" data-toggle="modal" data-target="#task-qa-review-36383-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-36383-modal" data-correction-id="1917062" data-task-id="36383">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">0. Codebase Confirmation and Global Understanding</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-36383" data-task-id="36383" data-correction-id="1917062">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195324"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="36383"
+                         data-check-id="195324"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-36383-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-36383-users-done-modal" data-task-id="36383" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;0. Codebase Confirmation and Global Understanding&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+    <div class="modal fade" id="sandboxes-modal-task-36383"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title">Recommended Sandboxes</h4></div><div class="modal-body"><div data-react-class="user_sandboxes/Sandboxes" data-react-props="{&quot;images&quot;:[{&quot;id&quot;:18,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Asia Pacific (Sydney)&quot;},{&quot;id&quot;:14,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Europe (Paris)&quot;},{&quot;id&quot;:17,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;South America (São Paulo)&quot;},{&quot;id&quot;:16,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;US East (N. Virginia)\t&quot;}],&quot;sandboxesUri&quot;:&quot;/user_sandboxes&quot;,&quot;sshKeysUri&quot;:&quot;/user_sandboxes/ssh_keys&quot;,&quot;vpnConfigsUri&quot;:&quot;/user_sandboxes/vpn_configs&quot;,&quot;csrfToken&quot;:&quot;08EiJ06wxF1JlS837YQ4v7hzDx46V-CkCLV26NfN6QG6IgnPV829IYkqjmu-KmCu7r-4XhyjhDwuTsXu6wZiZg&quot;,&quot;maxNumberOfContainers&quot;:2,&quot;standalone&quot;:true,&quot;modalId&quot;:&quot;sandboxes-modal-task-36383&quot;}" data-react-cache-id="user_sandboxes/Sandboxes-0"></div></div></div></div></div>
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task36384" 
+           data-position="2" 
+           id="task-num-1"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-36384">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>1. Focus Area Selection</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="36384" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-36384-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"## Focus Area Selection\r\n\r\n### Objective\r\n\r\nDefine a precise analytical scope within a large codebase.\r\n\r\n**Description:**\r\nAlthough the analysis covers the **entire codebase**, the student must select **one primary focus area** from a predefined list.\r\n\r\nThe chosen area will be analyzed **in depth**, while the rest of the code is discussed at a higher level.\r\n\r\n## Focus Areas (Choose only one):\r\n\r\n1. **Format String Parsing \u0026 Specifier Resolution**\r\n   Parsing logic, tokenization, specifier detection, error handling for malformed formats.\r\n2. **Variadic Argument Handling (`va_list`)**\r\n   Use of `va_start`, `va_arg`, `va_copy`, argument lifetime, ordering, and safety.\r\n3. **Memory Management \u0026 Allocation Strategy**\r\n   Dynamic allocation, ownership, lifetime, error handling, and leak risks.\r\n4. **Output Buffering \u0026 Write Optimization**\r\n   Buffer size decisions, flushing strategy, number of `write` calls, trade-offs.\r\n5. **Error Handling \u0026 Edge Cases**\r\n   NULL handling, invalid specifiers, boundary conditions, undefined behavior.\r\n\r\n\u003e The selected area must be explicitly stated and justified.\r\n\r\n### Instructions\r\n\r\n* Select **exactly one** focus area from the list.\r\n* If the printf project was developed individually, you may select any focus area.\r\n* If the printf project was developed in a team:\r\n    * Each team member must select a **different** focus area\r\n    * Focus areas **cannot overlap**\r\n\r\nThe selected focus area:\r\n  * Will guide your deep technical analysis\r\n  * Will be evaluated individually, even when the codebase is shared\r\n\r\n* In your report, explicitly state:\r\n    * The selected focus area\r\n    * Why it is technically relevant in a `printf` implementation\r\n\r\n* You will analyze the **entire codebase**, but:\r\n    * The selected area must receive **deep, technical scrutiny**\r\n    * Other areas may be discussed at a higher level\r\n\r\n### Expected Outcome\r\n\r\nA clearly stated and justified analytical focus."</script><div class="task-description-content">## Focus Area Selection
+
+### Objective
+
+Define a precise analytical scope within a large codebase.
+
+**Description:**
+Although the analysis covers the **entire codebase**, the student must select **one primary focus area** from a predefined list.
+
+The chosen area will be analyzed **in depth**, while the rest of the code is discussed at a higher level.
+
+## Focus Areas (Choose only one):
+
+1. **Format String Parsing &amp; Specifier Resolution**
+   Parsing logic, tokenization, specifier detection, error handling for malformed formats.
+2. **Variadic Argument Handling (`va_list`)**
+   Use of `va_start`, `va_arg`, `va_copy`, argument lifetime, ordering, and safety.
+3. **Memory Management &amp; Allocation Strategy**
+   Dynamic allocation, ownership, lifetime, error handling, and leak risks.
+4. **Output Buffering &amp; Write Optimization**
+   Buffer size decisions, flushing strategy, number of `write` calls, trade-offs.
+5. **Error Handling &amp; Edge Cases**
+   NULL handling, invalid specifiers, boundary conditions, undefined behavior.
+
+&gt; The selected area must be explicitly stated and justified.
+
+### Instructions
+
+* Select **exactly one** focus area from the list.
+* If the printf project was developed individually, you may select any focus area.
+* If the printf project was developed in a team:
+    * Each team member must select a **different** focus area
+    * Focus areas **cannot overlap**
+
+The selected focus area:
+  * Will guide your deep technical analysis
+  * Will be evaluated individually, even when the codebase is shared
+
+* In your report, explicitly state:
+    * The selected focus area
+    * Why it is technically relevant in a `printf` implementation
+
+* You will analyze the **entire codebase**, but:
+    * The selected area must receive **deep, technical scrutiny**
+    * Other areas may be discussed at a higher level
+
+### Expected Outcome
+
+A clearly stated and justified analytical focus.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-36384-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="36384" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-36384-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-36384-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-36384-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-36384-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-36384-correction-requests-label" data-task-id="36384" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-36384-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+      <button class="btn btn-default get-sandbox-button" data-toggle="modal" data-target="#sandboxes-modal-task-36384">
+        <i aria-hidden="true" class="fa fa-terminal "></i> Get a sandbox
+</button>    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="36384" data-toggle="modal" data-target="#task-qa-review-36384-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-36384-modal" data-correction-id="1917062" data-task-id="36384">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">1. Focus Area Selection</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-36384" data-task-id="36384" data-correction-id="1917062">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195325"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="36384"
+                         data-check-id="195325"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-36384-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-36384-users-done-modal" data-task-id="36384" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;1. Focus Area Selection&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+    <div class="modal fade" id="sandboxes-modal-task-36384"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title">Recommended Sandboxes</h4></div><div class="modal-body"><div data-react-class="user_sandboxes/Sandboxes" data-react-props="{&quot;images&quot;:[{&quot;id&quot;:18,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Asia Pacific (Sydney)&quot;},{&quot;id&quot;:14,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Europe (Paris)&quot;},{&quot;id&quot;:17,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;South America (São Paulo)&quot;},{&quot;id&quot;:16,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;US East (N. Virginia)\t&quot;}],&quot;sandboxesUri&quot;:&quot;/user_sandboxes&quot;,&quot;sshKeysUri&quot;:&quot;/user_sandboxes/ssh_keys&quot;,&quot;vpnConfigsUri&quot;:&quot;/user_sandboxes/vpn_configs&quot;,&quot;csrfToken&quot;:&quot;O5HRgvIoU973q5JW8JG1PhFQIyT5j26IQLnjFeuW0tFScvpq61UqojcUMwqjP-0vR5yUZN97ChBmQlAT111Ztg&quot;,&quot;maxNumberOfContainers&quot;:2,&quot;standalone&quot;:true,&quot;modalId&quot;:&quot;sandboxes-modal-task-36384&quot;}" data-react-cache-id="user_sandboxes/Sandboxes-0"></div></div></div></div></div>
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task36385" 
+           data-position="3" 
+           id="task-num-2"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-36385">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>2. AI-Assisted Code Review</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="36385" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-36385-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Objective\r\n\r\nUse an AI tool as a **code reviewer**, not as an author or refactoring tool.\r\n\r\n### Instructions\r\n\r\n* Submit the **entire `printf` codebase** to an AI tool.\r\n* Design a prompt that explicitly requests feedback on:\r\n    * Code structure and readability\r\n    * Logical correctness\r\n    * Memory safety and low-level concerns\r\n    * Edge cases and undefined behavior\r\n    * Efficiency and architectural decisions\r\n\r\n* Do **not** ask the AI to:\r\n    * Rewrite the code\r\n    * Optimize the code\r\n    * Fix issues automatically\r\n\r\n\u003e You must preserve the **exact prompt** used as part of your documentation.\r\n\r\n### Expected Outcome\r\n\r\nA complete AI-generated code review response."</script><div class="task-description-content">### Objective
+
+Use an AI tool as a **code reviewer**, not as an author or refactoring tool.
+
+### Instructions
+
+* Submit the **entire `printf` codebase** to an AI tool.
+* Design a prompt that explicitly requests feedback on:
+    * Code structure and readability
+    * Logical correctness
+    * Memory safety and low-level concerns
+    * Edge cases and undefined behavior
+    * Efficiency and architectural decisions
+
+* Do **not** ask the AI to:
+    * Rewrite the code
+    * Optimize the code
+    * Fix issues automatically
+
+&gt; You must preserve the **exact prompt** used as part of your documentation.
+
+### Expected Outcome
+
+A complete AI-generated code review response.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-36385-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="36385" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-36385-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-36385-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-36385-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-36385-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-36385-correction-requests-label" data-task-id="36385" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-36385-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+      <button class="btn btn-default get-sandbox-button" data-toggle="modal" data-target="#sandboxes-modal-task-36385">
+        <i aria-hidden="true" class="fa fa-terminal "></i> Get a sandbox
+</button>    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="36385" data-toggle="modal" data-target="#task-qa-review-36385-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-36385-modal" data-correction-id="1917062" data-task-id="36385">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">2. AI-Assisted Code Review</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-36385" data-task-id="36385" data-correction-id="1917062">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195326"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="36385"
+                         data-check-id="195326"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-36385-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-36385-users-done-modal" data-task-id="36385" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;2. AI-Assisted Code Review&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+    <div class="modal fade" id="sandboxes-modal-task-36385"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title">Recommended Sandboxes</h4></div><div class="modal-body"><div data-react-class="user_sandboxes/Sandboxes" data-react-props="{&quot;images&quot;:[{&quot;id&quot;:18,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Asia Pacific (Sydney)&quot;},{&quot;id&quot;:14,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Europe (Paris)&quot;},{&quot;id&quot;:17,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;South America (São Paulo)&quot;},{&quot;id&quot;:16,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;US East (N. Virginia)\t&quot;}],&quot;sandboxesUri&quot;:&quot;/user_sandboxes&quot;,&quot;sshKeysUri&quot;:&quot;/user_sandboxes/ssh_keys&quot;,&quot;vpnConfigsUri&quot;:&quot;/user_sandboxes/vpn_configs&quot;,&quot;csrfToken&quot;:&quot;XYvQLzII-Zg7FMgVokdBeAXL6Wud8Jl7pyfteBWUQhI0aPvHK3WA5PuraUnx6RlpUwdeK7sE_eOB3F5-KV_JdQ&quot;,&quot;maxNumberOfContainers&quot;:2,&quot;standalone&quot;:true,&quot;modalId&quot;:&quot;sandboxes-modal-task-36385&quot;}" data-react-cache-id="user_sandboxes/Sandboxes-0"></div></div></div></div></div>
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task36386" 
+           data-position="4" 
+           id="task-num-3"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-36386">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>3. Analysis and Critique of AI Feedback</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="36386" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-36386-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Objective\r\n\r\nEvaluate the AI’s feedback critically and technically.\r\n\r\n### Instructions\r\n\r\n* Analyze the AI’s feedback across the **entire codebase**.\r\n* Perform a **deep critique** of the feedback related to your selected focus area.\r\n* Classify AI feedback into categories such as:\r\n    * Correct and useful\r\n    * Superficial or generic\r\n    * Incorrect or misleading\r\n    * Unsafe or technically invalid\r\n\r\n* You are expected to:\r\n    * Explicitly **disagree** with the AI when justified\r\n    * Explain *why* feedback is wrong or incomplete\r\n    * State uncertainty when you cannot fully verify a claim\r\n\r\nBlind agreement will be considered a failure of analysis.\r\n\r\n### Expected Outcome\r\n\r\nA reasoned, technically grounded evaluation of the AI’s review."</script><div class="task-description-content">### Objective
+
+Evaluate the AI’s feedback critically and technically.
+
+### Instructions
+
+* Analyze the AI’s feedback across the **entire codebase**.
+* Perform a **deep critique** of the feedback related to your selected focus area.
+* Classify AI feedback into categories such as:
+    * Correct and useful
+    * Superficial or generic
+    * Incorrect or misleading
+    * Unsafe or technically invalid
+
+* You are expected to:
+    * Explicitly **disagree** with the AI when justified
+    * Explain *why* feedback is wrong or incomplete
+    * State uncertainty when you cannot fully verify a claim
+
+Blind agreement will be considered a failure of analysis.
+
+### Expected Outcome
+
+A reasoned, technically grounded evaluation of the AI’s review.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-36386-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="36386" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-36386-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-36386-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-36386-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-36386-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-36386-correction-requests-label" data-task-id="36386" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-36386-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+      <button class="btn btn-default get-sandbox-button" data-toggle="modal" data-target="#sandboxes-modal-task-36386">
+        <i aria-hidden="true" class="fa fa-terminal "></i> Get a sandbox
+</button>    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="36386" data-toggle="modal" data-target="#task-qa-review-36386-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-36386-modal" data-correction-id="1917062" data-task-id="36386">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">3. Analysis and Critique of AI Feedback</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-36386" data-task-id="36386" data-correction-id="1917062">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195327"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="36386"
+                         data-check-id="195327"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-36386-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-36386-users-done-modal" data-task-id="36386" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;3. Analysis and Critique of AI Feedback&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+    <div class="modal fade" id="sandboxes-modal-task-36386"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title">Recommended Sandboxes</h4></div><div class="modal-body"><div data-react-class="user_sandboxes/Sandboxes" data-react-props="{&quot;images&quot;:[{&quot;id&quot;:18,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Asia Pacific (Sydney)&quot;},{&quot;id&quot;:14,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Europe (Paris)&quot;},{&quot;id&quot;:17,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;South America (São Paulo)&quot;},{&quot;id&quot;:16,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;US East (N. Virginia)\t&quot;}],&quot;sandboxesUri&quot;:&quot;/user_sandboxes&quot;,&quot;sshKeysUri&quot;:&quot;/user_sandboxes/ssh_keys&quot;,&quot;vpnConfigsUri&quot;:&quot;/user_sandboxes/vpn_configs&quot;,&quot;csrfToken&quot;:&quot;-w7QbYa89xiyc7ZHHuGDG5qwp2cSbrTSIy6YY8n8DQ6S7fuFn8GOZHLMFxtNT9sKzHwQJzSa0EoF1Stl9TeGaQ&quot;,&quot;maxNumberOfContainers&quot;:2,&quot;standalone&quot;:true,&quot;modalId&quot;:&quot;sandboxes-modal-task-36386&quot;}" data-react-cache-id="user_sandboxes/Sandboxes-0"></div></div></div></div></div>
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task36387" 
+           data-position="5" 
+           id="task-num-4"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-36387">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>4. Reflective Technical Blog Post</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="36387" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-36387-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"### Objective\r\n\r\nCommunicate your analysis clearly and professionally.\r\n\r\n### Instructions\r\n\r\nWrite a blog post with the following mandatory sections:\r\n\r\n1. **Introduction**\r\n   Context of the `printf` project and scope of analysis.\r\n\r\n2. **Focus Area**\r\n   Selected focus area and justification.\r\n\r\n3. **AI Prompt**\r\n   Exact prompt used (verbatim).\r\n\r\n4. **Summary of AI Feedback**\r\n   Synthesized overview (not raw output).\r\n\r\n5. **Critical Evaluation**\r\n   Detailed critique, with emphasis on the selected focus area.\r\n\r\n6. **Reflection on AI as a Reviewer**\r\n   Strengths, limitations, risks in low-level C code.\r\n\r\n7. **Conclusion**\r\n   When (and if) AI should be trusted for reviewing systems code.\r\n\r\nTone must be analytical and technical.\r\n\r\n### Expected Outcome\r\n\r\nA structured, coherent, and critical technical blog post.\r\n\r\nPublish your post on Linkedin, Medium or any other professional social network. This will help you start building your personal brand. Share the URL in the box below."</script><div class="task-description-content">### Objective
+
+Communicate your analysis clearly and professionally.
+
+### Instructions
+
+Write a blog post with the following mandatory sections:
+
+1. **Introduction**
+   Context of the `printf` project and scope of analysis.
+
+2. **Focus Area**
+   Selected focus area and justification.
+
+3. **AI Prompt**
+   Exact prompt used (verbatim).
+
+4. **Summary of AI Feedback**
+   Synthesized overview (not raw output).
+
+5. **Critical Evaluation**
+   Detailed critique, with emphasis on the selected focus area.
+
+6. **Reflection on AI as a Reviewer**
+   Strengths, limitations, risks in low-level C code.
+
+7. **Conclusion**
+   When (and if) AI should be trusted for reviewing systems code.
+
+Tone must be analytical and technical.
+
+### Expected Outcome
+
+A structured, coherent, and critical technical blog post.
+
+Publish your post on Linkedin, Medium or any other professional social network. This will help you start building your personal brand. Share the URL in the box below.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-36387-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="36387" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-36387-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              1
+            </span>
+            <span class="text-muted" id="task-36387-score-info-points" style="font-size: 20px; font-weight: 600;">/1</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pt
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-36387-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-36387-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-36387-correction-requests-label" data-task-id="36387" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-36387-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+      <button class="btn btn-default get-sandbox-button" data-toggle="modal" data-target="#sandboxes-modal-task-36387">
+        <i aria-hidden="true" class="fa fa-terminal "></i> Get a sandbox
+</button>    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="36387" data-toggle="modal" data-target="#task-qa-review-36387-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-36387-modal" data-correction-id="1917062" data-task-id="36387">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">4. Reflective Technical Blog Post</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+      <div class="list-group-item">
+        <div class="blog_post_div">
+          <h4>Add URLs here:</h4>
+
+          <div class="input-group">
+            <input id="input_36387" type="text" value="" class="form-control">
+            <span class="input-group-btn">
+              <button data-task-requesting="0" data-user-id="15556" data-task-id="36387" type="button" class="add_task_url btn btn-primary">
+                Save
+              </button>
+            </span>
+          </div>
+
+          <div class="task_url_error_msg" data-task-id="36387"></div>
+
+          <ol class="list_36387 sm-gap">
+              <li>
+                <a target="_blank" href="https://lnkd.in/p/em6jAVHC">https://lnkd.in/p/em6jAVHC</a>
+                <button data-task-requesting="0" id="36387" type="button" data-task-id="36387" data-task-url-id="119437" class="remove_blog_post btn btn-xs btn-default ml-2">
+                  Remove
+                </button>
+              </li>
+          </ol>
+
+        </div>
+      </div>
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+      <div class="list-group-item">
+        <h4 class="task-section-heading">Self Validation</h4>
+        <div id="self-validation-checks-36387" data-task-id="36387" data-correction-id="1917062">
+            <div class="self-validation-check-item checked" 
+                 data-check-id="195328"
+                 data-checked="true">
+              <label class="self-validation-check-label">
+                <div class="self-validation-checkbox-wrapper">
+                  <input type="checkbox" 
+                         class="self-validation-checkbox" 
+                         data-task-id="36387"
+                         data-check-id="195328"
+                         data-check-points="1"
+                         checked>
+                </div>
+                <div class="self-validation-check-text">
+                  <p>Mark task as completed</p>
+
+                </div>
+              </label>
+            </div>
+        </div>
+      </div>
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-36387-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-36387-users-done-modal" data-task-id="36387" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;4. Reflective Technical Blog Post&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+    <div class="modal fade" id="sandboxes-modal-task-36387"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title">Recommended Sandboxes</h4></div><div class="modal-body"><div data-react-class="user_sandboxes/Sandboxes" data-react-props="{&quot;images&quot;:[{&quot;id&quot;:18,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Asia Pacific (Sydney)&quot;},{&quot;id&quot;:14,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Europe (Paris)&quot;},{&quot;id&quot;:17,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;South America (São Paulo)&quot;},{&quot;id&quot;:16,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;US East (N. Virginia)\t&quot;}],&quot;sandboxesUri&quot;:&quot;/user_sandboxes&quot;,&quot;sshKeysUri&quot;:&quot;/user_sandboxes/ssh_keys&quot;,&quot;vpnConfigsUri&quot;:&quot;/user_sandboxes/vpn_configs&quot;,&quot;csrfToken&quot;:&quot;8OuxSsQW_mwSyXPHxRnI6pKW7ixuKJNypCu0MlbHOMuZCJqi3WuHENJ20puWt5D7xFpZbEjc9-qC0Ac0agyzrA&quot;,&quot;maxNumberOfContainers&quot;:2,&quot;standalone&quot;:true,&quot;modalId&quot;:&quot;sandboxes-modal-task-36387&quot;}" data-react-cache-id="user_sandboxes/Sandboxes-0"></div></div></div></div></div>
+</div>
+
+      </div>
+      <div class="task-container" 
+           data-role="task36388" 
+           data-position="6" 
+           id="task-num-5"
+           style="display: none;">
+        <div class="panel panel-default task-card " id="task-36388">
+  <span id="user_id" data-id="15556"></span>
+
+  <div class="panel-heading panel-heading-actions">
+    <h3 class="panel-title" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <span>5. Mentor Evaluation (Individual Analysis, Shared Codebase)</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-link task-help-icon" 
+                  data-task-id="36388" 
+                  data-batch-id="1515"
+                  data-toggle="modal"
+                  data-target="#task-36388-users-done-modal"
+                  data-placement="left"
+                  title="Help - Who has already finished the task"
+                  style="padding: 0; color: #666; text-decoration: none; font-size: inherit; vertical-align: baseline;">
+            <i class="fa fa-users" style="font-size: inherit;"></i>
+          </button>
+      </div>
+    </h3>
+  </div>
+
+  <div class="panel-body">
+    <span id="user_id" data-id="15556"></span>
+
+    <!-- Progress vs Score -->
+
+    <!-- Task Body -->
+    <div class="task-description-markdown" data-markdown="true"><script type="application/json" class="task-markdown-data">"###  Objective\r\n\r\nEvaluate the student’s analytical judgment **in context**, considering both:\r\n\r\n* The individual AI-assisted analysis, and\r\n* The quality of the underlying `printf` project.\r\n\r\n### Evaluation Rules\r\n\r\n* This task is evaluated by a **mentor or tutor**, not by peers.\r\n* If `printf` was developed in a team:\r\n    * Both students are evaluated **together regarding the project**\r\n    * Each student must have selected a **different focus area**\r\n    * Each student must submit an **independent report**\r\n  \r\n* The mentor will:\r\n    * Review both reports\r\n    * Evaluate each focus area independently\r\n    * Perform a **global evaluation of the `printf` project**\r\n\r\nThe final evaluation combines **individual analytical quality** with **shared project quality**."</script><div class="task-description-content">###  Objective
+
+Evaluate the student’s analytical judgment **in context**, considering both:
+
+* The individual AI-assisted analysis, and
+* The quality of the underlying `printf` project.
+
+### Evaluation Rules
+
+* This task is evaluated by a **mentor or tutor**, not by peers.
+* If `printf` was developed in a team:
+    * Both students are evaluated **together regarding the project**
+    * Each student must have selected a **different focus area**
+    * Each student must submit an **independent report**
+  
+* The mentor will:
+    * Review both reports
+    * Evaluate each focus area independently
+    * Perform a **global evaluation of the `printf` project**
+
+The final evaluation combines **individual analytical quality** with **shared project quality**.</div></div>
+
+    <!-- Technical information (Repo) - inside task description -->
+  </div>
+
+  
+
+
+  <!-- Score container - full width at the end (only when task has online checks) -->
+    
+    <div class="task-score-block">
+      <h4 class="task-section-heading">Score of the task</h4>
+      <div id="task-36388-score-info-container" class="task-result-toggle task-score-in-description" data-task-id="36388" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 8px; padding: 12px 16px; border: 2px solid #28a745; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer;">
+        <div class="text-center">
+          <div style="font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px;">
+            <span class="text-success" id="task-36388-score-info-score" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+              54
+            </span>
+            <span class="text-muted" id="task-36388-score-info-points" style="font-size: 20px; font-weight: 600;">/54</span>
+            <span class="text-muted" style="font-size: 14px; font-weight: 500; margin-left: 4px;">
+              pts
+            </span>
+          </div>
+          <div style="margin-top: 6px;">
+            <span class="label label-success" id="task-36388-score-info-percentage" style="font-size: 13px; padding: 4px 10px; font-weight: bold; border-radius: 12px;">
+              100.0%
+            </span>
+          </div>
+          <div id="task-36388-correction-requests-container" style="margin-top: 8px; display: none;">
+            <span class="label label-success task-result-toggle" id="task-36388-correction-requests-label" data-task-id="36388" style="font-size: 11px; padding: 4px 8px; cursor: pointer; display: inline-block;">
+              <span class="glyphicon glyphicon-exclamation-sign"></span> <span id="task-36388-correction-requests-count">0</span> correction requests
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- My Answer block - just above buttons -->
+
+  <!-- Buttons block - separate block just under task description -->
+      <div class="task-buttons-block">
+        
+
+
+
+  <div class="run-correction-button-wrapper ">
+
+      <button class="btn btn-default get-sandbox-button" data-toggle="modal" data-target="#sandboxes-modal-task-36388">
+        <i aria-hidden="true" class="fa fa-terminal "></i> Get a sandbox
+</button>    
+        <button name="button" type="submit" class="btn btn-default qa-review-button" data-task-id="36388" data-toggle="modal" data-target="#task-qa-review-36388-modal">
+          <i aria-hidden="true" class="fa fa-commenting "></i> QA Review
+</button>      <div class="modal fade task_get_qa_review" id="task-qa-review-36388-modal" data-correction-id="1917062" data-task-id="36388">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">5. Mentor Evaluation (Individual Analysis, Shared Codebase)</h4>
+            </div>
+            <div class="modal-body">
+                <div class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div class="review-container">
+                    <div class="review-corrector"></div>
+                    <div class="review-github well" style="display:none">
+                        <h5>Commit used:</h5>
+                        <ul>
+                            <li style="display:none"><strong>User:</strong> <code class="review-github-id"></code> <span class="review-github-name">---</span></li>
+                            <li style="display:none"><strong>URL:</strong> <a class="review-github-url" target="_blank">Click here</a></li>
+                            <li style="display:none"><strong>ID:</strong> <code class="review-github-commit_id">---</code></li>
+                            <li style="display:none"><strong>Author:</strong> <span class="review-github-committer_username">---</span></li>
+                            <li style="display:none"><strong>Subject:</strong> <em class="review-github-subject">---</em></li>
+                            <li style="display:none"><strong>Date:</strong> <span class="review-github-datetime">---</span></li>
+                        </ul>
+                    </div>
+                    <div class="review-percentage_down"></div>
+                    <ul class="review-checks list-group sm-gap"></ul>
+                    <div class="review-comment"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+
+
+
+</div>
+
+      </div>
+
+  <div class="list-group">
+    <!-- Task URLs -->
+
+    <!-- Task Files -->
+
+
+
+    <!-- Self-paced manual review -->
+
+    <!-- Self validation checks -->
+
+    <!-- Inline review your work section for students -->
+  </div>
+
+  <!-- Panel footer - Controls -->
+  <div class="panel-footer task-result-footer" id="task-36388-result-footer" style="display: none;">
+      
+      
+        <div class="modal fade users-done-modal" id="task-36388-users-done-modal" data-task-id="36388" data-batch-id="1515">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Students who are done with &quot;5. Mentor Evaluation (Individual Analysis, Shared Codebase)&quot;</h4>
+      </div>
+      <div class="modal-body">
+        <div class="list-group">
+        </div>
+        <div class="spinner" style="display: none;">
+          <div class="bounce1"></div>
+          <div class="bounce2"></div>
+          <div class="bounce3"></div>
+        </div>
+        <div class="error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+
+    <div class="modal fade" id="sandboxes-modal-task-36388"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title">Recommended Sandboxes</h4></div><div class="modal-body"><div data-react-class="user_sandboxes/Sandboxes" data-react-props="{&quot;images&quot;:[{&quot;id&quot;:18,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Asia Pacific (Sydney)&quot;},{&quot;id&quot;:14,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;Europe (Paris)&quot;},{&quot;id&quot;:17,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;South America (São Paulo)&quot;},{&quot;id&quot;:16,&quot;name&quot;:&quot;ubuntu_2204&quot;,&quot;aws_region&quot;:&quot;US East (N. Virginia)\t&quot;}],&quot;sandboxesUri&quot;:&quot;/user_sandboxes&quot;,&quot;sshKeysUri&quot;:&quot;/user_sandboxes/ssh_keys&quot;,&quot;vpnConfigsUri&quot;:&quot;/user_sandboxes/vpn_configs&quot;,&quot;csrfToken&quot;:&quot;2leP3FKWu7_Jsj7MK90eGw46x2znKvudI_KJ_fnaEAOztKQ0S-vCwwkNn5B4c0YKWPZwLMHenwUFCTr7xRGbZA&quot;,&quot;maxNumberOfContainers&quot;:2,&quot;standalone&quot;:true,&quot;modalId&quot;:&quot;sandboxes-modal-task-36388&quot;}" data-react-cache-id="user_sandboxes/Sandboxes-0"></div></div></div></div></div>
+</div>
+
+      </div>
+
+    <!-- Task List Header with Progress Indicator -->
+    <div class="panel panel-default" style="margin-top: 20px; margin-bottom: 20px; background-color: #f5f5f5; border-radius: 8px;">
+      <div class="panel-body" style="padding: 20px;">
+        <div class="d-flex align-items-center justify-content-center mb-3">
+          <div style="margin-right: 10px;">
+            <svg class="tasks-list-header-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Hamburger menu lines -->
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="#dc3545" stroke-width="2" stroke-linecap="round"/>
+              <!-- Checkmarks on top two lines -->
+              <path d="M6 6L8 8L10 6" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M6 12L8 14L10 12" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- Dot on bottom line -->
+              <circle cx="8" cy="18" r="2" fill="#dc3545"/>
+            </svg>
+          </div>
+          <h3 class="panel-title" style="margin: 0; font-weight: bold; color: #333;">
+            Tasks list
+          </h3>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div id="task-progress-indicator-wrapper" style="margin: 20px 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; width: 100%;">
+          <style>
+            #task-progress-indicator-wrapper::-webkit-scrollbar {
+              display: none;
+            }
+            #task-progress-indicator {
+              width: 100%;
+            }
+          </style>
+          <div id="task-progress-indicator" class="d-flex align-items-center justify-content-center" style="min-width: max-content; padding: 10px 0; width: 100%;">
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="0">
+                <div class="task-progress-circle task-progress-circle--current" 
+                     data-task-index="0"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #dc3545;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #dc3545;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  0
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="1">
+                <div class="task-progress-circle" 
+                     data-task-index="1"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  1
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="2">
+                <div class="task-progress-circle" 
+                     data-task-index="2"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  2
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="3">
+                <div class="task-progress-circle" 
+                     data-task-index="3"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  3
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="4">
+                <div class="task-progress-circle" 
+                     data-task-index="4"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  4
+                </div>
+                
+                <!-- Connector Line -->
+                  <div class="task-connector-line" 
+                       style="
+                         width: 40px;
+                         height: 2px;
+                         background-color: #d3d3d3;
+                         margin: 0 5px;
+                         flex-shrink: 0;
+                       "></div>
+              </div>
+              
+              <!-- Task Circle -->
+              <div class="task-progress-item d-flex align-items-center" 
+                   data-task-index="5">
+                <div class="task-progress-circle" 
+                     data-task-index="5"
+                     style="
+                       width: 40px;
+                       height: 40px;
+                       border-radius: 50%;
+                       border: 2px solid #d3d3d3;
+                       background-color: #fff;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                       font-weight: bold;
+                       color: #666;
+                       font-size: 16px;
+                       cursor: pointer;
+                       flex-shrink: 0;
+                     ">
+                  5
+                </div>
+                
+                <!-- Connector Line -->
+              </div>
+          </div>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div id="task-list-nav-buttons" class="d-flex justify-content-between align-items-center" style="margin-top: 20px;">
+            <div></div>
+          
+          <span id="task-counter" 
+                style="color: #666; font-weight: bold;" 
+                data-translation-template="Task %{current} of %{total}">
+            Task 0 of 5
+          </span>
+          
+            <button id="task-nav-next" 
+                    class="btn btn-primary" 
+                    data-task-index="1">
+              <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+            </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  
+    <div class="col-sm-12 col-md-12 hidden-lg">
+        <div data-react-class="projects/ProjectReview" data-react-props="{&quot;style&quot;:&quot;line&quot;,&quot;correction&quot;:{&quot;statusURI&quot;:&quot;/corrections/1917062/status_self_paced.json&quot;,&quot;startReviewURI&quot;:&quot;/corrections/1917062/start_auto_review_self_paced.json&quot;},&quot;csrfToken&quot;:&quot;lNIDZvZ65zmHfEjeEuVDc_6g0W624vV-yzXp_J0WRkP9MSiO7weeRUfD6YJBSxtiqGxmLpAWkebtzlr6od3NJA&quot;,&quot;nextProject&quot;:{&quot;details&quot;:{&quot;curriculum_completed&quot;:false,&quot;message&quot;:&quot;Next project: C - Simple Shell&quot;,&quot;uri&quot;:&quot;/projects/2174&quot;},&quot;fetchURI&quot;:&quot;/projects/3724/next&quot;},&quot;pollingInterval&quot;:10000,&quot;progress&quot;:{&quot;auto_review&quot;:{&quot;can_execute&quot;:false,&quot;completion&quot;:null,&quot;inability_to_execute_reason&quot;:&quot;done&quot;},&quot;tasks&quot;:[{&quot;id&quot;:36383,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36384,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36385,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36386,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36387,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36388,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:54,&quot;score&quot;:54.0},&quot;correction_requests_count&quot;:0}],&quot;summary&quot;:{&quot;completion&quot;:100.0,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:null}},&quot;can_skip&quot;:true,&quot;can_start_peer_review&quot;:false},&quot;peerReview&quot;:{&quot;availableReviewersURI&quot;:&quot;/corrections/1917062/available_reviewers.json&quot;,&quot;canReviewPeerDirectly&quot;:false,&quot;correctCorrectionURI&quot;:&quot;https://intranet.hbtn.io/corrections/1917062/correct&quot;,&quot;qaReviewsURI&quot;:&quot;/corrections/to_review&quot;,&quot;readyForReviewURI&quot;:&quot;/corrections/1917062/toggle_ready_for_review.json&quot;,&quot;reviewDeadline&quot;:null,&quot;synchronousManualReview&quot;:false},&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3724,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;name&quot;:&quot;AI-Assisted Code Reviewer (printf)&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_manual&quot;},&quot;skipURI&quot;:&quot;/corrections/1917062/skip&quot;,&quot;taskLevelReviewTypeHumanized&quot;:null,&quot;hasManualChecks&quot;:true}" data-react-cache-id="projects/ProjectReview-0"></div>
+
+      
+          <div class="panel panel-default project-navigation-buttons" style="margin-bottom: 20px; margin-top: 20px; clear: both;">
+            <div class="panel-body">
+              <div class="d-flex justify-content-around flex-wrap" style="gap: 10px;">
+                  <div>
+                    <a data-toggle="tooltip" title="Integration Project: printf" class="btn btn-primary" role="button" href="/projects/3823">
+                      <span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span> Previous project
+</a>                  </div>
+                  <div>
+                      <form action=/corrections/1917062/skip method="post" style="display: inline;">
+                        <input
+                          name="authenticity_token"
+                          type="hidden"
+                          value=PYQNlXFYsKlTY5uYVXQQTyZ_V5no8kz9tYZdfeWDs9NUZyZ9aCXJ1ZPcOsQG2khecLPg2c4GKGWTfe572Ug4tA
+                        />
+                        <button class="btn btn-primary" type="submit">
+                          Next project <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+                        </button>
+                      </form>
+                  </div>
+              </div>
+            </div>
+          </div>
+    </div>
+
+  <div class="col-xl-3 col-lg-4 hidden-xs hidden-sm hidden-md sticky-nav">
+          <div data-react-class="projects/ProjectReview" data-react-props="{&quot;style&quot;:&quot;column&quot;,&quot;correction&quot;:{&quot;statusURI&quot;:&quot;/corrections/1917062/status_self_paced.json&quot;,&quot;startReviewURI&quot;:&quot;/corrections/1917062/start_auto_review_self_paced.json&quot;},&quot;csrfToken&quot;:&quot;nWwls_qWr22_c5yYZj7iDorVbjZ6NoDQ27SpEW-PZUX0jw5b4-vWEX_MPcQ1kLof3BnZdlzC5Ej9TxoXU0TuIg&quot;,&quot;nextProject&quot;:{&quot;details&quot;:{&quot;curriculum_completed&quot;:false,&quot;message&quot;:&quot;Next project: C - Simple Shell&quot;,&quot;uri&quot;:&quot;/projects/2174&quot;},&quot;fetchURI&quot;:&quot;/projects/3724/next&quot;},&quot;pollingInterval&quot;:10000,&quot;progress&quot;:{&quot;auto_review&quot;:{&quot;can_execute&quot;:false,&quot;completion&quot;:null,&quot;inability_to_execute_reason&quot;:&quot;done&quot;},&quot;tasks&quot;:[{&quot;id&quot;:36383,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36384,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36385,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36386,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36387,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:1,&quot;score&quot;:1},&quot;correction_requests_count&quot;:0},{&quot;id&quot;:36388,&quot;progress_score&quot;:{&quot;progress&quot;:1.0,&quot;score&quot;:1.0},&quot;score_info&quot;:{&quot;passed&quot;:true,&quot;points&quot;:54,&quot;score&quot;:54.0},&quot;correction_requests_count&quot;:0}],&quot;summary&quot;:{&quot;completion&quot;:100.0,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:null}},&quot;can_skip&quot;:true,&quot;can_start_peer_review&quot;:false},&quot;peerReview&quot;:{&quot;availableReviewersURI&quot;:&quot;/corrections/1917062/available_reviewers.json&quot;,&quot;canReviewPeerDirectly&quot;:false,&quot;correctCorrectionURI&quot;:&quot;https://intranet.hbtn.io/corrections/1917062/correct&quot;,&quot;qaReviewsURI&quot;:&quot;/corrections/to_review&quot;,&quot;readyForReviewURI&quot;:&quot;/corrections/1917062/toggle_ready_for_review.json&quot;,&quot;reviewDeadline&quot;:null,&quot;synchronousManualReview&quot;:false},&quot;project&quot;:{&quot;completion&quot;:100.0,&quot;id&quot;:3724,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;name&quot;:&quot;AI-Assisted Code Reviewer (printf)&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;correctionType&quot;:&quot;only_manual&quot;},&quot;skipURI&quot;:&quot;/corrections/1917062/skip&quot;,&quot;taskLevelReviewTypeHumanized&quot;:null,&quot;hasManualChecks&quot;:true}" data-react-cache-id="projects/ProjectReview-0"></div>
+
+        
+            <div class="panel panel-default project-navigation-buttons" style="margin-bottom: 20px; margin-top: 20px; clear: both;">
+              <div class="panel-body">
+                <div class="d-flex justify-content-around flex-wrap" style="gap: 10px;">
+                    <div>
+                      <a data-toggle="tooltip" title="Integration Project: printf" class="btn btn-primary" role="button" href="/projects/3823">
+                        <span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span> Previous project
+</a>                    </div>
+                    <div>
+                        <form action=/corrections/1917062/skip method="post" style="display: inline;">
+                          <input
+                            name="authenticity_token"
+                            type="hidden"
+                            value=ek9o-cbgbgEqS1Tx_sJsUmNS8xCnwziEQz_L33kQUMUTrEMR350Xfer09a2tbDRDNZ5EUIE3XBxlxHjZRdvbog
+                          />
+                          <button class="btn btn-primary" type="submit">
+                            Next project <span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span>
+                          </button>
+                        </form>
+                    </div>
+                </div>
+              </div>
+            </div>
+
+    <div class="panel panel-default task-card">
+      <div class="panel-heading panel-heading-actions">
+        <h3 class="panel-title">
+          Tasks list
+        </h3>
+      </div>
+      <div class="panel-body task-list">
+          <div class="task-button d-flex justify-content-between active" 
+               data-task-index="0"
+               data-task-id="36383"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; background-color: #f0f0f0; border-left: 3px solid #dc3545;"
+               role="button">
+            <div class="task-title-list">
+              0. <code>Codebase Confirmation and Global Understanding</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="1"
+               data-task-id="36384"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              1. <code>Focus Area Selection</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="2"
+               data-task-id="36385"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              2. <code>AI-Assisted Code Review</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="3"
+               data-task-id="36386"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              3. <code>Analysis and Critique of AI Feedback</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="4"
+               data-task-id="36387"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              4. <code>Reflective Technical Blog Post</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  1/1
+                </strong>
+            </div>
+          </div>
+          <div class="task-button d-flex justify-content-between " 
+               data-task-index="5"
+               data-task-id="36388"
+               style="text-decoration: none; padding: 10px; margin-bottom: 5px; border-radius: 4px; cursor: pointer; "
+               role="button">
+            <div class="task-title-list">
+              5. <code>Mentor Evaluation (Individual Analysis, Shared Codebase)</code>
+            </div>
+            <div class="d-flex ml-2 align-center">
+              
+
+                <strong class="ml-2 text-success" style="font-size: 14px; min-width: 50px; text-align: right;">
+                  54/54
+                </strong>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+        <div class="modal fade" id="container-specs-modal"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button><h4 class="modal-title">Recommended User container</h4></div><div class="modal-body"><div data-react-class="user_containers/ContainerSpecs" data-react-props="{&quot;containerModelName&quot;:&quot;User container&quot;,&quot;containerSpecs&quot;:[{&quot;description&quot;:&quot;\u003cp\u003eBasic Ubuntu 14.04, with vim, emacs, curl and wget\u003c/p\u003e\n&quot;,&quot;id&quot;:1,&quot;name&quot;:&quot;Ubuntu 14.04&quot;,&quot;online&quot;:true}],&quot;containersLimit&quot;:5,&quot;csrfToken&quot;:&quot;796e7CLufm5YxnmaBBwVBA7RM2q3uGHYxMEQKm4BNzSGPbUEO5MHEph52MZXsk0VWB2EKpFMBUDiOqMsUsq8Uw&quot;,&quot;startStatusURI&quot;:&quot;/user_containers/start_status.json&quot;,&quot;startURI&quot;:&quot;/user_containers/start.json&quot;}" data-react-cache-id="user_containers/ContainerSpecs-0"></div></div></div></div></div>
+
+</div>
+
+
+
+      </article>
+    </main>
+      <div class="modal fade" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal-label">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div id="search-bar-container">
+    <input id="search-bar"
+            type="text"
+            name="hbtn-search-bar"
+            placeholder="✨Start search by typing in this field✨">
+</div>
+
+            </div>
+            <div class="modal-body">
+                <div id="modal-spinner" class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div id="search-results-container">
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="modal fade" id="markdownGuideModal" tabindex="-1" role="dialog" aria-labelledby="markdownGuideModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title">Markdown Guide</h4>
+        </div>
+        <div class="modal-body">
+            <h4>Emphasis</h4>
+<pre>**<strong>bold</strong>**
+*<em>italics</em>*
+~~<strike>strikethrough</strike>~~</pre>
+<h4>Headers</h4>
+<pre># Big header
+## Medium header
+### Small header
+#### Tiny header</pre>
+<h4>Lists</h4>
+<pre>* Generic list item
+* Generic list item
+* Generic list item
+
+1. Numbered list item
+2. Numbered list item
+3. Numbered list item</pre>
+<h4>Links</h4>
+<pre>[Text to display](http://www.example.com)</pre>
+<h4>Quotes</h4>
+<pre>> This is a quote.
+> It can span multiple lines!</pre>
+<h4>Images</h4>
+<p>CSS style available: <code>width, height, opacity</code></p>
+<pre>![](http://www.example.com/image.jpg)
+![](http://www.example.com/image.jpg | width: 200px)
+![](http://www.example.com/image.jpg | height: 124px | width: 80px | opacity: 0.6)
+</pre>
+<h4>Tables</h4>
+<pre>| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John     | Doe      | Male     |
+| Mary     | Smith    | Female   |
+
+<em>Or without aligning the columns...</em>
+
+| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John | Doe | Male |
+| Mary | Smith | Female |
+</pre>
+<h4>Displaying code</h4>
+<pre>`var example = "hello!";`
+
+<em>Or spanning multiple lines...</em>
+
+```
+var example = "hello!";
+alert(example);
+```</pre>
+        </div>
+    </div>
+  </div>
+</div>
+
+      <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+          ga('create',
+            'UA-67152800-6',
+            'auto', {
+              userId: '15556'
+            }
+          );
+
+        ga('send', 'pageview');
+
+        $(document).ready(function() {
+          ga(function(tracker) {
+            var clientId = tracker.get('clientId');
+            $('.ga-client-id').val(clientId);
+          });
+        });
+      </script>
+      
+        <div id="clippyAssistant"   data-id="15556"
+                            data-firstname="Simon"
+                            data-batch-number="C#31"
+                            data-lastname="Deboeuf"
+                            data-slack-id=""
+                            data-is-staff="false"
+                            data-location="Holberton Virtual Campus, France"
+                            data-project-id="3724"
+                            data-location-white-label="false"></div>
+<script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
+    
+</body>
+</html>

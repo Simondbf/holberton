@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-dark-theme-enabled="true"
+>
+  <head><base href="https://intranet.hbtn.io/">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="google" content="notranslate">
+    <title>Concept: Everything you need to know to start coding your own shell | Holberton Virtual Campus, France Intranet</title>
+      <link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+      <link rel="stylesheet" href="/assets/application-ba9441cbf7f976aad6e3647bc6bbb7e2670329e3812b97602330327ceb1fcc2b.css" media="all" />
+      <script src="https://www.gstatic.com/charts/loader.js"></script>
+      <meta name="action-cable-url" content="/cable" />
+      <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
+      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+      <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="jQQChOwiFrXaqNrdNNL1FSgywqXGOthGUIxotUU1RpTk5yls9V9vyRoXe4FnfK0Efv515eDOvN52d9uzef7N8w" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+      <!-- Google OAuth -->
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      <!-- Select2 -->
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <!-- Store user timezone -->
+    <script>
+      Cookies.set('timezone', (new Date()).getTimezoneOffset() / -60.0);
+      // Store locale and translations for JavaScript components
+      window.I18n = window.I18n || {};
+      window.I18n.locale = 'en';
+      window.I18n.t = function(key, defaultValue) {
+        const translations = {"projects.metadata.by":"By","projects.metadata.weight":"Weight","projects.metadata.manual_review_behavior":"Manual review behavior","projects.metadata.synchronous_manual_review":"Synchronous manual review","projects.metadata.synchronous_tooltip":"Synchronous (Interview mode): Student and reviewer need to review the project together.","projects.metadata.asynchronous_manual_review":"Asynchronous manual review","projects.metadata.project_to_be_done_in_teams":"Project to be done in teams of %{count} people","projects.metadata.your_team":"(your team: %{members})","projects.metadata.ongoing_project_started":"Ongoing project - started","projects.metadata.must_end_by":", must end by","projects.metadata.project_will_start":"Project will start","projects.metadata.ongoing_second_chance":"Ongoing second chance project - started","projects.metadata.project_over":"Project over - took place from","projects.metadata.to":"to","projects.metadata.you_are_done_with":"- you're done with","projects.metadata.of_tasks":"% of tasks.","projects.metadata.was_released_at":"was released at","projects.metadata.will_be_released_at":"will be released at","projects.metadata.manual_qa_review_done":"Manual QA review was done by","projects.metadata.on":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.projects.metadata.on\"\u003eOn\u003c/span\u003e","projects.metadata.manual_qa_review_must_be_done":"Manual QA review must be done","projects.metadata.request_when_done":"(request it when you are done with the project)","projects.metadata.synchronous_manual_review_note":"Synchronous manual review:","projects.metadata.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.metadata.auto_review_launched_deadline":"An auto review will be launched at the deadline","projects.review.please_review_all_manual_checks":"Please review all the","projects.review.manual_checks":"manual checks","projects.review.before_launch":"before you launch the project review.","projects.review.please_review_all_tasks":"Please review","projects.review.all_the_tasks":"all the tasks","projects.review.before_peer_review":"before you start the peer review.","projects.review.processing_wait":"Processing... Please wait...","projects.review.go_to_home":"Go to home","projects.review.reviewing_all_tasks":"Reviewing all the tasks","projects.review.review_all_tasks":"Review all the tasks","projects.review.preparing_manual_review":"Preparing your manual review","projects.review.ready_for_review":"Ready for my review","projects.review.open_next_project":"Open the next project","projects.review.skip_project":"Skip this project","projects.review.connect_with_peers":"Connect with","projects.review.one_of_your_peers":"one of your peers","projects.review.now_to_review":"now to review your work together.","projects.review.contact_one_of_peers":"Contact one of your peers","projects.review.manual_qa_review_was_done_by":"Manual QA review was done by","projects.review.manual_qa_review_must_be_done":"Manual QA review must be done","projects.review.request_when_done_project":"(request it when you are done with the project)","projects.review.synchronous_manual_review_note":"Synchronous manual review:","projects.review.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.review.auto_review_launched_deadline":"An auto review will be launched at the deadline","sandboxes.section_containers_heading":"Sandboxes","sandboxes.section_containers_subtitle":"Spin up Linux environments, open a web terminal, and run your projects in isolation.","sandboxes.section_containers_empty_hint":"Create a new sandbox to get started. Pick an image from the panel on the right.","sandboxes.my_ssh_keys":"My SSH Keys","sandboxes.section_ssh_subtitle":"Add the public keys that are authorized on your sandboxes for SSH access.","sandboxes.section_vpn_heading":"VPN","sandboxes.section_vpn_subtitle":"One OpenVPN profile per region. Download and import it into your VPN client.","sandboxes.no_ssh_keys_yet":"No SSH keys yet!","sandboxes.no_ssh_keys_hint":"Add an SSH key to connect to your sandboxes via SSH.","sandboxes.add_ssh_key":"Add SSH key","sandboxes.ssh_key_title_placeholder":"Title (e.g. My laptop)","sandboxes.ssh_key_placeholder":"Paste your SSH public key (ssh-rsa, ssh-ed25519, or ecdsa-sha2-...)","sandboxes.adding":"Adding...","sandboxes.cancel":"Cancel","sandboxes.delete_ssh_key":"Delete SSH key","sandboxes.ssh_key_invalid_format":"Key must start with ssh-rsa, ssh-ed25519, or ecdsa-sha2-","sandboxes.ssh_key_add_error":"Failed to add SSH key","sandboxes.ssh_key_delete_error":"Failed to delete SSH key","sandboxes.no_vpn_yet":"No VPN configurations yet!","sandboxes.no_vpn_hint":"Create a VPN configuration per region to connect to COD networks.","sandboxes.add_vpn":"Create VPN configuration","sandboxes.delete_vpn":"Delete VPN configuration","sandboxes.download_vpn":"Download configuration","sandboxes.vpn_region_label":"Region","sandboxes.vpn_select_region":"Choose a region","sandboxes.vpn_creating":"Creating...","sandboxes.vpn_create_error":"Failed to create VPN configuration","sandboxes.vpn_delete_error":"Failed to delete VPN configuration","sandboxes.vpn_download_error":"Failed to download VPN configuration","sandboxes.vpn_all_regions":"You already have a VPN configuration in every available region.","sandboxes.vpn_created_label":"Created","sandboxes.vpn_expires_label":"Expires","sandboxes.error_fetching":"Error while fetching sandboxes. Try again later.","sandboxes.error_creating":"Error while creating the sandbox. Try again later.","sandboxes.creating_sandbox":"Creating sandbox","sandboxes.loading":"Loading...","sandboxes.new_sandbox":"New sandbox","sandboxes.no_sandboxes_yet":"No sandboxes yet!","sandboxes.minutes_remaining":"minutes remaining","sandboxes.add_more_time":"Add more time","sandboxes.delete_sandbox":"Delete sandbox","sandboxes.generating_ssh_config":"Generating ssh config...","sandboxes.status_pending":"PENDING","sandboxes.status_running":"RUNNING","sandboxes.status_creating":"CREATING","sandboxes.status_destroying":"DESTROYING","sandboxes.ttyd_explanation":"This button opens a web-based terminal in a new tab, giving you direct command-line access to your sandbox.","sandboxes.ttyd_usage":"You can use this terminal just like a regular terminal: run commands, edit files, compile code, etc.","sandboxes.ttyd_safari_warning":"⚠️ Warning: This web terminal does not work in Safari. Please use Chrome, Firefox, or Edge instead.","sandboxes.ttyd_tooltip":"Open web terminal in a new tab","sandboxes.ttyd_tooltip_safari":"This web terminal does not work in Safari. Use Chrome, Firefox, or Edge instead.","sandboxes.web_terminal":"Web terminal","sandboxes.http_port_80_explanation":"This button opens a new tab in your browser to port 80 of the sandbox.","sandboxes.http_port_80_no_service":"By default, no service is listening on this port, so if you want to test your website for example, you need to start a web server first.","sandboxes.http_port_80_examples":"Examples:","sandboxes.http_port_80_python":"Using Python","sandboxes.http_port_80_nginx":"Or install and start nginx","sandboxes.network_informations":"Network information","sandboxes.network_hostname":"Hostname","sandboxes.network_local_ip":"Local IP","common.help":"Help","projects.score_mandatory_tasks":"Score Mandatory Tasks","projects.score_advanced_tasks":"Score Advanced Tasks","projects.advanced":"Advanced","projects.advanced_abbr":"Advan.","projects.quiz.hide_quiz":"(Hide quiz)","projects.quiz.show_quiz":"(Show quiz)","projects.review.score":"Score","projects.review.congratulations_made_it":"Congratulations! You made it!","projects.review.still_tasks_to_work_on":"Still some tasks to work on!","projects.review.good_job_can_grab_points":"Good job! You can still grab some points!","projects.show.my_peers":"My peers:","projects.show.from_other_cohorts":"From other cohorts:","projects.show.load_from_other_cohorts":"Load from other cohorts","tasks.please_enter_answer_before_correction":"Please enter your answer before running the correction.","tasks.enter_your_text_here":"Enter your text here...","tasks.task_text_load_failed_placeholder":"Failed to load content. You can still enter new text.","tasks.checks_completed":"Checks completed","tasks.congratulations":"Congratulations!","tasks.all_tests_passed_success":"All tests passed successfully!","tasks.ready_for_next_mission":"You are ready for your next mission!","tasks.some_checks_failing":"Some checks are failing. Make sure you fix them before starting a new review","tasks.you_got_this":"You got this!","tasks.result":"Result:","tasks.close":"Close","tasks.requirement":"Requirement","tasks.correct_output_of_code":"Correct output of your code","tasks.efficiency":"Efficiency","tasks.correct_answer":"Correct answer:","tasks.correct_answer_short":"Correct answer","tasks.success":"success","tasks.fail":"fail","tasks.skipped_previous_check_failed":"Skipped - previous check failed","tasks.skipped_previous_check_failed_prefix":"Skipped - previous check failed - ","tasks.resetting_quiz":"Resetting quiz...","tasks.generating_quiz":"Generating quiz...","tasks.live_coding_fullscreen":"Full screen","tasks.live_coding_exit_fullscreen":"Exit full screen","tasks.live_coding_saving":"Saving…","tasks.live_coding_running":"Running…","tasks.live_coding_resize_panes":"Resize editor and console panes","tasks.live_coding_preview":"Preview","tasks.live_coding_preview_refresh":"Refresh","tasks.live_coding_preview_unavailable":"Preview unavailable.","tasks.live_coding_resetting":"Resetting…","tasks.live_coding_reset_confirm":"Reset all files to the starter templates? Unsaved changes will be lost.","tasks.live_coding_save_failed":"Save failed","tasks.live_coding_reset_failed":"Reset failed","tasks.live_coding_run_failed":"Run failed.","tasks.live_coding_run_timeout":"Timed out waiting for checker result.","tasks.live_coding_run_status_error":"Could not load run status.","tasks.live_coding_run_connection_lost":"Lost connection while waiting for checker result.","tasks.live_coding_editor_unavailable":"Editor unavailable","tasks.live_coding_run_command_missing":"Run command is not configured for this task.","tasks.live_coding_empty_output":"(empty)","tasks.live_coding_task_position":"Task %{position}","tasks.correction_request":"correction request","tasks.correction_requests":"correction requests","reefineries.student_interview.show":"show","reefineries.student_interview.hide":"hide","reefineries.student_interview.keep_holding":"Keep holding...","reefineries.student_interview.confirm":"Are you sure?","reefineries.student_interview.time_left":"Time Left:","reefineries.student_interview.hour":"hour","reefineries.student_interview.hours":"hours","reefineries.student_interview.minute":"minute","reefineries.student_interview.minutes":"minutes","reefineries.student_interview.current_progress":"Current progress:","reefineries.student_interview.duration":"Duration:","reefineries.student_interview.need_more_context":"Need more context? access to the project","reefineries.student_interview.instructions":"Instructions:","reefineries.student_interview.submit":"Submit"};
+        return translations[key] || defaultValue || key;
+      };
+    </script>
+      <!-- Prevent flash of white in dark mode -->
+    <script>
+      (function() {
+        // Simple cookie reader that doesn't depend on external libraries
+        function getCookie(name) {
+          var value = "; " + document.cookie;
+          var parts = value.split("; " + name + "=");
+          if (parts.length === 2) return parts.pop().split(";").shift();
+          return null;
+        }
+        
+        // Check if dark mode is enabled via cookie preference
+        var darkModeEnabled = false;
+        
+        // Check cookie preference first (user override)
+        var cookieValue = getCookie('dark_mode_enabled');
+        if (cookieValue === 'true') {
+          darkModeEnabled = true;
+        } else if (cookieValue === 'false') {
+          darkModeEnabled = false;
+        } else {
+          // If no cookie preference, default to disabled (user can toggle it on)
+          darkModeEnabled = false;
+        }
+        
+        // Apply dark mode immediately if enabled
+        if (darkModeEnabled) {
+          document.documentElement.classList.add('dark-mode');
+          // Also add to body when it exists (for immediate effect)
+          if (document.body) {
+            document.body.classList.add('dark-mode');
+          } else {
+            // If body doesn't exist yet, wait for it
+            var observer = new MutationObserver(function(mutations) {
+              if (document.body) {
+                document.body.classList.add('dark-mode');
+                observer.disconnect();
+              }
+            });
+            observer.observe(document.documentElement, { childList: true });
+          }
+        }
+      })();
+    </script>
+      <!-- ChatBot -->
+        <link rel="stylesheet" href="https://clippy.hbtn.io/static/client/css/all.min.css">
+        <script src="https://clippy.hbtn.io/static/client/js/all.min.js"></script>
+      <!-- intro.js for interactive onboarding -->
+        <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css" media="screen" />
+      <!-- Microsoft Entra ID (MSAL) — load before webpack pack that initializes sign-in -->
+      <!-- React -->
+      <script src="/packs/js/application-5644b335302142d1d289.js"></script>
+      <link rel="stylesheet" href="/packs/css/application-67dc439c.css" media="screen" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    
+  </head>
+  <body class="
+    signed_in
+    env_production
+    
+    
+    notranslate
+    "
+    translate="no"
+    data-theme-suffix=""
+    data-checker-special-theme="">
+      <input type="hidden" id="hbtn-slack-url" value="https://holberton-school-org.slack.com">
+      <nav class="navbar navbar-default navbar-fixed-top topbar visible-xs">
+  <div class="navbar-header">
+    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-mobile" aria-expanded="false">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/">
+      <div class="logo"></div>
+</a>  </div>
+
+  <div class="collapse navbar-collapse navigation" id="navbar-mobile">
+    <ul class="nav navbar-nav">
+      
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+    </ul>
+  </div>
+</nav>
+
+      <div class="hidden-xs navigation sidebar">
+  <a class="logo-container" id="logo-container" data-container="body" data-placement="right" data-toggle="tooltip" title="Home" href="/">
+    <div class="logo"></div>
+</a>
+  <ul>
+    
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+  </ul>
+</div>
+
+    <main>
+      <div id="layout-bars">
+        
+        
+        
+      </div>
+      <article class="">
+        <h1 class="d-flex flex-column gap-2">
+  <span>
+    Everything you need to know to start coding your own shell
+  </span>
+</h1>
+<div>
+  
+</div>
+<div class="gap formatted-content">
+    <h2>PID &amp; PPID</h2>
+
+<p>A process is an instance of an executing program, that has a unique process ID. This process ID is used by many functions and system calls to interact with and manipulate processes. In order to retrieve the current process&rsquo; ID, you can use the system call <code>getpid</code> (man 2 <code>getpid</code>):</p>
+<pre><code>julien@ubuntu:~/c/shell$ cat pid.c
+#include <stdio.h>
+#include <unistd.h>
+
+/**
+ * main - PID
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+    pid_t my_pid;
+
+    my_pid = getpid();
+    printf("%u\n", my_pid);
+    return (0);
+}
+julien@ubuntu:~/c/shell$ gcc -Wall -Werror -pedantic pid.c -o mypid && ./mypid
+3237
+julien@ubuntu:~/c/shell$ ./mypid 
+3238
+julien@ubuntu:~/c/shell$ ./mypid 
+3239
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<p>Note in the example above, that every time you run the program, a new process is created, and its ID is different.</p>
+
+<p>Each process has a parent: the process that created it. It is possible to get the PID of a parent process by using the <code>getppid</code> system call (man 2 <code>getppid</code>), from within the child process.</p>
+
+<h3>Exercises</h3>
+
+<h4>0. getppid</h4>
+
+<p>Write a program that prints the PID of the parent process.
+Run your program several times within the same shell. It should be the same.
+Does <code>echo $$</code> print the same value? Why?</p>
+
+<h4>1. /proc/sys/kernel/pid_max</h4>
+
+<p>Write a shell script that prints the maximum value a process ID can be.</p>
+
+<h2>Arguments</h2>
+
+<p>The command line arguments are passed through the <code>main</code> function: <code>int main(int ac, char **av);</code></p>
+
+<ul>
+<li><code>av</code> is a <code>NULL</code> terminated array of strings</li>
+<li><code>ac</code> is the number of items in <code>av</code></li>
+</ul>
+
+<p><code>av[0]</code> usually contains the name used to invoke the current program. <code>av[1]</code> is the first argument of the program, <code>av[2]</code> the second, and so on.</p>
+
+<h3>Exercises</h3>
+
+<h4>0. av</h4>
+
+<p>Write a program that prints all the arguments, without using <code>ac</code>.</p>
+
+<h4>1. Read line</h4>
+
+<p>Write a program that prints <code>&quot;$ &quot;</code>, wait for the user to enter a command, prints it on the next line.</p>
+
+<p>man 3 <code>getline</code></p>
+
+<p><strong>important</strong> make sure you read the man, and the RETURN VALUE section, in order to know when to stop reading
+Keyword: &ldquo;end-of-file&rdquo;, or <code>EOF</code> (or <code>Ctrl+D</code>).</p>
+
+<p><em>#advanced</em>: Write your own version of <code>getline</code>.</p>
+<pre><code>julien@ubuntu:~/c/shell$ gcc -Wall -Wextra -Werror -pedantic prompt.c -o prompt
+julien@ubuntu:~/c/shell$ ./prompt 
+$ cat prompt.c
+cat prompt.c
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<h4>2. command line to av</h4>
+
+<p>Write a function that splits a string and returns an array of each word of the string.</p>
+
+<p>man <code>strtok</code></p>
+
+<p><em>#advanced</em>: Write the function without <code>strtok</code></p>
+
+<h2>Executing a program</h2>
+
+<p>The system call <code>execve</code> allows a process to execute another program (man 2 <code>execve</code>). Note that this system call does load the new program into the current process&rsquo; memory in place of the &ldquo;previous&rdquo; program: on success <code>execve</code> does not return to continue the rest of the &ldquo;previous&rdquo; program.</p>
+
+<p><strong>Warning</strong>: in this example, <code>execve</code> is used without the current environment (last argument), don&rsquo;t forget to add it in your Shell!</p>
+<pre><code>julien@ubuntu:~/c/shell$ cat exec.c
+#include <stdio.h>
+#include <unistd.h>
+
+/**
+ * main - execve example
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+    char *argv[] = {"/bin/ls", "-l", "/usr/", NULL};
+
+    printf("Before execve\n");
+    if (execve(argv[0], argv, NULL) == -1)
+    {
+        perror("Error:");
+    }
+    printf("After execve\n");
+    return (0);
+}
+julien@ubuntu:~/c/shell$ gcc -Wall -Wextra -Werror -pedantic exec.c -o exec
+julien@ubuntu:~/c/shell$ ./exec 
+Before execve
+total 120
+drwxr-xr-x   2 root root 61440 Dec  4 00:08 bin
+drwxr-xr-x   2 root root  4096 Jul 19 13:47 games
+drwxr-xr-x  58 root root  4096 Oct 27 13:10 include
+drwxr-xr-x 138 root root  4096 Dec  4 00:08 lib
+drwxr-xr-x   3 root root  4096 Nov 10 09:54 lib32
+drwxr-xr-x   3 root root  4096 Nov 10 09:54 libx32
+drwxr-xr-x  10 root root  4096 Jul 19 13:42 local
+drwxr-xr-x   3 root root  4096 Jul 19 13:48 locale
+drwxr-xr-x   2 root root 12288 Dec  2 11:03 sbin
+drwxr-xr-x 295 root root 12288 Jul 27 08:58 share
+drwxr-xr-x   6 root root  4096 Dec  1 11:39 src
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<h2>Creating processes</h2>
+
+<p>The system call <code>fork</code> (man 2 <code>fork</code>) creates a new child process, almost identical to the parent (the process that calls <code>fork</code>). Once <code>fork</code> successfully returns, two processes continue to run the same program, but with different stacks, datas and heaps.</p>
+<pre><code>julien@ubuntu:~/c/shell$ cat fork.c
+#include <stdio.h>
+#include <unistd.h>
+
+/**
+ * main - fork example
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+    pid_t my_pid;
+    pid_t pid;
+
+    printf("Before fork\n");
+    pid = fork();
+    if (pid == -1)
+    {
+        perror("Error:");
+        return (1);
+    }
+    printf("After fork\n");
+    my_pid = getpid();
+    printf("My pid is %u\n", my_pid);
+    return (0);
+}
+julien@ubuntu:~/c/shell$ ./fork 
+Before fork
+After fork
+My pid is 4819
+julien@ubuntu:~/c/shell$ After fork
+My pid is 4820
+</code></pre>
+<p><em>Note: there is no typo in the above example</em></p>
+
+<p>Using the return value of <code>fork</code>, it is possible to know if the current process is the father or the child: <code>fork</code> will return <code>0</code> to the child, and the PID of the child to the father. </p>
+<pre><code>julien@ubuntu:~/c/shell$ cat fork.c
+#include <stdio.h>
+#include <unistd.h>
+
+/**
+ * main - fork example
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+    pid_t my_pid;
+    pid_t child_pid;
+
+    child_pid = fork();
+    if (child_pid == -1)
+    {
+        perror("Error:");
+        return (1);
+    }
+    my_pid = getpid();
+    printf("My pid is %u\n", my_pid);
+    if (child_pid == 0)
+    {
+        printf("(%u) Nooooooooo!\n", my_pid);
+    }
+    else
+    {
+        printf("(%u) %u, I am your father\n", my_pid, child_pid);
+    }
+    return (0);
+}
+julien@ubuntu:~/c/shell$ gcc -Wall -Wextra -Werror -pedantic fork.c -o fork
+julien@ubuntu:~/c/shell$ ./fork 
+My pid is 4869
+(4869) 4870, I am your father
+julien@ubuntu:~/c/shell$ My pid is 4870
+(4870) Nooooooooo!
+</code></pre>
+<h2>Wait</h2>
+
+<p>The <code>wait</code> system call (man 2 <code>wait</code>) suspends execution of the calling process until one of its children terminates.</p>
+<pre><code>julien@ubuntu:~/c/shell$ cat wait.c
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+/**
+ * main - fork & wait example
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+    pid_t child_pid;
+    int status;
+
+    child_pid = fork();
+    if (child_pid == -1)
+    {
+        perror("Error:");
+        return (1);
+    }
+    if (child_pid == 0)
+    {
+        printf("Wait for me, wait for me\n");
+        sleep(3);
+    }
+    else
+    {
+        wait(&status);
+        printf("Oh, it's all better now\n");
+    }
+    return (0);
+}
+julien@ubuntu:~/c/shell$ gcc -Wall -Wextra -Werror -pedantic wait.c -o wait
+julien@ubuntu:~/c/shell$ ./wait 
+Wait for me, wait for me
+Oh, it's all better now
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<h2>Exercise: fork + wait + execve</h2>
+
+<p>Write a program that executes the command <code>ls -l /tmp</code> in 5 different child processes. Each child should be created by the same process (the father). Wait for a child to exit before creating a new child.</p>
+
+<h2>Exercise: super simple shell</h2>
+
+<p>Using everything we saw, write a first version of a super simple shell that can run commands with their full path, without any argument.</p>
+<pre><code>julien@ubuntu:~/c/shell$ l
+total 140
+drwxrwxr-x  2 julien julien 4096 Dec  4 20:55 .
+drwxrwxr-x 17 julien julien 4096 Dec  4 13:04 ..
+-rw-rw-r--  1 julien julien  249 Dec  4 13:15 env-environ.c
+-rw-rw-r--  1 julien julien  231 Dec  4 13:09 env-main.c
+-rwxrwxr-x  1 julien julien 8768 Dec  4 19:52 exec
+-rw-rw-r--  1 julien julien  302 Dec  4 19:38 exec.c
+-rwxrwxr-x  1 julien julien 8760 Dec  4 20:11 fork
+-rw-rw-r--  1 julien julien  438 Dec  4 19:57 fork.c
+-rwxrwxr-x  1 julien julien 8656 Dec  4 13:45 mypid
+-rw-rw-r--  1 julien julien  179 Dec  4 19:49 pid.c
+-rwxrwxr-x  1 julien julien 8656 Dec  4 13:48 ppid
+-rw-rw-r--  1 julien julien  180 Dec  4 13:48 ppid.c
+-rwxrwxr-x  1 julien julien 8680 Dec  4 13:44 printenv
+-rwxrwxr-x  1 julien julien 8760 Dec  4 14:38 prompt
+-rwxrwxr-x  1 julien julien 8760 Dec  4 14:38 promptc
+-rw-rw-r--  1 julien julien  191 Dec  4 14:17 prompt.c
+-rw-rw-r--  1 julien julien  753 Dec  4 20:49 shell.c
+-rwxrwxr-x  1 julien julien 8864 Dec  4 20:38 wait
+-rw-rw-r--  1 julien julien  441 Dec  4 20:15 wait.c
+julien@ubuntu:~/c/shell$ gcc -Wall -Werror -pedantic shell.c -o shell
+julien@ubuntu:~/c/shell$ ./shell 
+#cisfun$ /bin/ls
+env-environ.c  exec    fork    mypid  ppid    printenv  promptc   shell    wait
+env-main.c     exec.c  fork.c  pid.c  ppid.c  prompt    prompt.c  shell.c  wait.c
+#cisfun$ ./ppid
+5451
+#cisfun$ ./ppid
+5451
+#cisfun$ ^C
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<h2>File information</h2>
+
+<p>The <code>stat</code> (man 2 stat) system call gets the status of a file. On success, zero is returned.  On error, -1 is returned.</p>
+<pre><code>julien@ubuntu:~/c/shell$ cat stat.c
+#include <stdio.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+/**
+ * main - stat example
+ *
+ * Return: Always 0.
+ */
+int main(int ac, char **av)
+{
+    unsigned int i;
+    struct stat st;
+
+    if (ac < 2)
+    {
+        printf("Usage: %s path_to_file ...\n", av[0]);
+        return (1);
+    }
+    i = 1;
+    while (av[i])
+    {
+        printf("%s:", av[i]);
+        if (stat(av[i], &st) == 0)
+        {
+            printf(" FOUND\n");
+        }
+        else
+        {
+            printf(" NOT FOUND\n");
+        }
+        i++;
+    }
+    return (0);
+}
+julien@ubuntu:~/c/shell$ ./stat ls /bin/ls /usr/bin/ls
+ls: NOT FOUND
+/bin/ls: FOUND
+/usr/bin/ls: NOT FOUND
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<h3>Exercise: find a file in the PATH</h3>
+
+<p>Write a program that looks for files in the current <code>PATH</code>.</p>
+
+<ul>
+<li>Usage: <code>_which filename ...</code></li>
+</ul>
+
+<h2>Environment</h2>
+
+<p>We have seen earlier that the shell uses an environment list, where environment variables are &ldquo;stored&rdquo;. The list is an array of strings, with the following format: <code>var=value</code>, where <code>var</code> is the name of the variable and <code>value</code> its value. As a reminder, you can list the environment with the command <code>printenv</code>:</p>
+<pre><code>julien@ubuntu:~/c/shell$ printenv
+XDG_VTNR=7
+XDG_SESSION_ID=c2
+CLUTTER_IM_MODULE=xim
+XDG_GREETER_DATA_DIR=/var/lib/lightdm-data/julien
+SESSION=ubuntu
+GPG_AGENT_INFO=/home/julien/.gnupg/S.gpg-agent:0:1
+TERM=xterm-256color
+SHELL=/bin/bash
+XDG_MENU_PREFIX=gnome-
+VTE_VERSION=4205
+QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
+WINDOWID=23068682
+UPSTART_SESSION=unix:abstract=/com/ubuntu/upstart-session/1000/1558
+GNOME_KEYRING_CONTROL=
+GTK_MODULES=gail:atk-bridge:unity-gtk-module
+USER=julien
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.jpg=01;35:*.jpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+QT_ACCESSIBILITY=1
+XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session0
+XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0
+SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
+SESSION_MANAGER=local/ubuntu:@/tmp/.ICE-unix/1792,unix/ubuntu:/tmp/.ICE-unix/1792
+DEFAULTS_PATH=/usr/share/gconf/ubuntu.default.path
+XDG_CONFIG_DIRS=/etc/xdg/xdg-ubuntu:/usr/share/upstart/xdg:/etc/xdg
+PATH=/home/julien/bin:/home/julien/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+DESKTOP_SESSION=ubuntu
+QT_IM_MODULE=ibus
+QT_QPA_PLATFORMTHEME=appmenu-qt5
+XDG_SESSION_TYPE=x11
+JOB=dbus
+PWD=/home/julien/c/shell_course
+XMODIFIERS=@im=ibus
+GNOME_KEYRING_PID=
+LANG=en_US.UTF-8
+GDM_LANG=en_US
+MANDATORY_PATH=/usr/share/gconf/ubuntu.mandatory.path
+IM_CONFIG_PHASE=1
+COMPIZ_CONFIG_PROFILE=ubuntu
+GDMSESSION=ubuntu
+SESSIONTYPE=gnome-session
+GTK2_MODULES=overlay-scrollbar
+XDG_SEAT=seat0
+HOME=/home/julien
+SHLVL=1
+LANGUAGE=en_US
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+XDG_SESSION_DESKTOP=ubuntu
+LOGNAME=julien
+QT4_IM_MODULE=xim
+XDG_DATA_DIRS=/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-jH9kfagEpM
+LESSOPEN=| /usr/bin/lesspipe %s
+INSTANCE=
+XDG_RUNTIME_DIR=/run/user/1000
+DISPLAY=:0
+XDG_CURRENT_DESKTOP=Unity
+GTK_IM_MODULE=ibus
+LESSCLOSE=/usr/bin/lesspipe %s %s
+XAUTHORITY=/home/julien/.Xauthority
+OLDPWD=/home/julien/c
+_=/usr/bin/printenv
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<p>Actually, every process comes with an environment. When a new process is created, it inherits a copy of its parent&rsquo;s environment.
+To access the entire environment within a process, you have several options:</p>
+
+<ul>
+<li>via the <code>main</code> function</li>
+<li>via the global variable <code>environ</code> (man environ)</li>
+</ul>
+
+<h3>main</h3>
+
+<p>So far we have seen that <code>main</code> could have different prototypes:</p>
+
+<ul>
+<li><code>int main(void);</code></li>
+<li><code>int main(int ac, char **av);</code></li>
+</ul>
+
+<p>There is actually another prototype:</p>
+
+<ul>
+<li><code>int main(int ac, char **av, char **env);</code></li>
+</ul>
+
+<p>where <code>env</code> is a <code>NULL</code> terminated array of strings.</p>
+<pre><code>julien@ubuntu:~/c/shell$ cat env-main.c
+#include <stdio.h>
+
+/**
+ * main - prints the environment
+ *
+ * Return: Always 0.
+ */
+int main(int ac, char **av, char **env)
+{
+    unsigned int i;
+
+    i = 0;
+    while (env[i] != NULL)
+    {
+        printf("%s\n", env[i]);
+        i++;
+    }
+    return (0);
+}
+julien@ubuntu:~/c/shell$ gcc -Wall -Werror -pedantic env-main.c -o printenv && ./printenv 
+XDG_VTNR=7
+XDG_SESSION_ID=c2
+CLUTTER_IM_MODULE=xim
+XDG_GREETER_DATA_DIR=/var/lib/lightdm-data/julien
+SESSION=ubuntu
+GPG_AGENT_INFO=/home/julien/.gnupg/S.gpg-agent:0:1
+TERM=xterm-256color
+SHELL=/bin/bash
+XDG_MENU_PREFIX=gnome-
+VTE_VERSION=4205
+QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
+WINDOWID=23068682
+UPSTART_SESSION=unix:abstract=/com/ubuntu/upstart-session/1000/1558
+GNOME_KEYRING_CONTROL=
+GTK_MODULES=gail:atk-bridge:unity-gtk-module
+USER=julien
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.jpg=01;35:*.jpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+QT_ACCESSIBILITY=1
+XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session0
+XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0
+SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
+SESSION_MANAGER=local/ubuntu:@/tmp/.ICE-unix/1792,unix/ubuntu:/tmp/.ICE-unix/1792
+DEFAULTS_PATH=/usr/share/gconf/ubuntu.default.path
+XDG_CONFIG_DIRS=/etc/xdg/xdg-ubuntu:/usr/share/upstart/xdg:/etc/xdg
+PATH=/home/julien/bin:/home/julien/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+DESKTOP_SESSION=ubuntu
+QT_IM_MODULE=ibus
+QT_QPA_PLATFORMTHEME=appmenu-qt5
+XDG_SESSION_TYPE=x11
+JOB=dbus
+PWD=/home/julien/c/shell
+XMODIFIERS=@im=ibus
+GNOME_KEYRING_PID=
+LANG=en_US.UTF-8
+GDM_LANG=en_US
+MANDATORY_PATH=/usr/share/gconf/ubuntu.mandatory.path
+IM_CONFIG_PHASE=1
+COMPIZ_CONFIG_PROFILE=ubuntu
+GDMSESSION=ubuntu
+SESSIONTYPE=gnome-session
+GTK2_MODULES=overlay-scrollbar
+XDG_SEAT=seat0
+HOME=/home/julien
+SHLVL=1
+LANGUAGE=en_US
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+XDG_SESSION_DESKTOP=ubuntu
+LOGNAME=julien
+QT4_IM_MODULE=xim
+XDG_DATA_DIRS=/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-jH9kfagEpM
+LESSOPEN=| /usr/bin/lesspipe %s
+INSTANCE=
+XDG_RUNTIME_DIR=/run/user/1000
+DISPLAY=:0
+XDG_CURRENT_DESKTOP=Unity
+GTK_IM_MODULE=ibus
+LESSCLOSE=/usr/bin/lesspipe %s %s
+XAUTHORITY=/home/julien/.Xauthority
+OLDPWD=/home/julien/c
+_=./printenv
+julien@ubuntu:~/c/shell$ 
+</code></pre>
+<h3>Exercises</h3>
+
+<h4>0. printenv with environ</h4>
+
+<p>Write a program that prints the environment using the global variable <code>environ</code>.</p>
+
+<h4>1. env vs environ</h4>
+
+<p>Write a program that prints the address of <code>env</code> (the third parameter of the <code>main</code> function) and <code>environ</code> (the global variable).
+Are they they same? Does this make sense?</p>
+
+<h4>2. getenv()</h4>
+
+<p>Write a function that gets an environment variable. (without using <code>getenv</code>)</p>
+
+<ul>
+<li>Prototype: <code>char *_getenv(const char *name);</code></li>
+</ul>
+
+<p>man 3 <code>getenv</code></p>
+
+<h4>3. PATH</h4>
+
+<p>Write a function that prints each directory contained in the the environment variable <code>PATH</code>, one directory per line. </p>
+
+<h4>4. PATH</h4>
+
+<p>Write a function that builds a linked list of the <code>PATH</code> directories.</p>
+
+<h4>5. setenv</h4>
+
+<p>Write a function that changes or adds an environment variable (without using <code>setenv</code>).</p>
+
+<ul>
+<li>Prototype: <code>int _setenv(const char *name, const char *value, int overwrite);</code></li>
+</ul>
+
+<p>man 3 <code>setenv</code></p>
+
+<h4>6. unsetenv</h4>
+
+<p>Write a function that deletes the variable name from the environment (without using <code>unsetenv</code>).</p>
+
+<ul>
+<li>Prototype: <code>int _unsetenv(const char *name);</code></li>
+</ul>
+
+<p>man 3 <code>unsetenv</code></p>
+
+</div>
+
+      </article>
+    </main>
+      <div class="modal fade" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal-label">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div id="search-bar-container">
+    <input id="search-bar"
+            type="text"
+            name="hbtn-search-bar"
+            placeholder="✨Start search by typing in this field✨">
+</div>
+
+            </div>
+            <div class="modal-body">
+                <div id="modal-spinner" class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div id="search-results-container">
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="modal fade" id="markdownGuideModal" tabindex="-1" role="dialog" aria-labelledby="markdownGuideModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title">Markdown Guide</h4>
+        </div>
+        <div class="modal-body">
+            <h4>Emphasis</h4>
+<pre>**<strong>bold</strong>**
+*<em>italics</em>*
+~~<strike>strikethrough</strike>~~</pre>
+<h4>Headers</h4>
+<pre># Big header
+## Medium header
+### Small header
+#### Tiny header</pre>
+<h4>Lists</h4>
+<pre>* Generic list item
+* Generic list item
+* Generic list item
+
+1. Numbered list item
+2. Numbered list item
+3. Numbered list item</pre>
+<h4>Links</h4>
+<pre>[Text to display](http://www.example.com)</pre>
+<h4>Quotes</h4>
+<pre>> This is a quote.
+> It can span multiple lines!</pre>
+<h4>Images</h4>
+<p>CSS style available: <code>width, height, opacity</code></p>
+<pre>![](http://www.example.com/image.jpg)
+![](http://www.example.com/image.jpg | width: 200px)
+![](http://www.example.com/image.jpg | height: 124px | width: 80px | opacity: 0.6)
+</pre>
+<h4>Tables</h4>
+<pre>| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John     | Doe      | Male     |
+| Mary     | Smith    | Female   |
+
+<em>Or without aligning the columns...</em>
+
+| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John | Doe | Male |
+| Mary | Smith | Female |
+</pre>
+<h4>Displaying code</h4>
+<pre>`var example = "hello!";`
+
+<em>Or spanning multiple lines...</em>
+
+```
+var example = "hello!";
+alert(example);
+```</pre>
+        </div>
+    </div>
+  </div>
+</div>
+
+      <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+          ga('create',
+            'UA-67152800-6',
+            'auto', {
+              userId: '15556'
+            }
+          );
+
+        ga('send', 'pageview');
+
+        $(document).ready(function() {
+          ga(function(tracker) {
+            var clientId = tracker.get('clientId');
+            $('.ga-client-id').val(clientId);
+          });
+        });
+      </script>
+      
+        <div id="clippyAssistant"   data-id="15556"
+                            data-firstname="Simon"
+                            data-batch-number="C#31"
+                            data-lastname="Deboeuf"
+                            data-slack-id=""
+                            data-is-staff="false"
+                            data-location="Holberton Virtual Campus, France"
+                            data-project-id=""
+                            data-location-white-label="false"></div>
+<script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
+    
+</body>
+</html>

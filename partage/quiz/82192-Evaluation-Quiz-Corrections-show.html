@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-dark-theme-enabled="true"
+>
+  <head><base href="https://intranet.hbtn.io/">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="google" content="notranslate">
+    <title>Evaluation Quiz Corrections - show | Holberton Virtual Campus, France Intranet</title>
+      <link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+      <link rel="stylesheet" href="/assets/application-ba9441cbf7f976aad6e3647bc6bbb7e2670329e3812b97602330327ceb1fcc2b.css" media="all" />
+      <script src="https://www.gstatic.com/charts/loader.js"></script>
+      <meta name="action-cable-url" content="/cable" />
+      <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
+      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+      <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="gYtXJYiVTBG3AM24xt3DRHyrEut3Lb1Q4MGaUShrrpjoaHzNkeg1bXe_bOSVc5tVKmelq1HZ2cjGOilXFKAl_w" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+      <!-- Google OAuth -->
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      <!-- Select2 -->
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <!-- Store user timezone -->
+    <script>
+      Cookies.set('timezone', (new Date()).getTimezoneOffset() / -60.0);
+      // Store locale and translations for JavaScript components
+      window.I18n = window.I18n || {};
+      window.I18n.locale = 'en';
+      window.I18n.t = function(key, defaultValue) {
+        const translations = {"projects.metadata.by":"By","projects.metadata.weight":"Weight","projects.metadata.manual_review_behavior":"Manual review behavior","projects.metadata.synchronous_manual_review":"Synchronous manual review","projects.metadata.synchronous_tooltip":"Synchronous (Interview mode): Student and reviewer need to review the project together.","projects.metadata.asynchronous_manual_review":"Asynchronous manual review","projects.metadata.project_to_be_done_in_teams":"Project to be done in teams of %{count} people","projects.metadata.your_team":"(your team: %{members})","projects.metadata.ongoing_project_started":"Ongoing project - started","projects.metadata.must_end_by":", must end by","projects.metadata.project_will_start":"Project will start","projects.metadata.ongoing_second_chance":"Ongoing second chance project - started","projects.metadata.project_over":"Project over - took place from","projects.metadata.to":"to","projects.metadata.you_are_done_with":"- you're done with","projects.metadata.of_tasks":"% of tasks.","projects.metadata.was_released_at":"was released at","projects.metadata.will_be_released_at":"will be released at","projects.metadata.manual_qa_review_done":"Manual QA review was done by","projects.metadata.on":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.projects.metadata.on\"\u003eOn\u003c/span\u003e","projects.metadata.manual_qa_review_must_be_done":"Manual QA review must be done","projects.metadata.request_when_done":"(request it when you are done with the project)","projects.metadata.synchronous_manual_review_note":"Synchronous manual review:","projects.metadata.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.metadata.auto_review_launched_deadline":"An auto review will be launched at the deadline","projects.review.please_review_all_manual_checks":"Please review all the","projects.review.manual_checks":"manual checks","projects.review.before_launch":"before you launch the project review.","projects.review.please_review_all_tasks":"Please review","projects.review.all_the_tasks":"all the tasks","projects.review.before_peer_review":"before you start the peer review.","projects.review.processing_wait":"Processing... Please wait...","projects.review.go_to_home":"Go to home","projects.review.reviewing_all_tasks":"Reviewing all the tasks","projects.review.review_all_tasks":"Review all the tasks","projects.review.preparing_manual_review":"Preparing your manual review","projects.review.ready_for_review":"Ready for my review","projects.review.open_next_project":"Open the next project","projects.review.skip_project":"Skip this project","projects.review.connect_with_peers":"Connect with","projects.review.one_of_your_peers":"one of your peers","projects.review.now_to_review":"now to review your work together.","projects.review.contact_one_of_peers":"Contact one of your peers","projects.review.manual_qa_review_was_done_by":"Manual QA review was done by","projects.review.manual_qa_review_must_be_done":"Manual QA review must be done","projects.review.request_when_done_project":"(request it when you are done with the project)","projects.review.synchronous_manual_review_note":"Synchronous manual review:","projects.review.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.review.auto_review_launched_deadline":"An auto review will be launched at the deadline","sandboxes.section_containers_heading":"Sandboxes","sandboxes.section_containers_subtitle":"Spin up Linux environments, open a web terminal, and run your projects in isolation.","sandboxes.section_containers_empty_hint":"Create a new sandbox to get started. Pick an image from the panel on the right.","sandboxes.my_ssh_keys":"My SSH Keys","sandboxes.section_ssh_subtitle":"Add the public keys that are authorized on your sandboxes for SSH access.","sandboxes.section_vpn_heading":"VPN","sandboxes.section_vpn_subtitle":"One OpenVPN profile per region. Download and import it into your VPN client.","sandboxes.no_ssh_keys_yet":"No SSH keys yet!","sandboxes.no_ssh_keys_hint":"Add an SSH key to connect to your sandboxes via SSH.","sandboxes.add_ssh_key":"Add SSH key","sandboxes.ssh_key_title_placeholder":"Title (e.g. My laptop)","sandboxes.ssh_key_placeholder":"Paste your SSH public key (ssh-rsa, ssh-ed25519, or ecdsa-sha2-...)","sandboxes.adding":"Adding...","sandboxes.cancel":"Cancel","sandboxes.delete_ssh_key":"Delete SSH key","sandboxes.ssh_key_invalid_format":"Key must start with ssh-rsa, ssh-ed25519, or ecdsa-sha2-","sandboxes.ssh_key_add_error":"Failed to add SSH key","sandboxes.ssh_key_delete_error":"Failed to delete SSH key","sandboxes.no_vpn_yet":"No VPN configurations yet!","sandboxes.no_vpn_hint":"Create a VPN configuration per region to connect to COD networks.","sandboxes.add_vpn":"Create VPN configuration","sandboxes.delete_vpn":"Delete VPN configuration","sandboxes.download_vpn":"Download configuration","sandboxes.vpn_region_label":"Region","sandboxes.vpn_select_region":"Choose a region","sandboxes.vpn_creating":"Creating...","sandboxes.vpn_create_error":"Failed to create VPN configuration","sandboxes.vpn_delete_error":"Failed to delete VPN configuration","sandboxes.vpn_download_error":"Failed to download VPN configuration","sandboxes.vpn_all_regions":"You already have a VPN configuration in every available region.","sandboxes.vpn_created_label":"Created","sandboxes.vpn_expires_label":"Expires","sandboxes.error_fetching":"Error while fetching sandboxes. Try again later.","sandboxes.error_creating":"Error while creating the sandbox. Try again later.","sandboxes.creating_sandbox":"Creating sandbox","sandboxes.loading":"Loading...","sandboxes.new_sandbox":"New sandbox","sandboxes.no_sandboxes_yet":"No sandboxes yet!","sandboxes.minutes_remaining":"minutes remaining","sandboxes.add_more_time":"Add more time","sandboxes.delete_sandbox":"Delete sandbox","sandboxes.generating_ssh_config":"Generating ssh config...","sandboxes.status_pending":"PENDING","sandboxes.status_running":"RUNNING","sandboxes.status_creating":"CREATING","sandboxes.status_destroying":"DESTROYING","sandboxes.ttyd_explanation":"This button opens a web-based terminal in a new tab, giving you direct command-line access to your sandbox.","sandboxes.ttyd_usage":"You can use this terminal just like a regular terminal: run commands, edit files, compile code, etc.","sandboxes.ttyd_safari_warning":"⚠️ Warning: This web terminal does not work in Safari. Please use Chrome, Firefox, or Edge instead.","sandboxes.ttyd_tooltip":"Open web terminal in a new tab","sandboxes.ttyd_tooltip_safari":"This web terminal does not work in Safari. Use Chrome, Firefox, or Edge instead.","sandboxes.web_terminal":"Web terminal","sandboxes.http_port_80_explanation":"This button opens a new tab in your browser to port 80 of the sandbox.","sandboxes.http_port_80_no_service":"By default, no service is listening on this port, so if you want to test your website for example, you need to start a web server first.","sandboxes.http_port_80_examples":"Examples:","sandboxes.http_port_80_python":"Using Python","sandboxes.http_port_80_nginx":"Or install and start nginx","sandboxes.network_informations":"Network information","sandboxes.network_hostname":"Hostname","sandboxes.network_local_ip":"Local IP","common.help":"Help","projects.score_mandatory_tasks":"Score Mandatory Tasks","projects.score_advanced_tasks":"Score Advanced Tasks","projects.advanced":"Advanced","projects.advanced_abbr":"Advan.","projects.quiz.hide_quiz":"(Hide quiz)","projects.quiz.show_quiz":"(Show quiz)","projects.review.score":"Score","projects.review.congratulations_made_it":"Congratulations! You made it!","projects.review.still_tasks_to_work_on":"Still some tasks to work on!","projects.review.good_job_can_grab_points":"Good job! You can still grab some points!","projects.show.my_peers":"My peers:","projects.show.from_other_cohorts":"From other cohorts:","projects.show.load_from_other_cohorts":"Load from other cohorts","tasks.please_enter_answer_before_correction":"Please enter your answer before running the correction.","tasks.enter_your_text_here":"Enter your text here...","tasks.task_text_load_failed_placeholder":"Failed to load content. You can still enter new text.","tasks.checks_completed":"Checks completed","tasks.congratulations":"Congratulations!","tasks.all_tests_passed_success":"All tests passed successfully!","tasks.ready_for_next_mission":"You are ready for your next mission!","tasks.some_checks_failing":"Some checks are failing. Make sure you fix them before starting a new review","tasks.you_got_this":"You got this!","tasks.result":"Result:","tasks.close":"Close","tasks.requirement":"Requirement","tasks.correct_output_of_code":"Correct output of your code","tasks.efficiency":"Efficiency","tasks.correct_answer":"Correct answer:","tasks.correct_answer_short":"Correct answer","tasks.success":"success","tasks.fail":"fail","tasks.skipped_previous_check_failed":"Skipped - previous check failed","tasks.skipped_previous_check_failed_prefix":"Skipped - previous check failed - ","tasks.resetting_quiz":"Resetting quiz...","tasks.generating_quiz":"Generating quiz...","tasks.live_coding_fullscreen":"Full screen","tasks.live_coding_exit_fullscreen":"Exit full screen","tasks.live_coding_saving":"Saving…","tasks.live_coding_running":"Running…","tasks.live_coding_resize_panes":"Resize editor and console panes","tasks.live_coding_preview":"Preview","tasks.live_coding_preview_refresh":"Refresh","tasks.live_coding_preview_unavailable":"Preview unavailable.","tasks.live_coding_resetting":"Resetting…","tasks.live_coding_reset_confirm":"Reset all files to the starter templates? Unsaved changes will be lost.","tasks.live_coding_save_failed":"Save failed","tasks.live_coding_reset_failed":"Reset failed","tasks.live_coding_run_failed":"Run failed.","tasks.live_coding_run_timeout":"Timed out waiting for checker result.","tasks.live_coding_run_status_error":"Could not load run status.","tasks.live_coding_run_connection_lost":"Lost connection while waiting for checker result.","tasks.live_coding_editor_unavailable":"Editor unavailable","tasks.live_coding_run_command_missing":"Run command is not configured for this task.","tasks.live_coding_empty_output":"(empty)","tasks.live_coding_task_position":"Task %{position}","tasks.correction_request":"correction request","tasks.correction_requests":"correction requests","reefineries.student_interview.show":"show","reefineries.student_interview.hide":"hide","reefineries.student_interview.keep_holding":"Keep holding...","reefineries.student_interview.confirm":"Are you sure?","reefineries.student_interview.time_left":"Time Left:","reefineries.student_interview.hour":"hour","reefineries.student_interview.hours":"hours","reefineries.student_interview.minute":"minute","reefineries.student_interview.minutes":"minutes","reefineries.student_interview.current_progress":"Current progress:","reefineries.student_interview.duration":"Duration:","reefineries.student_interview.need_more_context":"Need more context? access to the project","reefineries.student_interview.instructions":"Instructions:","reefineries.student_interview.submit":"Submit"};
+        return translations[key] || defaultValue || key;
+      };
+    </script>
+      <!-- Prevent flash of white in dark mode -->
+    <script>
+      (function() {
+        // Simple cookie reader that doesn't depend on external libraries
+        function getCookie(name) {
+          var value = "; " + document.cookie;
+          var parts = value.split("; " + name + "=");
+          if (parts.length === 2) return parts.pop().split(";").shift();
+          return null;
+        }
+        
+        // Check if dark mode is enabled via cookie preference
+        var darkModeEnabled = false;
+        
+        // Check cookie preference first (user override)
+        var cookieValue = getCookie('dark_mode_enabled');
+        if (cookieValue === 'true') {
+          darkModeEnabled = true;
+        } else if (cookieValue === 'false') {
+          darkModeEnabled = false;
+        } else {
+          // If no cookie preference, default to disabled (user can toggle it on)
+          darkModeEnabled = false;
+        }
+        
+        // Apply dark mode immediately if enabled
+        if (darkModeEnabled) {
+          document.documentElement.classList.add('dark-mode');
+          // Also add to body when it exists (for immediate effect)
+          if (document.body) {
+            document.body.classList.add('dark-mode');
+          } else {
+            // If body doesn't exist yet, wait for it
+            var observer = new MutationObserver(function(mutations) {
+              if (document.body) {
+                document.body.classList.add('dark-mode');
+                observer.disconnect();
+              }
+            });
+            observer.observe(document.documentElement, { childList: true });
+          }
+        }
+      })();
+    </script>
+      <!-- ChatBot -->
+        <link rel="stylesheet" href="https://clippy.hbtn.io/static/client/css/all.min.css">
+        <script src="https://clippy.hbtn.io/static/client/js/all.min.js"></script>
+      <!-- intro.js for interactive onboarding -->
+        <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css" media="screen" />
+      <!-- Microsoft Entra ID (MSAL) — load before webpack pack that initializes sign-in -->
+      <!-- React -->
+      <script src="/packs/js/application-5644b335302142d1d289.js"></script>
+      <link rel="stylesheet" href="/packs/css/application-67dc439c.css" media="screen" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    
+  </head>
+  <body class="
+    signed_in
+    env_production
+    
+    
+    notranslate
+    "
+    translate="no"
+    data-theme-suffix=""
+    data-checker-special-theme="">
+      <input type="hidden" id="hbtn-slack-url" value="https://holberton-school-org.slack.com">
+      <nav class="navbar navbar-default navbar-fixed-top topbar visible-xs">
+  <div class="navbar-header">
+    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-mobile" aria-expanded="false">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/">
+      <div class="logo"></div>
+</a>  </div>
+
+  <div class="collapse navbar-collapse navigation" id="navbar-mobile">
+    <ul class="nav navbar-nav">
+      
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+    </ul>
+  </div>
+</nav>
+
+      <div class="hidden-xs navigation sidebar">
+  <a class="logo-container" id="logo-container" data-container="body" data-placement="right" data-toggle="tooltip" title="Home" href="/">
+    <div class="logo"></div>
+</a>
+  <ul>
+    
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+  </ul>
+</div>
+
+    <main>
+      <div id="layout-bars">
+        
+        
+        
+      </div>
+      <article class="">
+        <h1>Evaluation quiz correction</h1>
+
+  <p>
+    <strong>Evaluation Quiz: </strong>VCFR - Evaluation 6 - C - argc/argv, fonctions variadiques, pointeurs de fonctions - (FR - Kevin)
+  </p>
+
+<hr>
+
+<p>
+  <strong>Date: </strong>2026-11-20
+</p>
+<p>
+  <strong>Status: </strong>Done
+</p>
+
+
+<p>
+  <strong>Duration: </strong>
+    22 minutes
+    
+</p>
+<p>
+  <strong>Score: </strong> 80.0%
+    
+</p>
+
+<hr>
+
+<p>
+  <strong># &quot;I don&#39;t know&quot;: </strong>0
+</p>
+<p>
+<strong># Success: </strong>24
+</p>
+<p>
+<strong># Fail: </strong>6
+</p>
+
+
+<hr>
+
+<h3 class="gap">Responses</h3>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      0. Que signifie argc dans les paramètres de la fonction main ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Argument Character (le premier caractère tapé)</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Argument Count (le nombre d&#39;arguments)</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Argument Code (le code secret du programme)</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Argument Copy (une copie des arguments)</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      1. Que contient la variable argv dans sa fonction main ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Un tableau contenant du texte </span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Un tableau contenant uniquement des nombres entiers</span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Une seule longue phrase avec tous les arguments</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le code de retour du programme</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      2. Que trouve-t-on toujours dans la toute première case du tableau, c&#39;est-à-dire argv[0] ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le premier mot de passe tapé par l&#39;utilisateur</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Le nom du programme</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le nombre total d&#39;arguments</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une case vide</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      3. Si je lance mon programme en tapant <code>./programme bonjour le monde</code>, quelle sera la valeur de <code>argc</code> ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>1</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>2</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>3</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>4</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      4. Quelle est la valeur minimum possible pour <code>argc</code> ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>-1</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>0</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>1</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>2</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      5. Quelles sont les signatures (prototypes) correctes et standards pour la fonction <code>main</code> en C ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponses multiples]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>int main(void)</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>void main(void)</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>int main(int argc, char **argv)</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>char main(int argc)</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      6. Pourquoi le compilateur (avec <code>-Wall -Wextra</code>) affiche-t-il un &quot;warning&quot; si on déclare <code>argc</code> mais qu&#39;on ne l&#39;utilise pas ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Parce que ça fait planter l&#39;ordinateur</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Parce que c&#39;est une mauvaise pratique </span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Parce que argc est un mot interdit en C</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Parce que le programme devient trop lourd</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      7. Comment peut-on dire au compilateur &quot;Je sais que je n&#39;utilise pas cette variable, ne m&#39;affiche pas de warning&quot; de manière simple et portable ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>En écrivant <code>(void)argc;</code> dans la fonction</span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>En écrivant <code>ignore(argc);</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>En mettant la variable en commentaire <code>/* argc */</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>En supprimant la fonction main</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      8. Quelle autre méthode (spécifique à certains compilateurs comme GCC) permet d&#39;ignorer le warning d&#39;une variable non utilisée ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>__attribute__((unused))</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>@IgnoreWarning</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>#pragma no_warning</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>void_variable</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      9. Que trouve-t-on tout à la fin du tableau argv, juste après le dernier argument (à l&#39;index argc) ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le mot &quot;FIN&quot;</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Un pointeur NULL</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le chiffre 0</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le nom du programme à l&#39;envers</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      10. Qu&#39;est-ce qu&#39;une fonction &quot;variadique&quot; en C ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une fonction qui change de nom</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Une fonction qui accepte un nombre variable d&#39;arguments</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une fonction qui retourne plusieurs valeurs en même temps</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une fonction qui ne prend aucun argument</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      11. Quel symbole utilise-t-on dans les paramètres d&#39;une fonction pour indiquer qu&#39;elle est variadique ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>***</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>???</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>...</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>var</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      12. Quel fichier d&#39;en-tête (header) faut-il inclure avec <code>#include</code> pour utiliser les fonctions variadiques ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>&lt;stdio.h&gt;</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>&lt;stdlib.h&gt;</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>&lt;math.h&gt;</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>&lt;stdarg.h&gt;</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      13. Une fonction variadique peut-elle n&#39;avoir QUE les trois petits points <code>...</code> comme paramètres (ex: <code>void ma_fonction(...)</code>) ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Oui</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Non</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>ça dépend </span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      14. Quel type de variable utilise-t-on pour parcourir la liste des arguments variables ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>int</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>char *</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>va_list</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>var_array</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      15. Quelle macro utilise-t-on pour INITIALISER la liste et dire où commencer à lire ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>va_start</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_begin</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_init</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_open</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      16. Quelle macro utilise-t-on pour LIRE un argument et passer au suivant ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_read</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_next</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>va_arg</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_get</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      17. Pourquoi doit-on donner le TYPE (ex: int, char *) quand on utilise <code>va_arg</code> ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Parce que le langage C ne devine pas tout seul la taille et le type des arguments cachés.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Pour faire un code plus propre, c&#39;est une meilleure pratique.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Parce que c&#39;est obligatoire, mais seulement pour les nombres.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Pour que le compilateur traduise le code en français.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      18. Quelle macro est OBLIGATOIRE à la toute fin de la fonction pour nettoyer la liste ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_stop</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>va_end</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_close</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>va_delete</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      19. À quoi sert le mot-clé  <code>const</code> quand on l&#39;utilise sur une variable (ex: <code>const int n</code>) ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>À dire que la variable est un nombre entier.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>À dire que la variable ne peut plus être modifiée.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>À dire que la variable est partagée partout et par tous les utilisateurs.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>À effacer la variable après son utilisation.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      20. Qu&#39;est-ce qu&#39;un &quot;pointeur de fonction&quot; ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une flèche dessinée avant une fonction pour indiquer qu&#39;elle retournera un pointeur. </span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Une variable qui stocke l&#39;adresse mémoire d&#39;une fonction, permettant de l&#39;appeler plus tard.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une fonction qui retourne un texte retrouvable grâce à un pointeur. </span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Un outil pour trouver les fonctions qui contiennent des erreurs en mettant un pointeur dessus. </span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      21. Quelle est la bonne syntaxe pour déclarer un pointeur <code>p</code> vers une fonction qui prend un <code>int</code> et ne retourne rien (<code>void</code>) ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>void p(int);</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>void *p(int);</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>void (*p)(int);</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>*p void(int);</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      22. Si j&#39;ai une fonction <code>void dire_bonjour(int n)</code>, comment je donne son adresse à mon pointeur <code>p</code> ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponses multiples]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>p = dire_bonjour;</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>p = &amp;dire_bonjour;</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>p = *dire_bonjour;</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>p = dire_bonjour();</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      23. Maintenant que <code>p</code> pointe sur ma fonction, comment je l&#39;utilise pour appeler la fonction avec le chiffre 5 ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponses multiples]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>p(5);</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>(*p)(5);</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>p = 5;</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>call p(5);</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      24. Qu&#39;est-ce qu&#39;une fonction de &quot;callback&quot; (fonction de rappel) ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une fonction qui rappelle le programme s&#39;il a planté</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Une fonction qu&#39;on passe en paramètre à une autre fonction (via un pointeur) pour qu&#39;elle soit exécutée à l&#39;intérieur</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une fonction qui efface la mémoire</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une fonction qui s&#39;appelle elle-même</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      25. Dans quelle partie de la mémoire de l&#39;ordinateur se trouve le code des fonctions (là où pointent les pointeurs de fonctions) ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Le segment de Code (Text segment)</span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>La Pile (Stack)</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le Tas (Heap)</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le disque dur</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      26. Quel est le grand avantage d&#39;utiliser un tableau de pointeurs de fonctions (par exemple pour une calculatrice) ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Ça rend le programme plus rapide à télécharger.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Ça permet d&#39;éviter d&#39;écrire d&#39;énormes blocs <code>if / else if</code> ou des <code>switch</code> très longs.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Ça permet de ne plus utiliser de variables.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Ça traduit le code et permet de passer facilement d&#39;un langage à un autre. </span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      27. Un pointeur de fonction doit-il avoir EXACTEMENT les mêmes paramètres et le même type de retour que la fonction vers laquelle il pointe ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Non</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Oui</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      28. Que stocke réellement un pointeur de fonction à l&#39;intérieur de sa variable ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le texte complet du code source de la fonction</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Une simple adresse mémoire</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le résultat du calcul de la fonction</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le nom de la fonction</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      29. Le nom de la fonction <code>main</code> peut-il être utilisé comme un pointeur de fonction ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>[Réponse unique]</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Oui, main est une fonction comme les autres</span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Non, main est magique et intouchable en C.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+
+
+      </article>
+    </main>
+      <div class="modal fade" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal-label">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div id="search-bar-container">
+    <input id="search-bar"
+            type="text"
+            name="hbtn-search-bar"
+            placeholder="✨Start search by typing in this field✨">
+</div>
+
+            </div>
+            <div class="modal-body">
+                <div id="modal-spinner" class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div id="search-results-container">
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="modal fade" id="markdownGuideModal" tabindex="-1" role="dialog" aria-labelledby="markdownGuideModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title">Markdown Guide</h4>
+        </div>
+        <div class="modal-body">
+            <h4>Emphasis</h4>
+<pre>**<strong>bold</strong>**
+*<em>italics</em>*
+~~<strike>strikethrough</strike>~~</pre>
+<h4>Headers</h4>
+<pre># Big header
+## Medium header
+### Small header
+#### Tiny header</pre>
+<h4>Lists</h4>
+<pre>* Generic list item
+* Generic list item
+* Generic list item
+
+1. Numbered list item
+2. Numbered list item
+3. Numbered list item</pre>
+<h4>Links</h4>
+<pre>[Text to display](http://www.example.com)</pre>
+<h4>Quotes</h4>
+<pre>> This is a quote.
+> It can span multiple lines!</pre>
+<h4>Images</h4>
+<p>CSS style available: <code>width, height, opacity</code></p>
+<pre>![](http://www.example.com/image.jpg)
+![](http://www.example.com/image.jpg | width: 200px)
+![](http://www.example.com/image.jpg | height: 124px | width: 80px | opacity: 0.6)
+</pre>
+<h4>Tables</h4>
+<pre>| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John     | Doe      | Male     |
+| Mary     | Smith    | Female   |
+
+<em>Or without aligning the columns...</em>
+
+| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John | Doe | Male |
+| Mary | Smith | Female |
+</pre>
+<h4>Displaying code</h4>
+<pre>`var example = "hello!";`
+
+<em>Or spanning multiple lines...</em>
+
+```
+var example = "hello!";
+alert(example);
+```</pre>
+        </div>
+    </div>
+  </div>
+</div>
+
+      <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+          ga('create',
+            'UA-67152800-6',
+            'auto', {
+              userId: '15556'
+            }
+          );
+
+        ga('send', 'pageview');
+
+        $(document).ready(function() {
+          ga(function(tracker) {
+            var clientId = tracker.get('clientId');
+            $('.ga-client-id').val(clientId);
+          });
+        });
+      </script>
+      
+        <div id="clippyAssistant"   data-id="15556"
+                            data-firstname="Simon"
+                            data-batch-number="C#31"
+                            data-lastname="Deboeuf"
+                            data-slack-id=""
+                            data-is-staff="false"
+                            data-location="Holberton Virtual Campus, France"
+                            data-project-id=""
+                            data-location-white-label="false"></div>
+<script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-dark-theme-enabled="true"
+>
+  <head><base href="https://intranet.hbtn.io/">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="google" content="notranslate">
+    <title>Evaluation Quiz Corrections - show | Holberton Virtual Campus, France Intranet</title>
+      <link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+      <link rel="stylesheet" href="/assets/application-ba9441cbf7f976aad6e3647bc6bbb7e2670329e3812b97602330327ceb1fcc2b.css" media="all" />
+      <script src="https://www.gstatic.com/charts/loader.js"></script>
+      <meta name="action-cable-url" content="/cable" />
+      <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
+      <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+      <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="oztFuW1DE0gi57mAGnEbBcZCPm2adI_994Xo3bOnEQXK2G5RdD5qNOJYGNxJ30MUkI6JLbyA62XRflvbj2yaYg" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+      <!-- Google OAuth -->
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      <!-- Select2 -->
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+      <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <!-- Store user timezone -->
+    <script>
+      Cookies.set('timezone', (new Date()).getTimezoneOffset() / -60.0);
+      // Store locale and translations for JavaScript components
+      window.I18n = window.I18n || {};
+      window.I18n.locale = 'en';
+      window.I18n.t = function(key, defaultValue) {
+        const translations = {"projects.metadata.by":"By","projects.metadata.weight":"Weight","projects.metadata.manual_review_behavior":"Manual review behavior","projects.metadata.synchronous_manual_review":"Synchronous manual review","projects.metadata.synchronous_tooltip":"Synchronous (Interview mode): Student and reviewer need to review the project together.","projects.metadata.asynchronous_manual_review":"Asynchronous manual review","projects.metadata.project_to_be_done_in_teams":"Project to be done in teams of %{count} people","projects.metadata.your_team":"(your team: %{members})","projects.metadata.ongoing_project_started":"Ongoing project - started","projects.metadata.must_end_by":", must end by","projects.metadata.project_will_start":"Project will start","projects.metadata.ongoing_second_chance":"Ongoing second chance project - started","projects.metadata.project_over":"Project over - took place from","projects.metadata.to":"to","projects.metadata.you_are_done_with":"- you're done with","projects.metadata.of_tasks":"% of tasks.","projects.metadata.was_released_at":"was released at","projects.metadata.will_be_released_at":"will be released at","projects.metadata.manual_qa_review_done":"Manual QA review was done by","projects.metadata.on":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.projects.metadata.on\"\u003eOn\u003c/span\u003e","projects.metadata.manual_qa_review_must_be_done":"Manual QA review must be done","projects.metadata.request_when_done":"(request it when you are done with the project)","projects.metadata.synchronous_manual_review_note":"Synchronous manual review:","projects.metadata.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.metadata.auto_review_launched_deadline":"An auto review will be launched at the deadline","projects.review.please_review_all_manual_checks":"Please review all the","projects.review.manual_checks":"manual checks","projects.review.before_launch":"before you launch the project review.","projects.review.please_review_all_tasks":"Please review","projects.review.all_the_tasks":"all the tasks","projects.review.before_peer_review":"before you start the peer review.","projects.review.processing_wait":"Processing... Please wait...","projects.review.go_to_home":"Go to home","projects.review.reviewing_all_tasks":"Reviewing all the tasks","projects.review.review_all_tasks":"Review all the tasks","projects.review.preparing_manual_review":"Preparing your manual review","projects.review.ready_for_review":"Ready for my review","projects.review.open_next_project":"Open the next project","projects.review.skip_project":"Skip this project","projects.review.connect_with_peers":"Connect with","projects.review.one_of_your_peers":"one of your peers","projects.review.now_to_review":"now to review your work together.","projects.review.contact_one_of_peers":"Contact one of your peers","projects.review.manual_qa_review_was_done_by":"Manual QA review was done by","projects.review.manual_qa_review_must_be_done":"Manual QA review must be done","projects.review.request_when_done_project":"(request it when you are done with the project)","projects.review.synchronous_manual_review_note":"Synchronous manual review:","projects.review.you_and_reviewer_together":"you and the reviewer need to review the project together","projects.review.auto_review_launched_deadline":"An auto review will be launched at the deadline","sandboxes.section_containers_heading":"Sandboxes","sandboxes.section_containers_subtitle":"Spin up Linux environments, open a web terminal, and run your projects in isolation.","sandboxes.section_containers_empty_hint":"Create a new sandbox to get started. Pick an image from the panel on the right.","sandboxes.my_ssh_keys":"My SSH Keys","sandboxes.section_ssh_subtitle":"Add the public keys that are authorized on your sandboxes for SSH access.","sandboxes.section_vpn_heading":"VPN","sandboxes.section_vpn_subtitle":"One OpenVPN profile per region. Download and import it into your VPN client.","sandboxes.no_ssh_keys_yet":"No SSH keys yet!","sandboxes.no_ssh_keys_hint":"Add an SSH key to connect to your sandboxes via SSH.","sandboxes.add_ssh_key":"Add SSH key","sandboxes.ssh_key_title_placeholder":"Title (e.g. My laptop)","sandboxes.ssh_key_placeholder":"Paste your SSH public key (ssh-rsa, ssh-ed25519, or ecdsa-sha2-...)","sandboxes.adding":"Adding...","sandboxes.cancel":"Cancel","sandboxes.delete_ssh_key":"Delete SSH key","sandboxes.ssh_key_invalid_format":"Key must start with ssh-rsa, ssh-ed25519, or ecdsa-sha2-","sandboxes.ssh_key_add_error":"Failed to add SSH key","sandboxes.ssh_key_delete_error":"Failed to delete SSH key","sandboxes.no_vpn_yet":"No VPN configurations yet!","sandboxes.no_vpn_hint":"Create a VPN configuration per region to connect to COD networks.","sandboxes.add_vpn":"Create VPN configuration","sandboxes.delete_vpn":"Delete VPN configuration","sandboxes.download_vpn":"Download configuration","sandboxes.vpn_region_label":"Region","sandboxes.vpn_select_region":"Choose a region","sandboxes.vpn_creating":"Creating...","sandboxes.vpn_create_error":"Failed to create VPN configuration","sandboxes.vpn_delete_error":"Failed to delete VPN configuration","sandboxes.vpn_download_error":"Failed to download VPN configuration","sandboxes.vpn_all_regions":"You already have a VPN configuration in every available region.","sandboxes.vpn_created_label":"Created","sandboxes.vpn_expires_label":"Expires","sandboxes.error_fetching":"Error while fetching sandboxes. Try again later.","sandboxes.error_creating":"Error while creating the sandbox. Try again later.","sandboxes.creating_sandbox":"Creating sandbox","sandboxes.loading":"Loading...","sandboxes.new_sandbox":"New sandbox","sandboxes.no_sandboxes_yet":"No sandboxes yet!","sandboxes.minutes_remaining":"minutes remaining","sandboxes.add_more_time":"Add more time","sandboxes.delete_sandbox":"Delete sandbox","sandboxes.generating_ssh_config":"Generating ssh config...","sandboxes.status_pending":"PENDING","sandboxes.status_running":"RUNNING","sandboxes.status_creating":"CREATING","sandboxes.status_destroying":"DESTROYING","sandboxes.ttyd_explanation":"This button opens a web-based terminal in a new tab, giving you direct command-line access to your sandbox.","sandboxes.ttyd_usage":"You can use this terminal just like a regular terminal: run commands, edit files, compile code, etc.","sandboxes.ttyd_safari_warning":"⚠️ Warning: This web terminal does not work in Safari. Please use Chrome, Firefox, or Edge instead.","sandboxes.ttyd_tooltip":"Open web terminal in a new tab","sandboxes.ttyd_tooltip_safari":"This web terminal does not work in Safari. Use Chrome, Firefox, or Edge instead.","sandboxes.web_terminal":"Web terminal","sandboxes.http_port_80_explanation":"This button opens a new tab in your browser to port 80 of the sandbox.","sandboxes.http_port_80_no_service":"By default, no service is listening on this port, so if you want to test your website for example, you need to start a web server first.","sandboxes.http_port_80_examples":"Examples:","sandboxes.http_port_80_python":"Using Python","sandboxes.http_port_80_nginx":"Or install and start nginx","sandboxes.network_informations":"Network information","sandboxes.network_hostname":"Hostname","sandboxes.network_local_ip":"Local IP","common.help":"Help","projects.score_mandatory_tasks":"Score Mandatory Tasks","projects.score_advanced_tasks":"Score Advanced Tasks","projects.advanced":"Advanced","projects.advanced_abbr":"Advan.","projects.quiz.hide_quiz":"(Hide quiz)","projects.quiz.show_quiz":"(Show quiz)","projects.review.score":"Score","projects.review.congratulations_made_it":"Congratulations! You made it!","projects.review.still_tasks_to_work_on":"Still some tasks to work on!","projects.review.good_job_can_grab_points":"Good job! You can still grab some points!","projects.show.my_peers":"My peers:","projects.show.from_other_cohorts":"From other cohorts:","projects.show.load_from_other_cohorts":"Load from other cohorts","tasks.please_enter_answer_before_correction":"Please enter your answer before running the correction.","tasks.enter_your_text_here":"Enter your text here...","tasks.task_text_load_failed_placeholder":"Failed to load content. You can still enter new text.","tasks.checks_completed":"Checks completed","tasks.congratulations":"Congratulations!","tasks.all_tests_passed_success":"All tests passed successfully!","tasks.ready_for_next_mission":"You are ready for your next mission!","tasks.some_checks_failing":"Some checks are failing. Make sure you fix them before starting a new review","tasks.you_got_this":"You got this!","tasks.result":"Result:","tasks.close":"Close","tasks.requirement":"Requirement","tasks.correct_output_of_code":"Correct output of your code","tasks.efficiency":"Efficiency","tasks.correct_answer":"Correct answer:","tasks.correct_answer_short":"Correct answer","tasks.success":"success","tasks.fail":"fail","tasks.skipped_previous_check_failed":"Skipped - previous check failed","tasks.skipped_previous_check_failed_prefix":"Skipped - previous check failed - ","tasks.resetting_quiz":"Resetting quiz...","tasks.generating_quiz":"Generating quiz...","tasks.live_coding_fullscreen":"Full screen","tasks.live_coding_exit_fullscreen":"Exit full screen","tasks.live_coding_saving":"Saving…","tasks.live_coding_running":"Running…","tasks.live_coding_resize_panes":"Resize editor and console panes","tasks.live_coding_preview":"Preview","tasks.live_coding_preview_refresh":"Refresh","tasks.live_coding_preview_unavailable":"Preview unavailable.","tasks.live_coding_resetting":"Resetting…","tasks.live_coding_reset_confirm":"Reset all files to the starter templates? Unsaved changes will be lost.","tasks.live_coding_save_failed":"Save failed","tasks.live_coding_reset_failed":"Reset failed","tasks.live_coding_run_failed":"Run failed.","tasks.live_coding_run_timeout":"Timed out waiting for checker result.","tasks.live_coding_run_status_error":"Could not load run status.","tasks.live_coding_run_connection_lost":"Lost connection while waiting for checker result.","tasks.live_coding_editor_unavailable":"Editor unavailable","tasks.live_coding_run_command_missing":"Run command is not configured for this task.","tasks.live_coding_empty_output":"(empty)","tasks.live_coding_task_position":"Task %{position}","tasks.correction_request":"correction request","tasks.correction_requests":"correction requests","reefineries.student_interview.show":"show","reefineries.student_interview.hide":"hide","reefineries.student_interview.keep_holding":"Keep holding...","reefineries.student_interview.confirm":"Are you sure?","reefineries.student_interview.time_left":"Time Left:","reefineries.student_interview.hour":"hour","reefineries.student_interview.hours":"hours","reefineries.student_interview.minute":"minute","reefineries.student_interview.minutes":"minutes","reefineries.student_interview.current_progress":"Current progress:","reefineries.student_interview.duration":"Duration:","reefineries.student_interview.need_more_context":"Need more context? access to the project","reefineries.student_interview.instructions":"Instructions:","reefineries.student_interview.submit":"Submit"};
+        return translations[key] || defaultValue || key;
+      };
+    </script>
+      <!-- Prevent flash of white in dark mode -->
+    <script>
+      (function() {
+        // Simple cookie reader that doesn't depend on external libraries
+        function getCookie(name) {
+          var value = "; " + document.cookie;
+          var parts = value.split("; " + name + "=");
+          if (parts.length === 2) return parts.pop().split(";").shift();
+          return null;
+        }
+        
+        // Check if dark mode is enabled via cookie preference
+        var darkModeEnabled = false;
+        
+        // Check cookie preference first (user override)
+        var cookieValue = getCookie('dark_mode_enabled');
+        if (cookieValue === 'true') {
+          darkModeEnabled = true;
+        } else if (cookieValue === 'false') {
+          darkModeEnabled = false;
+        } else {
+          // If no cookie preference, default to disabled (user can toggle it on)
+          darkModeEnabled = false;
+        }
+        
+        // Apply dark mode immediately if enabled
+        if (darkModeEnabled) {
+          document.documentElement.classList.add('dark-mode');
+          // Also add to body when it exists (for immediate effect)
+          if (document.body) {
+            document.body.classList.add('dark-mode');
+          } else {
+            // If body doesn't exist yet, wait for it
+            var observer = new MutationObserver(function(mutations) {
+              if (document.body) {
+                document.body.classList.add('dark-mode');
+                observer.disconnect();
+              }
+            });
+            observer.observe(document.documentElement, { childList: true });
+          }
+        }
+      })();
+    </script>
+      <!-- ChatBot -->
+        <link rel="stylesheet" href="https://clippy.hbtn.io/static/client/css/all.min.css">
+        <script src="https://clippy.hbtn.io/static/client/js/all.min.js"></script>
+      <!-- intro.js for interactive onboarding -->
+        <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css" media="screen" />
+      <!-- Microsoft Entra ID (MSAL) — load before webpack pack that initializes sign-in -->
+      <!-- React -->
+      <script src="/packs/js/application-5644b335302142d1d289.js"></script>
+      <link rel="stylesheet" href="/packs/css/application-67dc439c.css" media="screen" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    
+  </head>
+  <body class="
+    signed_in
+    env_production
+    
+    
+    notranslate
+    "
+    translate="no"
+    data-theme-suffix=""
+    data-checker-special-theme="">
+      <input type="hidden" id="hbtn-slack-url" value="https://holberton-school-org.slack.com">
+      <nav class="navbar navbar-default navbar-fixed-top topbar visible-xs">
+  <div class="navbar-header">
+    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-mobile" aria-expanded="false">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/">
+      <div class="logo"></div>
+</a>  </div>
+
+  <div class="collapse navbar-collapse navigation" id="navbar-mobile">
+    <ul class="nav navbar-nav">
+      
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+    </ul>
+  </div>
+</nav>
+
+      <div class="hidden-xs navigation sidebar">
+  <a class="logo-container" id="logo-container" data-container="body" data-placement="right" data-toggle="tooltip" title="Home" href="/">
+    <div class="logo"></div>
+</a>
+  <ul>
+    
+
+
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Calendar">
+        <a href="/calendar">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-calendar "></i>
+          </div>
+          <div class="visible-xs">Calendar</div>
+</a>      </li>
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Projects" id="sidebar-current-projects-item">
+      <a href="/projects/current">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-code-fork "></i>
+        </div>
+        <div class="visible-xs">Projects</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="My reports">
+        <a href="/users/my_reports">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-sticky-note-o "></i>
+          </div>
+          <div class="visible-xs">My reports</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="QA Reviews I can make">
+        <a href="/corrections/to_review">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-check "></i>
+          </div>
+          <div class="visible-xs">QA Reviews I can make</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Evaluation quizzes">
+        <a href="/dashboards/my_current_evaluation_quizzes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-question "></i>
+          </div>
+          <div class="visible-xs">Evaluation quizzes</div>
+</a>      </li>
+
+    <hr title="My resources">
+
+    <li data-container="body" data-placement="right" data-toggle="tooltip" title="Concepts" id="sidebar-concepts-item">
+      <a href="/concepts">
+        <div class="icon">
+          <i aria-hidden="true" class="fa fa-file-text "></i>
+        </div>
+        <div class="visible-xs">Concepts</div>
+</a>    </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Sandboxes" id="sidebar-dashboards-my-containers">
+        <a href="/user_sandboxes">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-terminal "></i>
+          </div>
+          <div class="visible-xs">Sandboxes</div>
+</a>      </li>
+      <li data-container="body" data-placement="right" data-toggle="tooltip" title="Tools">
+        <a href="/dashboards/my_tools">
+          <div class="icon">
+            <i aria-hidden="true" class="fa fa-wrench "></i>
+          </div>
+          <div class="visible-xs">Tools</div>
+</a>      </li>
+
+      <hr title="My campus">
+
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Peers">
+          <a href="/users/peers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-users "></i>
+            </div>
+            <div class="visible-xs">Peers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Captain&#39;s Logs">
+          <a href="/dashboards/my_captain_log">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-book "></i>
+            </div>
+            <div class="visible-xs">Captain&#39;s Logs</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Officers">
+          <a href="/dashboards/my_officers">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-building "></i>
+            </div>
+            <div class="visible-xs">Officers</div>
+</a>        </li>
+        <li data-container="body" data-placement="right" data-toggle="tooltip" title="Speakers of the Day">
+          <a href="/dashboards/my_speakers_of_the_day">
+            <div class="icon">
+              <i aria-hidden="true" class="fa fa-microphone "></i>
+            </div>
+            <div class="visible-xs">Speakers of the Day</div>
+</a>        </li>
+
+
+<hr class="visible-xs">
+
+<li>
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Discord">
+      <a href="/auth/discord">
+        <div class="image discord">
+          <div class="inner"></div>
+        </div>
+        <div class="visible-xs">Discord</div>
+</a>    </div>
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="modal"
+      data-target="#search-modal"
+      title="Search">
+      <a href="#">
+          <div class="icon" data-toggle="tooltip" data-placement="right" data-container="body" title="Search">
+            <i aria-hidden="true" class="fa fa-search "></i>
+          </div>
+        <div class="visible-xs">Search</div>
+</a>    </div>
+
+
+    <div
+      id="dark-mode-toggle"
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="Dark mode">
+      <a href="#" onclick="event.preventDefault(); toggleDarkMode(); return false;">
+        <div class="icon" id="dark-mode-icon">
+          <i aria-hidden="true" class="fa fa-moon-o "></i>
+        </div>
+        <div class="visible-xs">Dark mode</div>
+      </a>
+    </div>
+
+
+    <div
+      data-container="body"
+      data-placement="right"
+      data-toggle="tooltip"
+      title="My Profile">
+      <a href="/users/my_profile">
+          <div class="image ">
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+          </div>
+
+        <div class="visible-xs">My Profile</div>
+</a>    </div>
+</li>
+
+
+  </ul>
+</div>
+
+    <main>
+      <div id="layout-bars">
+        
+        
+        
+      </div>
+      <article class="">
+        <h1>Evaluation quiz correction</h1>
+
+  <p>
+    <strong>Evaluation Quiz: </strong>VCFR - Evaluation 3 - Shell fondamentaux- (FR - Kevin)
+  </p>
+
+<hr>
+
+<p>
+  <strong>Date: </strong>2026-10-23
+</p>
+<p>
+  <strong>Status: </strong>Done
+</p>
+
+
+<p>
+  <strong>Duration: </strong>
+    40 minutes
+    
+</p>
+<p>
+  <strong>Score: </strong> 62.12%
+    
+</p>
+
+<hr>
+
+<p>
+  <strong># &quot;I don&#39;t know&quot;: </strong>3
+</p>
+<p>
+<strong># Success: </strong>19
+</p>
+<p>
+<strong># Fail: </strong>11
+</p>
+
+
+<hr>
+
+<h3 class="gap">Responses</h3>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      0. Que se passe-t-il exactement au moment précis où vous tapez la commande <code>ls -l *.txt</code> et que vous appuyez sur Entrée dans votre terminal ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>La commande <code>ls</code> démarre, fouille le dossier, cherche le caractère <code>*</code> et filtre elle-même les fichiers texte.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>C&#39;est le Shell (Bash) qui, avant de lancer la commande <code>ls</code>, analyse la ligne, repère le caractère spécial <code>*</code> et le remplace par la liste de tous les fichiers se terminant par <code>.txt</code> présents dans le dossier. C&#39;est ce qu&#39;on appelle l&#39;expansion.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le Shell crée un alias temporaire nommé <code>*.txt</code> puis exécute la commande en tâche de fond.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Rien, le symbole <code>*</code> provoque une erreur de syntaxe si on ne met pas de guillemets.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      1. La commande <code>id</code> renvoie deux informations distinctes : le <code>uid</code> (User ID) et le <code>euid</code> (Effective User ID). À quel moment ces deux identifiants deviennent-ils temporairement différents ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.5
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Chaque fois qu&#39;on utilise un joker (<code>*</code>) dans une commande.</span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Lorsqu&#39;un utilisateur standard exécute un programme qui s&#39;exécute temporairement avec les privilèges d&#39;un autre utilisateur ou du root .</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Uniquement lorsque le terminal subit une coupure réseau.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Jamais, Linux garantit que le <code>uid</code> et le <code>euid</code> restent strictement identiques en permanence.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled checked>
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      2. Le fichier <code>/etc/passwd</code> utilise le caractère <code>:</code> comme séparateur de champs. Quelle commande permet d&#39;extraire et d&#39;afficher uniquement la toute première colonne (les noms d&#39;utilisateurs) de ce fichier ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>cut -d &#39;:&#39; -f 1 /etc/passwd</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>cut -c 1 /etc/passwd</code></span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>grep -d &#39;:&#39; -f 1 /etc/passwd</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>tr -d &#39;:&#39; -f 1 /etc/passwd</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      3. Si un fichier a pour permissions <code>000</code>, qui sur le système Linux garde malgré tout le droit absolu de le lire, de le modifier et de l&#39;exécuter sans changer ses permissions au préalable ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le propriétaire d&#39;origine du fichier.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>N&#39;importe quel utilisateur appartenant au groupe du fichier.</span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Le superutilisateur <code>root</code>.</span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Personne, le fichier est définitivement verrouillé et corrompu.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      4. La commande <code>type cd</code> renvoie : <code>cd is a shell builtin</code>. Qu&#39;est-ce que cela signifie concrètement ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>cd</code> est un alias créé par l&#39;utilisateur.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>cd</code> est un programme indépendant installé dans le dossier /bin/cd.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>cd</code> fait directement partie du code source du Shell, il n&#39;a pas besoin de charger un fichier externe pour s&#39;exécuter.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>cd</code> est une commande obsolète qui ne fonctionne plus sur Ubuntu 22.04.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      5. Quelle est la différence fondamentale entre un lien symbolique (symbolic link) et un lien physique (hard link) sous Linux ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Si on supprime le fichier d&#39;origine, le lien symbolique reste valide alors que le lien physique est brisé.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Si on supprime le fichier d&#39;origine, les données restent accessibles via le lien physique. Le lien symbolique, lui, devient cassé.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Un lien symbolique ne fonctionne que pour les dossiers, tandis qu&#39;un lien physique ne fonctionne que pour les fichiers.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il n&#39;y a aucune différence technique, c&#39;est uniquement une question de droits d&#39;écriture.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      6. Vous possédez une variable d&#39;environnement <code>$ECOLE</code>. Vous voulez afficher textuellement à l&#39;écran la chaîne de caractères <code>$ECOLE</code> (avec le symbole dollar visible) et non son contenu. Quelle commande devez-vous utiliser ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>echo &quot;$ECOLE&quot;</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>echo &#39;$ECOLE&#39;</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>echo /$ECOLE</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>echo  $ECOLE</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      7. Vous cherchez un fichier dont vous avez oublié l&#39;emplacement exact, mais vous savez que son nom contient le mot &quot;invoice&quot; et qu&#39;il se trouve quelque part dans votre dossier personnel. Quelle est la commande la plus adaptée ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>which *invoice*</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>find ~ -name &quot;*invoice*&quot;</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>file /home/*invoice*</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>grep -r &quot;invoice&quot; /</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      8. Quelle est la différence de comportement technique sous Ubuntu entre la commande de bas niveau <code>useradd</code> et la commande interactive <code>adduser</code> ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>useradd</code> est une commande factice qui renvoie une erreur, il faut toujours utiliser <code>adduser</code>.</span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>useradd</code> crée l&#39;utilisateur de manière brute sans créer de dossier <code>/home</code> ni de mot de passe par défaut, tandis que <code>adduser</code> est un script plus convivial qui guide l&#39;étape par étape (création du dossier personnel, assignation du mot de passe, etc.).</span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>adduser</code> permet de créer plusieurs utilisateurs en même temps, contrairement à <code>useradd</code>.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>useradd</code> supprime un utilisateur alors que <code>adduser</code> l&#39;ajoute.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      9. Vous tapez les lignes suivantes dans votre terminal actuel :</p>
+
+<pre><code>BEST=&quot;School&quot;
+echo $BEST
+</code></pre>
+
+<p>Juste après, vous exécutez un script exécutable standard de manière classique en tapant <code>./mon_script.sh</code>. À l&#39;intérieur de ce script, il y a la commande <code>echo $BEST</code>. Qu&#39;affiche le script à l&#39;écran ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>School</code></span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Rien (une ligne vide).</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>$BEST</code> textuellement.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Une erreur de type &quot;Variable non définie&quot;.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      10. Vous voulez afficher instantanément la liste de tous les groupes d&#39;utilisateurs auxquels votre compte actuel appartient, séparés par des espaces. Quelle est la commande la plus directe ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>whoami</code></span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>groups</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>chgrp</code></span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>id -u</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      11. Un étudiant affirme que le terminal et le Shell sont exactement la même chose. Quelle réponse décrit le mieux la réalité ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>C&#39;est vrai, ce sont deux synonymes pour désigner l&#39;invite de commande.</span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>C&#39;est faux : le terminal est l&#39;interface graphique (la fenêtre) qui affiche du texte, tandis que le Shell est le programme invisible qui interprète et exécute les commandes.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>C&#39;est faux : le terminal est le langage de programmation utilisé pour écrire les scripts, tandis que le Shell est le système d&#39;exploitation (comme Ubuntu).</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>C&#39;est vrai sous Windows, mais faux sous Linux.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      12. Vous êtes actuellement dans le dossier <code>/home/john/documents/workspace</code>. Vous tapez la commande suivante : <code>cd ../..</code>.  Où vous trouvez-vous juste après ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Dans le dossier <code>/home</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Dans le dossier <code>/home/john</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Dans le dossier racine <code>/</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>La commande renvoie une erreur car on ne peut pas cumuler les ..</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      13. Vrai ou Faux : Les mots de passe chiffrés des utilisateurs du système Linux se trouvent lisibles par tout le monde dans la deuxième colonne du fichier <code>/etc/passwd</code>.
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Vrai : c&#39;est le rôle historique de ce fichier de stocker les mots de passe.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Faux : pour des raisons de sécurité, ils sont stockés dans le fichier <code>/etc/shadow</code>, accessible uniquement par l&#39;administrateur, tandis que <code>/etc/passwd</code> ne contient qu&#39;un x de substitution.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      14. Vous êtes dans un dossier contenant les fichiers suivants : <code>data.txt</code>, <code>config.json</code>, <code>.secret_pass</code> et <code>script.sh</code>. Vous tapez la commande : <code>ls *</code>. Qu&#39;affiche le terminal ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.5
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Tous les fichiers sans exception.</span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Uniquement <code>data.txt</code>, <code>config.json</code> et <code>script.sh</code>.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Uniquement <code>.secret_pass</code>.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>La commande échoue car <code>*</code> ne peut pas être utilisé seul avec <code>ls</code>.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled checked>
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      15. Un fichier appartient à l&#39;utilisateur <code>kevin</code> et au groupe <code>devteam</code>. Ses permissions sont <code>750</code>. Un utilisateur nommé <code>alex</code>, qui fait partie du groupe <code>devteam</code> mais n&#39;est pas <code>kevin</code>, tente de modifier le contenu du fichier. Que se passe-t-il ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il peut le modifier car le groupe possède le droit de lecture et d&#39;écriture.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Il ne peut pas le modifier car le groupe possède les droits Lecture + Exécution , mais pas le droit d&#39;écriture.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le fichier s&#39;autodétruit par sécurité.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il peut le modifier uniquement s&#39;il renomme le fichier d&#39;abord.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      16. Un fichier <code>commandes.txt</code> contient la liste suivante : <code>apple</code>, <code>apple</code>, <code>banane</code>, <code>apple</code>. Vous tapez la commande : <code>uniq commandes.txt</code>. Qu&#39;affiche le terminal ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>apple</code>, <code>banane</code>, <code>apple</code></span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>apple</code>, <code>banane</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>banane</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>La commande renvoie une erreur car le fichier n&#39;est pas trié au préalable.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      17. Vous exécutez la commande suivante : <code>echo &quot;Holberton&quot; | tr &#39;a-z&#39; &#39;A-Z&#39;</code>. Quelle sera la sortie exacte sur le terminal ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>holberton</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>HOLBERTON</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>Holberton</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>HOLBERToN</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      18. Quelle est la différence fondamentale entre les commandes <code>su</code> (utilisée seule) et <code>sudo</code> ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>su</code> demande le mot de passe de l&#39;utilisateur actuel, tandis que <code>sudo</code> demande le mot de passe de l&#39;administrateur root.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>su</code> permet de devenir le superutilisateur en ouvrant une nouvelle session globale (nécessitant le mot de passe root), tandis que ̀sudo` exécute une seule commande ponctuelle avec les privilèges administratifs en demandant le mot de passe de l&#39;utilisateur actuel.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>su</code> ne fonctionne que sur les dossiers, tandis que <code>sudo</code> ne fonctionne que sur les fichiers.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>sudo</code> est une commande obsolète remplacée par <code>su</code> sur Ubuntu 22.04.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      19. Pourquoi un utilisateur standard (non-root), même s&#39;il est le propriétaire absolu d&#39;un fichier, n&#39;a pas le droit d&#39;utiliser la commande <code>chown</code> pour donner la propriété de son fichier à un autre utilisateur ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>C&#39;est un bug historique de Linux qui n&#39;a jamais été corrigé.</span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Pour éviter qu&#39;un utilisateur malveillant ne donne un fichier dangereux ou un virus à quelqu&#39;un d&#39;autre en usurpant son espace disque.</span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Pour empêcher les utilisateurs de contourner les quotas d&#39;espace disque en &quot;refilant&quot; la propriété de leurs gros fichiers à des collègues à leur insu.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Parce que la commande <code>chown</code> supprime automatiquement le fichier d&#39;origine.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      20. Vous voulez calculer le résultat de l&#39;opération (15 X 3) et l&#39;afficher dans votre terminal. Quelle syntaxe utiliser ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>echo 15 * 3</code></span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>echo $((15 * 3))</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>echo expr 15 * 3</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>echo $[15 * 3]</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      21. Vous cherchez des informations sur la configuration du fichier <code>/etc/passwd</code>. Vous tapez <code>man passwd</code> mais vous tombez sur la documentation de la commande pour changer de mot de passe. Comment forcer le manuel à vous montrer la section dédiée aux fichiers de configuration ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.5
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>man 1 passwd</code></span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>man 5 passwd</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>man 2 passwd</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>help passwd</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled checked>
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      22. On cherche à comprendre le comportement des flux d&#39;erreur. Vous tapez la commande suivante : <code>ls dossier_inexistant &gt; sortie.txt</code>. Qu&#39;affiche le terminal et que contient le fichier ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le terminal n&#39;affiche rien, et le fichier sortie.txt contient le message d&#39;erreur.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Le message d&#39;erreur s&#39;affiche sur le terminal, et le fichier <code>sortie.txt</code> reste désespérément vide.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le terminal affiche un code d&#39;erreur numérique, et le fichier contient &quot;0&quot;.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le terminal et le fichier reçoivent tous les deux le message d&#39;erreur en simultané.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      23. Vrai ou Faux : Le dossier personnel de l&#39;utilisateur standard (ex: <code>/home/john</code>) et le dossier personnel de l&#39;administrateur suprême (<code>root</code>) se trouvent exactement au même endroit dans l&#39;arborescence du système.
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Vrai</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Faux</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      24. Vrai ou Faux : Si on utilise la commande <code>chgrp</code> pour changer le groupe propriétaire d&#39;un fichier, l&#39;utilisateur créateur du fichier perd automatiquement tous ses droits d&#39;écriture personnels.
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Vrai </span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Faux </span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      25. En inspectant le fichier <code>/etc/passwd</code>, vous repérez une ligne qui commence par <code>root:x:0:0:...</code>. Que signifie exactement ce premier chiffre <code>0</code> ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>C&#39;est le nombre de fois que l&#39;utilisateur s&#39;est connecté aujourd&#39;hui.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>C&#39;est l&#39;identifiant unique de l&#39;utilisateur (User ID ou UID), prouvant qu&#39;il s&#39;agit du superutilisateur.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>C&#39;est le nombre de privilèges restants avant l&#39;expiration du compte.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>C&#39;est l&#39;indicateur que le compte est actuellement bloqué.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      26. Vous êtes dans un dossier contenant les fichiers suivants : <code>image1.png</code>, <code>image2.png</code>, <code>image10.png</code>, <code>text1.txt</code> et <code>archive.tar</code>. Vous tapez la commande : <code>ls image?.png</code>. Quels fichiers vont s&#39;afficher ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>image1.png</code>, <code>image2.png</code> et <code>image10.png</code></span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>image1.png</code> et <code>image2.png</code> uniquement</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>image10.png</code> uniquement</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Tous les fichiers commençant par &quot;image&quot;, peu importe leur extension.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      27. Quelle commande permet de connaître le type précis d&#39;un fichier (par exemple, savoir si un fichier sans extension est un texte ASCII, un exécutable ou une image) sans se fier à son nom ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>file FILENAME</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>type FILENAME</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>which FILENAME</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>ls -l FILENAME</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      28. Vous voulez stocker la liste des utilisateurs connectés dans un fichier <code>historique.txt</code>. Si vous utilisez l&#39;opérateur <code>&gt;</code> alors que le fichier contient déjà des données de la veille, que se passe-t-il ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Les nouvelles données sont ajoutées à la suite du texte existant sans rien effacer.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le Shell renvoie une erreur car le fichier n&#39;est pas vide.</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Le contenu existant du fichier est intégralement écrasé et remplacé par les nouvelles données.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le fichier est dupliqué en <code>historique(1).txt</code>.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      29. Le droit d&#39;accès d&#39;un script est actuellement configuré à <code>641</code>. Si un utilisateur standard (faisant partie du groupe propriétaire du fichier) tente d&#39;exécuter ce script, que se passe-t-il ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il peut l&#39;exécuter sans problème car il possède le droit de lecture</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Il reçoit une erreur &quot;Permission denied&quot; car le groupe a uniquement le droit de lecture et non le droit d&#39;exécution</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le script s&#39;exécute uniquement s&#39;il utilise la commande <code>sudo</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il peut modifier le script mais pas le lire.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      30. Un dossier possède les permissions suivantes : <code>drw-r--r--</code>. Vous tentez de faire un <code>cd</code> à l&#39;intérieur de ce dossier. Que se passe-t-il ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Vous entrez dans le dossier sans problème car vous avez le droit de lecture</span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span>Vous recevez une erreur &quot;Permission denied&quot;</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Le terminal vous demande votre mot de passe pour valider le passage</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Vous pouvez lister les fichiers du dossier, mais le prompt du terminal reste bloqué à l&#39;extérieur</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      31. Quelle commande permet d&#39;afficher uniquement les 5 lignes les plus récentes (les dernières) d&#39;un fichier nommé <code>logs.txt</code>, mais triées par ordre alphabétique ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 0.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>head -n 5 logs.txt | sort</code></span>
+              </li>
+              <li class="eqc-result text-primary font-weight-bold">
+                <input type="checkbox" disabled >
+                <span><code>tail -n 5 logs.txt | sort</code></span>
+              </li>
+              <li class="eqc-result text-danger font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span><code>sort logs.txt | tail -n 5</code></span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span><code>grep -n 5 logs.txt | sort</code></span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+  <div class="clearfix gap">
+    <h4 class="evaluation_quiz_question">
+      32. On exécute un script dont la deuxième ligne est : <code>cd -</code>. Quel est l&#39;effet de ce script ?
+    </h4>
+
+    <!-- Not focus duration -->
+
+    <!-- Score -->
+      <p>
+        <strong>Score</strong>: 1.0
+      </p>
+
+    <!-- Sub title -->
+    <p>
+      <p>Sélectionnez la bonne réponse.</p>
+
+    </p>
+
+    <!-- Answer display -->
+    <div class="sm-gap evaluation_quiz_question_answer">
+          <ul>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il efface le dernier dossier créé.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il ramène l&#39;utilisateur directement dans son dossier personnel (Home directory).</span>
+              </li>
+              <li class="eqc-result text-success font-weight-bold">
+                <input type="checkbox" disabled checked>
+                <span>Il bascule l&#39;utilisateur dans le dossier où il se trouvait juste avant sa dernière commande <code>cd</code>.</span>
+              </li>
+              <li class="">
+                <input type="checkbox" disabled >
+                <span>Il ferme le terminal actuel.</span>
+              </li>
+            <li>
+              <input type="checkbox" disabled >
+              <span>I don&#39;t know</span>
+            </li>
+          </ul>
+    </div>
+    <br>
+  </div>
+
+
+
+
+      </article>
+    </main>
+      <div class="modal fade" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal-label">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div id="search-bar-container">
+    <input id="search-bar"
+            type="text"
+            name="hbtn-search-bar"
+            placeholder="✨Start search by typing in this field✨">
+</div>
+
+            </div>
+            <div class="modal-body">
+                <div id="modal-spinner" class="spinner gap">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+                <div id="search-results-container">
+</div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="modal fade" id="markdownGuideModal" tabindex="-1" role="dialog" aria-labelledby="markdownGuideModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title">Markdown Guide</h4>
+        </div>
+        <div class="modal-body">
+            <h4>Emphasis</h4>
+<pre>**<strong>bold</strong>**
+*<em>italics</em>*
+~~<strike>strikethrough</strike>~~</pre>
+<h4>Headers</h4>
+<pre># Big header
+## Medium header
+### Small header
+#### Tiny header</pre>
+<h4>Lists</h4>
+<pre>* Generic list item
+* Generic list item
+* Generic list item
+
+1. Numbered list item
+2. Numbered list item
+3. Numbered list item</pre>
+<h4>Links</h4>
+<pre>[Text to display](http://www.example.com)</pre>
+<h4>Quotes</h4>
+<pre>> This is a quote.
+> It can span multiple lines!</pre>
+<h4>Images</h4>
+<p>CSS style available: <code>width, height, opacity</code></p>
+<pre>![](http://www.example.com/image.jpg)
+![](http://www.example.com/image.jpg | width: 200px)
+![](http://www.example.com/image.jpg | height: 124px | width: 80px | opacity: 0.6)
+</pre>
+<h4>Tables</h4>
+<pre>| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John     | Doe      | Male     |
+| Mary     | Smith    | Female   |
+
+<em>Or without aligning the columns...</em>
+
+| Column 1 | Column 2 | Column 3 |
+| -------- | -------- | -------- |
+| John | Doe | Male |
+| Mary | Smith | Female |
+</pre>
+<h4>Displaying code</h4>
+<pre>`var example = "hello!";`
+
+<em>Or spanning multiple lines...</em>
+
+```
+var example = "hello!";
+alert(example);
+```</pre>
+        </div>
+    </div>
+  </div>
+</div>
+
+      <script>
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+          ga('create',
+            'UA-67152800-6',
+            'auto', {
+              userId: '15556'
+            }
+          );
+
+        ga('send', 'pageview');
+
+        $(document).ready(function() {
+          ga(function(tracker) {
+            var clientId = tracker.get('clientId');
+            $('.ga-client-id').val(clientId);
+          });
+        });
+      </script>
+      
+        <div id="clippyAssistant"   data-id="15556"
+                            data-firstname="Simon"
+                            data-batch-number="C#31"
+                            data-lastname="Deboeuf"
+                            data-slack-id=""
+                            data-is-staff="false"
+                            data-location="Holberton Virtual Campus, France"
+                            data-project-id=""
+                            data-location-white-label="false"></div>
+<script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
+    
+</body>
+</html>
