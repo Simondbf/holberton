@@ -1,0 +1,9 @@
+# Dépôt GitHub PUBLIC : rien de personnel ni sur les autres élèves (tout reste dans le dossier local / SwissTransfer)
+hbtn-donnees.json
+# profil, rapports, camarades, clé API, relevé…
+export/pages/
+export/captures/pages/
+export/releve-de-notes.pdf
+# pages HTML brutes : contiennent mon nom, jeton CSRF et URL signées
+*.html
+__pycache__/

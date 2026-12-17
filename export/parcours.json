@@ -1,0 +1,1071 @@
+{
+ "Holberton Tools": [
+  {
+   "completion": 100,
+   "id": 3814,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 0,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "Linux Introduction",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3814"
+  },
+  {
+   "completion": 100,
+   "id": 2436,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 1,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "Shell, navigation",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/2436"
+  },
+  {
+   "completion": 100,
+   "id": 2437,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 2,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "Emacs",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/2437"
+  },
+  {
+   "completion": 100,
+   "id": 2438,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 3,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "vi",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/2438"
+  },
+  {
+   "completion": 100,
+   "id": 3607,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 4,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "Open Visual Studio Code",
+   "score": {
+    "mandatory": 100,
+    "optional": 100
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/3607"
+  },
+  {
+   "completion": 100,
+   "id": 3608,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 5,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-10-25",
+    "release": null
+   },
+   "name": "AI Assistant",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3608"
+  }
+ ],
+ "S.E.I.P. - Trimester 1": [
+  {
+   "completion": 100,
+   "id": 3813,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 0,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-10-05"
+   },
+   "name": "Holberton Introduction ",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3813"
+  },
+  {
+   "completion": 87.5,
+   "id": 3674,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 1,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Introduction to Computational Thinking",
+   "score": {
+    "mandatory": 88.38,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3674"
+  },
+  {
+   "completion": 100,
+   "id": 3642,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 2,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "[Scratch] - Getting Started",
+   "score": {
+    "mandatory": 95.81,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3642"
+  },
+  {
+   "completion": 100,
+   "id": 3643,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 3,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "[Scratch] - Broadcasts",
+   "score": {
+    "mandatory": 96.44,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3643"
+  },
+  {
+   "completion": 100,
+   "id": 3644,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 4,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "[Scratch] - Control and sensing",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3644"
+  },
+  {
+   "completion": 100,
+   "id": 3645,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 5,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "[Scratch] - Extensions",
+   "score": {
+    "mandatory": 96.44,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3645"
+  },
+  {
+   "completion": 100,
+   "id": 3647,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 6,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "[Scratch] - Blocks",
+   "score": {
+    "mandatory": 96.44,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3647"
+  },
+  {
+   "completion": 100,
+   "id": 3648,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 7,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-10-11",
+    "release": null
+   },
+   "name": "[Scratch] - Guess the number",
+   "score": {
+    "mandatory": 97.77,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3648"
+  },
+  {
+   "completion": 80,
+   "id": 3683,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 8,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-10-12"
+   },
+   "name": "Transition to Text-Based Programming",
+   "score": {
+    "mandatory": 76.25,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3683"
+  },
+  {
+   "completion": 100,
+   "id": 3676,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 9,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Introduction to Computer Systems",
+   "score": {
+    "mandatory": 95.19,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3676"
+  },
+  {
+   "completion": 100,
+   "id": 3598,
+   "imagePath": "/assets/pathway/003_color-0c5b38973bfe29fff8dd86f65a213ea2d2499a7d0d9e4549f440c50dc84c9618.png",
+   "index": 10,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Git - SCM Basics",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3598"
+  },
+  {
+   "completion": 100,
+   "id": 3691,
+   "imagePath": "/assets/pathway/003_color-0c5b38973bfe29fff8dd86f65a213ea2d2499a7d0d9e4549f440c50dc84c9618.png",
+   "index": 11,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-10-18",
+    "release": null
+   },
+   "name": "GitHub Flow - SCM Basics",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3691"
+  },
+  {
+   "completion": 100,
+   "id": 2019,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 12,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-10-19"
+   },
+   "name": "Shell, basics",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/2019"
+  },
+  {
+   "completion": 100,
+   "id": 2020,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 13,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Shell, permissions",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/2020"
+  },
+  {
+   "completion": 100,
+   "id": 2021,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 14,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Shell, I/O Redirections and filters",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 4,
+   "url": "https://intranet.hbtn.io/projects/2021"
+  },
+  {
+   "completion": 100,
+   "id": 2022,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 15,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Shell, init files, variables and expansions",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 4,
+   "url": "https://intranet.hbtn.io/projects/2022"
+  },
+  {
+   "completion": 100,
+   "id": 3694,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 16,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-10-25",
+    "release": null
+   },
+   "name": "Intro to Containers (Docker Concepts)",
+   "score": {
+    "mandatory": 85,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3694"
+  },
+  {
+   "completion": 100,
+   "id": 3815,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 17,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-10-26"
+   },
+   "name": "C Introduction",
+   "score": {
+    "mandatory": 75,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3815"
+  },
+  {
+   "completion": 100,
+   "id": 2151,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 18,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - Hello, World",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 3,
+   "url": "https://intranet.hbtn.io/projects/2151"
+  },
+  {
+   "completion": 100,
+   "id": 2152,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 19,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - Variables, if, else, while",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 3,
+   "url": "https://intranet.hbtn.io/projects/2152"
+  },
+  {
+   "completion": 100,
+   "id": 2153,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 20,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - Functions, nested loops",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 5,
+   "url": "https://intranet.hbtn.io/projects/2153"
+  },
+  {
+   "completion": 100,
+   "id": 3695,
+   "imagePath": "/assets/pathway/005_color-7e093441390199aa2cdc4b6f6478f1def43125d09c333d9ba21227c9a56cbc0d.png",
+   "index": 21,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Debugging Visualization with Python Tutor",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3695"
+  },
+  {
+   "completion": 100,
+   "id": 2154,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 22,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-10-30",
+    "release": null
+   },
+   "name": "C - More functions, more nested loops",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 2,
+   "url": "https://intranet.hbtn.io/projects/2154"
+  },
+  {
+   "completion": 100,
+   "id": 3709,
+   "imagePath": "/assets/pathway/005_color-7e093441390199aa2cdc4b6f6478f1def43125d09c333d9ba21227c9a56cbc0d.png",
+   "index": 23,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-11-02"
+   },
+   "name": "Green Tech Efficiency & Benchmarking Lab",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3709"
+  },
+  {
+   "completion": 90.91,
+   "id": 2155,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 24,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - Pointers, arrays and strings",
+   "score": {
+    "mandatory": 78.89,
+    "optional": 0
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/2155"
+  },
+  {
+   "completion": 100,
+   "id": 2156,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 25,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - More pointers, arrays and strings",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 5,
+   "url": "https://intranet.hbtn.io/projects/2156"
+  },
+  {
+   "completion": 100,
+   "id": 2157,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 26,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-11-06",
+    "release": null
+   },
+   "name": "C - Even more pointers, arrays and strings",
+   "score": {
+    "mandatory": 91.25,
+    "optional": 0
+   },
+   "tasksCount": 2,
+   "url": "https://intranet.hbtn.io/projects/2157"
+  },
+  {
+   "completion": 100,
+   "id": 2161,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 27,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-11-09"
+   },
+   "name": "C - malloc, free",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 2,
+   "url": "https://intranet.hbtn.io/projects/2161"
+  },
+  {
+   "completion": 100,
+   "id": 2162,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 28,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - More malloc, free",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 2,
+   "url": "https://intranet.hbtn.io/projects/2162"
+  },
+  {
+   "completion": 100,
+   "id": 2164,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 29,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-11-15",
+    "release": null
+   },
+   "name": "C - Structures, typedef",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/2164"
+  },
+  {
+   "completion": 100,
+   "id": 3720,
+   "imagePath": "/assets/pathway/005_color-7e093441390199aa2cdc4b6f6478f1def43125d09c333d9ba21227c9a56cbc0d.png",
+   "index": 30,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-11-16"
+   },
+   "name": "Secure Input & Memory Lab",
+   "score": {
+    "mandatory": 86.54,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3720"
+  },
+  {
+   "completion": 100,
+   "id": 2165,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 31,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - Function pointers",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/2165"
+  },
+  {
+   "completion": 100,
+   "id": 2166,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 32,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - Variadic functions",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/2166"
+  },
+  {
+   "completion": 100,
+   "id": 2160,
+   "imagePath": "/assets/pathway/004_color-d2fbcfb42ba7481834896ecc89a6f0ae65762b3c1096691dd0f820f7f29e3389.png",
+   "index": 33,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-11-20",
+    "release": null
+   },
+   "name": "C - argc, argv",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/2160"
+  },
+  {
+   "completion": 100,
+   "id": 3765,
+   "imagePath": "/assets/pathway/005_color-7e093441390199aa2cdc4b6f6478f1def43125d09c333d9ba21227c9a56cbc0d.png",
+   "index": 34,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-11-23"
+   },
+   "name": "AI Memory Visualizer + Valgrind Tracer",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3765"
+  },
+  {
+   "completion": 100,
+   "id": 3776,
+   "imagePath": "/assets/pathway/005_color-7e093441390199aa2cdc4b6f6478f1def43125d09c333d9ba21227c9a56cbc0d.png",
+   "index": 35,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "Dynamic Analysis & Reverse Logic with GDB",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3776"
+  },
+  {
+   "completion": 100,
+   "id": 2168,
+   "imagePath": "/assets/pathway/006_color-21d9dd12a952c0dcfa9471902c922dde2a053f71943f7645391458f701eeec29.png",
+   "index": 36,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-11-27",
+    "release": null
+   },
+   "name": "C - Singly linked lists",
+   "score": {
+    "mandatory": 93.49,
+    "optional": 0
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/2168"
+  },
+  {
+   "completion": 100,
+   "id": 2176,
+   "imagePath": "/assets/pathway/006_color-21d9dd12a952c0dcfa9471902c922dde2a053f71943f7645391458f701eeec29.png",
+   "index": 37,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-11-30"
+   },
+   "name": "C - Doubly linked lists",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 3,
+   "url": "https://intranet.hbtn.io/projects/2176"
+  },
+  {
+   "completion": 0,
+   "id": 2181,
+   "imagePath": "/assets/pathway/006_color-21d9dd12a952c0dcfa9471902c922dde2a053f71943f7645391458f701eeec29.png",
+   "index": 38,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": null
+   },
+   "name": "C - Hash tables",
+   "score": {
+    "mandatory": 0,
+    "optional": 0
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/2181"
+  },
+  {
+   "completion": 100,
+   "id": 3777,
+   "imagePath": "/assets/pathway/005_color-7e093441390199aa2cdc4b6f6478f1def43125d09c333d9ba21227c9a56cbc0d.png",
+   "index": 39,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-12-04",
+    "release": null
+   },
+   "name": "Secure Data Handling Lab",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3777"
+  },
+  {
+   "completion": 100,
+   "id": 2189,
+   "imagePath": "/assets/pathway/006_color-21d9dd12a952c0dcfa9471902c922dde2a053f71943f7645391458f701eeec29.png",
+   "index": 40,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": null,
+    "release": "2026-12-07"
+   },
+   "name": "C - Binary Trees",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 25,
+   "url": "https://intranet.hbtn.io/projects/2189"
+  },
+  {
+   "completion": 100,
+   "id": 2179,
+   "imagePath": "/assets/pathway/006_color-21d9dd12a952c0dcfa9471902c922dde2a053f71943f7645391458f701eeec29.png",
+   "index": 41,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-12-13",
+    "release": null
+   },
+   "name": "C - Sorting algorithms & Big O",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 9,
+   "url": "https://intranet.hbtn.io/projects/2179"
+  }
+ ],
+ "S.E.I.P. - AI introduction": [
+  {
+   "completion": 100,
+   "id": 3808,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 0,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "Introduction to Responsible Use of AI and Digital Tools",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3808"
+  },
+  {
+   "completion": 100,
+   "id": 3809,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 1,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "Prompting Basics",
+   "score": {
+    "mandatory": 92.41,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3809"
+  },
+  {
+   "completion": 100,
+   "id": 3810,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 2,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-11-13",
+    "release": null
+   },
+   "name": "Large Language Models (LLMs): Models, Capabilities, and Trade-offs",
+   "score": {
+    "mandatory": 84.86,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3810"
+  }
+ ],
+ "S.E.I.P. - Integration Projects": [
+  {
+   "completion": 100,
+   "id": 3704,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 0,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-11-15",
+    "release": "2026-10-26"
+   },
+   "name": "C - Simple Calculator",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 1,
+   "url": "https://intranet.hbtn.io/projects/3704"
+  },
+  {
+   "completion": 100,
+   "id": 3823,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 1,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-12-06",
+    "release": "2026-11-23"
+   },
+   "name": "Integration Project: printf",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 2,
+   "url": "https://intranet.hbtn.io/projects/3823"
+  },
+  {
+   "completion": 100,
+   "id": 3724,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 2,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2026-12-13",
+    "release": "2026-12-07"
+   },
+   "name": "AI-Assisted Code Reviewer (printf)",
+   "score": {
+    "mandatory": 100,
+    "optional": 0
+   },
+   "tasksCount": 0,
+   "url": "https://intranet.hbtn.io/projects/3724"
+  },
+  {
+   "completion": 0,
+   "id": 2174,
+   "imagePath": "/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png",
+   "index": 3,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2027-01-08",
+    "release": "2026-12-14"
+   },
+   "name": "C - Simple Shell",
+   "score": {
+    "mandatory": null,
+    "optional": null
+   },
+   "tasksCount": 16,
+   "url": "https://intranet.hbtn.io/projects/2174"
+  }
+ ],
+ "S.E.I.P. - Advanced Topics": [
+  {
+   "completion": 57.14,
+   "id": 2158,
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
+   "index": 0,
+   "isAccessible": true,
+   "isOptional": false,
+   "milestones": {},
+   "name": "C - Recursion",
+   "score": {
+    "mandatory": 57.14,
+    "optional": 0
+   },
+   "tasksCount": 2,
+   "url": "https://intranet.hbtn.io/projects/2158"
+  },
+  {
+   "completion": 0,
+   "id": 2173,
+   "imagePath": "/assets/pathway/001_grey-90e7b39d0663bd48e42e7dfd78d18298a6ac537c630de023e85a69f77387b46c.png",
+   "index": 1,
+   "isAccessible": false,
+   "isOptional": false,
+   "milestones": {
+    "deadline": "2027-01-08",
+    "release": null
+   },
+   "name": "C - File I/O",
+   "score": {
+    "mandatory": null,
+    "optional": null
+   },
+   "tasksCount": 1,
+   "url": null
+  }
+ ]
+}
