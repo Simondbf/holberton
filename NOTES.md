@@ -8,6 +8,14 @@ But : sauvegarder en local tout ce que Simon peut voir sur https://intranet.hbtn
 - `python deballer.py hbtn-donnees.json` → écrit tout dans `export/` et télécharge les images de cours S3 depuis le PC.
 - `recepteur.py` : essai d'envoi direct page → PC, **ne marche pas** (CSP `connect-src https:` du site, iframe localhost bloquée). Gardé pour mémoire.
 
+- `python captures.py` → une capture PNG pleine page de chaque HTML dans `export/captures/` (Playwright + Chromium installés le 2026-12-17 ; JS actif mais seuls `/assets/` et `/packs/` du site sont chargés).
+- `python index.py` → régénère `README.md` (sommaire par parcours).
+- Les textes `.md` sont le Markdown d'origine ; les liens `/rltoken/…` ne marchent que connecté (les résoudre = visiter 297 sites un par un, pas fait).
+
+## GitHub
+- https://github.com/Simondbf/holberton — **dépôt PUBLIC**. Commits sous `Simondbf <Simondbf@users.noreply.github.com>` (config locale), pas le gmail.
+- `.gitignore` garde hors du dépôt : `export/pages/` (profil, rapports, camarades, clé API…), le relevé PDF, tous les `.html` (nom, jeton CSRF, URL signées), `hbtn-donnees.json`. Ces fichiers restent dans le dossier local (Simon les envoie aussi via SwissTransfer).
+
 ## Ce qui est exclu volontairement
 - `/corrections/N/correct` (corriger le travail d'autres élèves), `/projects/N/unlock_optionals`, `/tasks/N/github_connect`, `/auth/*`, `/user_working_statuses/new` : ce sont des actions, pas des lectures.
 - Photos de profil des camarades (S3, refusées).
