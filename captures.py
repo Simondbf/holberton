@@ -1,12 +1,15 @@
 # Captures d'écran pleine page (PNG) de chaque page HTML sauvegardée dans export/ -> export/captures/<même chemin>.png
 # JS désactivé : les scripts du site, rejoués hors connexion, renverraient vers la page de login.
-import os
+import os, sys
 from playwright.sync_api import sync_playwright
 
-EXPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "export")
+# Usage : python captures.py [dossier] [morceau-de-nom ...]  (par défaut export/ et toutes les pages)
+EXPORT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "export")
+FILTRE = sys.argv[2:]
 
 pages = [os.path.join(r, f) for r, _, fs in os.walk(EXPORT) for f in fs
-         if f.endswith(".html") and os.sep + "captures" + os.sep not in r]
+         if f.endswith(".html") and os.sep + "captures" + os.sep not in r
+         and (not FILTRE or any(x in f for x in FILTRE))]
 with sync_playwright() as p:
     nav = p.chromium.launch()
     ctx = nav.new_context(viewport={"width": 1280, "height": 900})
