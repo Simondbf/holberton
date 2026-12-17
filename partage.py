@@ -18,8 +18,10 @@ secrets = [s for s in secrets if len(s) >= 4]
 if os.path.exists(DST):
     shutil.rmtree(DST)
 shutil.copytree(SRC, DST, ignore=shutil.ignore_patterns("users-peers*"))  # liste des camarades : pages, textes et captures
-for f in ("README.md", "captures.py", "index.py"):
-    shutil.copy(os.path.join(ICI, f), DST if f != "README.md" else os.path.join(DST, "README.md"))
+shutil.copy(os.path.join(ICI, "captures.py"), DST)
+# le README pointe vers export/… ; ici les fichiers sont à la racine
+readme = open(os.path.join(ICI, "README.md"), encoding="utf-8").read().replace("](export/", "](")
+open(os.path.join(DST, "README.md"), "w", encoding="utf-8").write(readme)
 
 # profil : vider les champs perso (attribut value), où qu'il soit dans la balise
 p = os.path.join(DST, "pages", "users-my-profile.html")
