@@ -37,11 +37,11 @@ By completing this project, you should be able to:
 You are expected to consult the following resources during the lab:
 
 * Valgrind Documentation
-  [https://valgrind.org/docs/manual/manual.html](/rltoken/eK6sQUOfB0KAr7-W2Om5Xw)
+  [https://valgrind.org/docs/manual/manual.html](https://valgrind.org/docs/manual/manual.html)
 * OWASP – C/C++ Security Considerations (General Reference)
-  [https://owasp.org/www-community/attacks/](/rltoken/mutlqgaRzVvZCvhgzVntpw)
+  [https://owasp.org/www-community/attacks/](https://owasp.org/www-community/attacks/)
 * CERT C Secure Coding Standard (Selected Sections)
-  [https://wiki.sei.cmu.edu/confluence/display/c](/rltoken/qymAlL11FETW7cwqO-w9aQ)
+  [https://wiki.sei.cmu.edu/confluence/display/c](https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/)
 * Linux manual pages (`man malloc`, `man free`, `man fgets`, `man scanf`, `man strncpy`)
 
 AI tools may be used **only** to help explain findings and validate reasoning. Blindly applying AI-generated fixes is strongly discouraged and will likely lead to incorrect patches.

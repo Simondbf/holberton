@@ -1051,9 +1051,9 @@
   {
    "completion": 0,
    "id": 2173,
-   "imagePath": "/assets/pathway/001_grey-90e7b39d0663bd48e42e7dfd78d18298a6ac537c630de023e85a69f77387b46c.png",
+   "imagePath": "/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png",
    "index": 1,
-   "isAccessible": false,
+   "isAccessible": true,
    "isOptional": false,
    "milestones": {
     "deadline": "2027-01-08",
@@ -1065,7 +1065,7 @@
     "optional": null
    },
    "tasksCount": 1,
-   "url": null
+   "url": "https://intranet.hbtn.io/projects/2173"
   }
  ]
 }

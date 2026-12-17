@@ -20,9 +20,9 @@ For this project, please start and connect to your Sandbox `Ubuntu 22.04`.
 
 **Read or watch**:
 
-- [Linux navigation](/rltoken/KE5GCcfVqkZV846Qm56Kbw)
-- [Linux - looking around](/rltoken/fTmY8hezmjF57vxmO4XttQ)
-- [Linux - manipulating files](/rltoken/khL40xB5nsGa9pmZp8TQ2A)
+- [Linux navigation](http://linuxcommand.org/lc3_lts0020.php)
+- [Linux - looking around](http://linuxcommand.org/lc3_lts0030.php)
+- [Linux - manipulating files](http://linuxcommand.org/lc3_lts0050.php)
 
 **Or in your terminal:**
 
@@ -39,11 +39,11 @@ For this project, please start and connect to your Sandbox `Ubuntu 22.04`.
 
 **Extra resources:**
 
-- [Linux - /tmp](/rltoken/ziHtsU8aXNPapn-JbXTK1Q)
+- [Linux - /tmp](https://tldp.org/LDP/Linux-Filesystem-Hierarchy/html/tmp.html)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/8jEdHHbR6-sbQS02DV9X2A), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 

@@ -10,17 +10,17 @@ Description
 
 **Read or watch**:
 
-- [What Is "The Shell"?](/rltoken/aygkrwOyI_yLtXHF1Yj0QQ)
-- [Navigation](/rltoken/fMDkg3TKjANJSPTROMQSpA)
-- [Looking Around](/rltoken/isPTWCOgTjeLaonZg8Rl5g)
-- [A Guided Tour](/rltoken/GznRkhU3QTWAWwDeZ-k9Pw)
-- [Manipulating Files](/rltoken/GA2UvOhDOjwa-NtbazvlCQ)
-- [Working With Commands](/rltoken/ylGnKaanTSp3jIpXme9krg)
-- [Reading Man pages](/rltoken/52aXMywgSkXV07rFrX8eWw)
-- [Keyboard shortcuts for Bash](/rltoken/L8zadP97oAbt2j9LWDhYKA)
+- [What Is "The Shell"?](http://linuxcommand.org/lc3_lts0010.php)
+- [Navigation](http://linuxcommand.org/lc3_lts0020.php)
+- [Looking Around](http://linuxcommand.org/lc3_lts0030.php)
+- [A Guided Tour](http://linuxcommand.org/lc3_lts0040.php)
+- [Manipulating Files](http://linuxcommand.org/lc3_lts0050.php)
+- [Working With Commands](http://linuxcommand.org/lc3_lts0060.php)
+- [Reading Man pages](http://linuxcommand.org/lc3_man_pages/man1.html)
+- [Keyboard shortcuts for Bash](https://www.howtogeek.com/181/keyboard-shortcuts-for-bash-command-shell-for-ubuntu-debian-suse-redhat-linux-etc/)
 - <a href="https://wiki.ubuntu.com/LTS" target="_blank">LTS</a>
-- [Shebang](/rltoken/_pJ5Fl2TaZVzW3jJy_mwKA)
-- [Linux file systems explained](/rltoken/0XMp-7-ibZ3uKpDF6V_9Mw)
+- [Shebang](https://en.wikipedia.org/wiki/Shebang_%28Unix%29)
+- [Linux file systems explained](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-the-linux-filesystem-explained)
 
 **man or help**:
 
@@ -41,7 +41,7 @@ Description
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/9sEqGnL88Qzhi4e9r4rMqg), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -72,7 +72,7 @@ At the end of this project, you are expected to be able to [explain to anyone](/
 - What do the commands `ls`, `less`, `file` do
 - How do you use options and arguments with commands
 - Understand the ls long format and how to display it
-- [A Guided Tour](/rltoken/GznRkhU3QTWAWwDeZ-k9Pw)
+- [A Guided Tour](http://linuxcommand.org/lc3_lts0040.php)
 - What does the `ln` command do
 - What do you find in the most common/important directories
 - What is a symbolic link

@@ -8,15 +8,15 @@ Description
 
 **Read or watch**:
 
-- [Nested while loops](/rltoken/lnzT56HYlUClB0-yDfwiqw)
-- [C - Functions](/rltoken/2kN-ndGQ_oAU_SD3xGeWLQ)
-- [Learning to Program in C (Part 06)](/rltoken/xpQGxUCqMewY3qcbTU3NTw) (*stop at 14:00*)
-- [What is the purpose of a function prototype?](/rltoken/YPnJVLsDnQ2e-8vGci5fIw)
-- [C - Header Files](/rltoken/gnZvo3oRJ5CR_LsKz8tzVA) (*stop before the "Once-Only Headers" paragraph*)
+- [Nested while loops](https://www.youtube.com/watch?v=Z3iGeQ1gIss)
+- [C - Functions](https://www.tutorialspoint.com/cprogramming/c_functions.htm)
+- [Learning to Program in C (Part 06)](https://www.youtube.com/watch?v=qMlnFwYdqIw) (*stop at 14:00*)
+- [What is the purpose of a function prototype?](https://www.geeksforgeeks.org/c/c-programming-language/)
+- [C - Header Files](https://www.tutorialspoint.com/cprogramming/c_header_files.htm) (*stop before the "Once-Only Headers" paragraph*)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/orhiVTlN4cxRSFOBV0ND0Q), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -248,6 +248,8 @@ int some_function(void)
                   You are so much sunshine in every square inch
                   Fizz-Buzz
                   Triangles
+                  The problem of distinguishing prime numbers from composite numbers and of resolving the latter into their prime factors is known to be one of the most important and useful in arithmetic
+                  Numbers have life; they're not just symbols on paper
 
               What kind of problem is it?
 
@@ -1265,6 +1267,172 @@ julien@ubuntu:~/$
 
     ×Recommended Sandboxes
 
+      11. The problem of distinguishing prime numbers from composite numbers and of resolving the latter into their prime factors is known to be one of the most important and useful in arithmetic
+
+              #advanced
+
+    The prime factors of `1231952` are `2`, `2`, `2`, `2`, `37` and `2081`.
+
+Write a program that finds and prints the largest prime factor of the number `612852475143`, followed by a new line.
+
+- You are allowed to use the standard library
+- Your program will be compiled with this command: `gcc -Wall -pedantic -Werror -Wextra -std=gnu89 100-prime_factor.c -o 100-prime_factor -lm`
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: more_functions_nested_loops
+            File: 100-prime_factor.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                11. The problem of distinguishing prime numbers from composite numbers and of resolving the latter into their prime factors is known to be one of the most important and useful in arithmetic
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "11. The problem of distinguishing prime numbers from composite numbers and of resolving the latter into their prime factors is known to be one of the most important and useful in arithmetic"
+
+    ×Recommended Sandboxes
+
+      12. Numbers have life; they're not just symbols on paper
+
+              #advanced
+
+    Write a function that prints an integer.
+
+- Prototype: `void print_number(int n);`
+- You can only use `_putchar` function to print
+- You are not allowed to use `long`
+- You are not allowed to use arrays or pointers
+- You are not allowed to hard-code special values
+
+```
+julien@ubuntu:~/$ cat 101-main.c
+#include "main.h"
+
+/**
+ * main - check the code
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+	print_number(98);
+	_putchar('\n');
+	print_number(402);
+	_putchar('\n');
+	print_number(1024);
+	_putchar('\n');
+	print_number(0);
+	_putchar('\n');
+	print_number(-98);
+	_putchar('\n');
+	return (0);
+}
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 _putchar.c 101-main.c 101-print_number.c -o 101-print_numbers
+julien@ubuntu:~/$ ./101-print_numbers
+98
+402
+1024
+0
+-98
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: more_functions_nested_loops
+            File: 101-print_number.c
+
+      Score of the task
+
+              0
+
+            /12
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                12. Numbers have life; they're not just symbols on paper
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "12. Numbers have life; they're not just symbols on paper"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -1289,9 +1457,11 @@ julien@ubuntu:~/$
 
                   10
 
-            Task 0 of 10
+                  11
 
-      Done with the mandatory tasks? Unlock 2 advanced tasks now!
+                  12
+
+            Task 11 of 12
 
                        Previous project
 
@@ -1346,5 +1516,17 @@ julien@ubuntu:~/$
               10. Triangles
 
                   7/7
+
+              11. The problem of distinguishing prime numbers from composite numbers and of resolving the latter into their prime factors is known to be one of the most important and useful in arithmetic
+
+                  Advanced
+
+                  0/7
+
+              12. Numbers have life; they're not just symbols on paper
+
+                  Advanced
+
+                  0/12
 
         ×Recommended User container

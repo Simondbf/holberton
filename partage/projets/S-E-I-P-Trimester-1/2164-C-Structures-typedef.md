@@ -4,23 +4,23 @@ https://intranet.hbtn.io/projects/2164
 Description
           Quiz
 
-    ![50af78a28a081e809856d4cdbde2d7ca9d4aa93d.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2026/2/c1fd3eaab072576392e5842c090cadc8b4be7dd3.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T093736Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=12bd1327bf8fb42b80eb4ec45e255c14ec30bb7c69926ceb839ae6e98ecb9cc2)
+    ![50af78a28a081e809856d4cdbde2d7ca9d4aa93d.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2026/2/c1fd3eaab072576392e5842c090cadc8b4be7dd3.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103457Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=38de63c55d4cacbf3cea9802dcaf98acb3857efe86e6205398c7dc4dadf5f152)
 
 ## Resources
 
 **Read or watch**:
 
-- [0x0d. Structures.pdf](/rltoken/8TS6dWhiTS4-qstKmfl_Rw)
-- [struct (C programming language)](/rltoken/VujS8Eo0cgoOhd1wpZCSwg)
-- [Documentation: structures](/rltoken/d2uohXRWLbqykxIrbJawpg)
-- [0x0d. Typedef and structures.pdf](/rltoken/haWQ15L2jOBBhM_AK97kww)
-- [typedef](/rltoken/6TX-aFGQs5sAtdtyXBnjyQ)
+- [0x0d. Structures.pdf](../../ressources-intranet/b64d558ec75c.pdf)
+- [struct (C programming language)](https://en.wikipedia.org/wiki/Struct_(C_programming_language))
+- [Documentation: structures](https://github.com/hs-hq/Betty/wiki/Documentation:-Data-structures)
+- [0x0d. Typedef and structures.pdf](../../ressources-intranet/82a207baf8ab.pdf)
+- [typedef](https://publications.gbdirect.co.uk//c_book/chapter8/typedef.html)
 - **Programming in C** by Stephen Kochan - *Chapter 8, Working with Structures p163-189*
-- [The Lost Art of C Structure Packing](/rltoken/qxIHARCFIPU4IGX12WVa0g) (*Advanced - not mandatory*)
+- [The Lost Art of C Structure Packing](http://www.catb.org/esr/structure-packing/) (*Advanced - not mandatory*)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/jwBnpES7B-FM71phhXfT2Q), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -153,7 +153,7 @@ To set the member y of my variable my_point to 98, I can do (select all valid an
 
       0. Poppy
 
-    ![3b534d73d79949ef8b7535d462014518256953f2.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2026/2/0bc92fd53fc819bfeb6592c25e480fcba3086a2f.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T093736Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=bcc9df52c8cd55800247da557ad0348102aa1f2166fc959ec0a144029c20b387)
+    ![3b534d73d79949ef8b7535d462014518256953f2.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2026/2/0bc92fd53fc819bfeb6592c25e480fcba3086a2f.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103457Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=5cc5d8690ddbcab0d976b2e5f646ef224e8719e0da6c6f6c1687251d452b3682)
 
 Define a new type `struct dog` with the following elements:
 
@@ -329,7 +329,7 @@ julien@ubuntu:~/0x0d. structures, typedef$
 
       2. A dog will teach you unconditional love. If you can have that in your life, things won't be too bad
 
-    ![133059444_191705449326844_5921640612658819686_n.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2021/3/bb940d2ab10c3a4740f3c154cb980133e65e438e.jpg%20%7C%20width%3A%20450px?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T093737Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=5ab797bc126e91bb087f5287d8c9ed3c637b7c8917ac374f98e87c1deea2e27e)
+    ![133059444_191705449326844_5921640612658819686_n.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2021/3/bb940d2ab10c3a4740f3c154cb980133e65e438e.jpg%20%7C%20width%3A%20450px?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103457Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=c2f139ca470f7d0e0da5ab992c55c737eb7e8e4e0848a00111957821b4999945)
 
 Write a function that prints a `struct dog`
 
@@ -511,7 +511,7 @@ julien@ubuntu:~/0x0d. structures, typedef$
 
       4. A door is what a dog is perpetually on the wrong side of
 
-    ![67389591_122832152350027_6797662334469847835_n.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2021/3/8c1e394774fb8d25e0bbbb73a75ebc7de0c80745.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T093737Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=3eb023a52bfea50ea02b7a27fc0428f5f8b6ae60c38a74272fe3b5abf94a4e77)
+    ![67389591_122832152350027_6797662334469847835_n.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2021/3/8c1e394774fb8d25e0bbbb73a75ebc7de0c80745.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103457Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=71b2954a48e42f2a7c3b5a0d831201b7677e5083e90640023b707599ff4bf645)
 
 Write a function that creates a new dog.
 
@@ -600,7 +600,7 @@ julien@ubuntu:~/0x0d. structures, typedef$
 
       5. How many legs does a dog have if you call his tail a leg? Four. Saying that a tail is a leg doesn't make it a leg
 
-    ![27880293_1138002236334999_8963123372636504064_n.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2021/3/683112dbdd805c36a9b366cede0653dd80da5ec3.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T093737Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=ebc1fb3a425a1217016d2f723c4053224d3b3f395e75d71b5fcc6ce53b2f74d7)
+    ![27880293_1138002236334999_8963123372636504064_n.jpg](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2021/3/683112dbdd805c36a9b366cede0653dd80da5ec3.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103457Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=23d0703bc85e5725d677b7e7bcdc7a2d64ccb2bfdb5cfcddb0092140b11c93c5)
 
 Write a function that frees dogs.
 

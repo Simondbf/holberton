@@ -61,14 +61,14 @@ By completing this project, learners will be able to:
 
 * **Official Git documentation**:
 
-  * [Pro Git Book](/rltoken/87MA7esG5TqdkDT4xVmNqw)
-  * [Git Command Reference](/rltoken/MGxUEpcr56kLJyxbsWm18g)
+  * [Pro Git Book](https://git-scm.com/book/en/v2)
+  * [Git Command Reference](https://git-scm.com/docs)
 
 * **GitHub documentation**:
 
-  * [Getting Started with GitHub](/rltoken/y_b7WxdckNAO02kACOvswA)
-  * [GitHub Flow](/rltoken/jUz-IoDSCsT2-SS9JqHGiw)
-  * [Managing Merge Conflicts](/rltoken/NSKp5reUQVofwwu9dwYSVw)
+  * [Getting Started with GitHub](https://docs.github.com/en/get-started)
+  * [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
+  * [Managing Merge Conflicts](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests)
 
     Tasks
 
@@ -107,9 +107,9 @@ By completing this project, learners will be able to:
 
     ### **Learning Resources (read before starting)**
 
-* [What is Version Control? (Git Book)](/rltoken/9coy8g6RtK2tUsaTxzK8DA)
-* [Installing Git](/rltoken/AE3BuHk3raklp6-E5Qntqg)
-* [GitHub – Create a repository](/rltoken/s53ChUcwJTmnctN4rXza7g)
+* [What is Version Control? (Git Book)](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+* [Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+* [GitHub – Create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 
 ---
 
@@ -137,7 +137,7 @@ Install Git, configure your identity, create your first **repository**, and conn
    git --version
    ```
 
-   If you don’t see a version number, install Git from [git-scm.com](/rltoken/P2EB2ZkUrUznHsJtHqwEBA).
+   If you don’t see a version number, install Git from [git-scm.com](https://git-scm.com/downloads/).
 
 2. **Set up your identity**
    Configure your name and email (these will appear in every commit you make):
@@ -247,8 +247,8 @@ Install Git, configure your identity, create your first **repository**, and conn
 
     ### **Learning Resources (read before starting)**
 
-* [Recording Changes to the Repository (Git Book)](/rltoken/nXPdoLTOEjH4CyT85FYxGw)
-* [gitignore Documentation](/rltoken/gpbGBCd3Y4GAfXOIfhCIaw)
+* [Recording Changes to the Repository (Git Book)](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
+* [gitignore Documentation](https://git-scm.com/docs/gitignore)
 
 ---
 
@@ -390,8 +390,8 @@ Create your first files, understand the **staging area**, make your first **comm
 
     ### Learning Resources (read before starting)
 
-* [Working with Remotes (Git Book)](/rltoken/K7OoikQZtYppEDOEX-AZfg)
-* [Creating a Personal Access Token (Classic)](/rltoken/ZyilS5tdJGuulT60dCdA2w)
+* [Working with Remotes (Git Book)](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes)
+* [Creating a Personal Access Token (Classic)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 
 ---
 
@@ -520,8 +520,8 @@ Send your local commits to GitHub (**push**) and bring changes (**pull**) while 
 
     ### **Learning Resources (read before starting)**
 
-* [Branches in a Nutshell (Git Book)](/rltoken/sVY9DHm80erUAZEyVqb7Cw)
-* [GitHub – About Branches](/rltoken/nl2_PC9pLaabvlMEDUREtw)
+* [Branches in a Nutshell (Git Book)](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+* [GitHub – About Branches](https://docs.github.com/en/pull-requests/reference/branches)
 
 ---
 
@@ -641,8 +641,8 @@ Create a new **branch** to work on a change without affecting the main project, 
 
     ### **Learning Resources (read before starting)**
 
-* [Basic Branching and Merging (Git Book)](/rltoken/VbED6BsNSdJuYNSHOmA2hw)
-* [GitHub – About Merge Conflicts](/rltoken/Bk0LSzVEyumNLnHJ_QiG6Q)
+* [Basic Branching and Merging (Git Book)](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+* [GitHub – About Merge Conflicts](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests)
 
 ---
 
@@ -789,8 +789,8 @@ Learn how to combine changes from different branches (**merge**) and practice re
 
     ### **Learning Resources (read before starting)**
 
-* [Git Tools – Reset Demystified (Git Book)](/rltoken/YvXVY5NK0a1bakAVe0DE_w)
-* [Atlassian – Git revert](/rltoken/0Mu0kQlqQzZaPIT1XaKpQQ)
+* [Git Tools – Reset Demystified (Git Book)](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified)
+* [Atlassian – Git revert](https://www.atlassian.com/git/tutorials/undoing-changes/git-revert)
 
 ---
 
@@ -952,8 +952,8 @@ Learn how to go back to an earlier version of your project when something goes w
 
     ### Learning Resources (read before starting)
 
-* [Understanding the GitHub Flow](/rltoken/jUz-IoDSCsT2-SS9JqHGiw)
-* [Advanced Git Tutorials (Atlassian)](/rltoken/t2M-Wg1ADK8gjXdS_2s2Cg)
+* [Understanding the GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
+* [Advanced Git Tutorials (Atlassian)](https://www.atlassian.com/git/tutorials/advanced-overview)
 
 ---
 

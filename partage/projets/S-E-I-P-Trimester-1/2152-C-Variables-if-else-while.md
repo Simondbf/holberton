@@ -8,16 +8,16 @@ Description
 
 **Read or watch**:
 
-- [Everything you need to know to start with C.pdf](/rltoken/ctLjDfYH3-AZJ7a-gzljCw) (*You do not have to learn everything in there yet, but make sure you read it entirely first and make sure you understand the slides: “comments”, “Data types | Integer types”, “Declaration”, “Characters”, “Arithmetic operators”, “Variables assignments”, “Comparisons”, “Logical operators”, “if, if...else”, “while loops”.*)
-- [Keywords and identifiers](/rltoken/CJPUuNKHthtvZgImtEVvXA)
-- [integers](/rltoken/L62RbK4buoJpukZpGiYo4w)
-- [Arithmetic Operators in C](/rltoken/WYLsq9-VLs8EkYxZepIdcg)
-- [If statements in C](/rltoken/yuTsh0MB6AzC2L43xX9mJQ)
-- [if...else statement](/rltoken/4V25mIXrXwCPCw5N6l9h8A)
-- [Relational operators](/rltoken/MVF9PuY_IAVw5fh79b6lww)
-- [Logical operators](/rltoken/FWFfWbTY_2dNvMDVDp4NSA)
-- [while loop in C](/rltoken/FxPxfoKS2AVjvrSGQQKY0g)
-- [While loop](/rltoken/zqJKmSFQD8nlNSDnGcU7AQ)
+- [Everything you need to know to start with C.pdf](../../ressources-intranet/42b30a237126.pdf) (*You do not have to learn everything in there yet, but make sure you read it entirely first and make sure you understand the slides: “comments”, “Data types | Integer types”, “Declaration”, “Characters”, “Arithmetic operators”, “Variables assignments”, “Comparisons”, “Logical operators”, “if, if...else”, “while loops”.*)
+- [Keywords and identifiers](https://publications.gbdirect.co.uk//c_book/chapter2/keywords_and_identifiers.html)
+- [integers](https://publications.gbdirect.co.uk//c_book/chapter2/integral_types.html)
+- [Arithmetic Operators in C](https://www.tutorialspoint.com/cprogramming/c_arithmetic_operators.htm)
+- [If statements in C](https://www.cprogramming.com/tutorial/c/lesson2.html)
+- [if...else statement](https://www.tutorialspoint.com/cprogramming/if_else_statement_in_c.htm)
+- [Relational operators](https://www.tutorialspoint.com/cprogramming/c_relational_operators.htm)
+- [Logical operators](https://www.tutorialspoint.com/cprogramming/c_logical_operators.htm)
+- [while loop in C](https://www.tutorialspoint.com/cprogramming/c_while_loop.htm)
+- [While loop](https://www.youtube.com/watch?v=Ju1LYO9pkaI)
 
 **man or help**:
 
@@ -25,7 +25,7 @@ Description
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/2MDVpEgecd4TWdKdtPeLpA), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -220,6 +220,9 @@ do while (a < b)
                   Smile in the mirror
                   Hexadecimal
                   Patience, persistence and perspiration make an unbeatable combination for success
+                  Inventing is a combination of brains and materials. The more brains you use, the less material you need
+                  The success combination in business is: Do what you do better... and: do more of what you do...
+                  Software is eating the World
 
               What kind of problem is it?
 
@@ -238,7 +241,7 @@ do while (a < b)
 
     This program will assign a random number to the variable `n` each time it is executed. Complete the source code in order to print whether the number stored in the variable `n` is positive or negative.
 
-- You can find the source code [here](/rltoken/ien80EnyS6QncYliqMBsqQ)
+- You can find the source code [here](https://github.com/hs-hq/0x01.c/blob/main/0-positive_or_negative_c)
 - The variable `n` will store a different value every time you will run this program
 - You don't have to understand what `rand`, `srand`, `RAND_MAX` do. Please do not touch this code
 - The output of the program should be:
@@ -328,7 +331,7 @@ julien@ubuntu:~/$
 
     This program will assign a random number to the variable `n` each time it is executed. Complete the source code in order to print the last digit of the number stored in the variable `n`.
 
-- You can find the source code [here](/rltoken/kycB6GKdmgEgH-rX0mwD9g)
+- You can find the source code [here](https://github.com/hs-hq/0x01.c/blob/main/1-last_digit_c)
 - The variable `n` will store a different value every time you run this program
 - You don't have to understand what `rand`, `srand`, and `RAND_MAX` do. Please do not touch this code
 - The output of the program should be:
@@ -990,6 +993,240 @@ julien@ubuntu:~/$
 
     ×Recommended Sandboxes
 
+      10. Inventing is a combination of brains and materials. The more brains you use, the less material you need
+
+              #advanced
+
+    Write a program that prints all possible different combinations of two digits.
+
+- Numbers must be separated by `,`, followed by a space
+- The two digits must be different
+- `01` and `10` are considered the same combination of the two digits `0` and `1`
+- Print only the smallest combination of two digits
+- Numbers should be printed in ascending order, with two digits
+- You can only use the `putchar` function (every other function (`printf`, `puts`, etc...) is forbidden)
+- You can only use `putchar` five times maximum in your code
+- You are not allowed to use any variable of type `char`
+- All your code should be in the `main` function
+
+```
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 100-print_comb3.c -o 100-print_comb3
+julien@ubuntu:~/$ ./100-print_comb3
+01, 02, 03, 04, 05, 06, 07, 08, 09, 12, 13, 14, 15, 16, 17, 18, 19, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 45, 46, 47, 48, 49, 56, 57, 58, 59, 67, 68, 69, 78, 79, 89
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: variables_if_else_while
+            File: 100-print_comb3.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                10. Inventing is a combination of brains and materials. The more brains you use, the less material you need
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "10. Inventing is a combination of brains and materials. The more brains you use, the less material you need"
+
+    ×Recommended Sandboxes
+
+      11. The success combination in business is: Do what you do better... and: do more of what you do...
+
+              #advanced
+
+    Write a program that prints all possible different combinations of three digits.
+
+- Numbers must be separated by `,`, followed by a space
+- The three digits must be different
+- `012`, `120`, `102`, `021`, `201`, `210` are considered the same combination of the three digits `0`, `1` and `2`
+- Print only the smallest combination of three digits
+- Numbers should be printed in ascending order, with three digits
+- You can only use the `putchar` function (every other function (`printf`, `puts`, etc...) is forbidden)
+- You can only use `putchar` six times maximum in your code
+- You are not allowed to use any variable of type `char`
+- All your code should be in the `main` function
+
+```
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 101-print_comb4.c -o 101-print_comb4
+julien@ubuntu:~/$ ./101-print_comb4
+012, 013, 014, 015, 016, 017, 018, 019, 023, 024, 025, 026, 027, 028, 029, 034, 035, 036, 037, 038, 039, 045, 046, 047, 048, 049, 056, 057, 058, 059, 067, 068, 069, 078, 079, 089, 123, 124, 125, 126, 127, 128, 129, 134, 135, 136, 137, 138, 139, 145, 146, 147, 148, 149, 156, 157, 158, 159, 167, 168, 169, 178, 179, 189, 234, 235, 236, 237, 238, 239, 245, 246, 247, 248, 249, 256, 257, 258, 259, 267, 268, 269, 278, 279, 289, 345, 346, 347, 348, 349, 356, 357, 358, 359, 367, 368, 369, 378, 379, 389, 456, 457, 458, 459, 467, 468, 469, 478, 479, 489, 567, 568, 569, 578, 579, 589, 678, 679, 689, 789
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: variables_if_else_while
+            File: 101-print_comb4.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                11. The success combination in business is: Do what you do better... and: do more of what you do...
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "11. The success combination in business is: Do what you do better... and: do more of what you do..."
+
+    ×Recommended Sandboxes
+
+      12. Software is eating the World
+
+              #advanced
+
+    Write a program that prints all possible combinations of two two-digit numbers.
+
+- The numbers should range from `0` to `99`
+- The two numbers should be separated by a space
+- All numbers should be printed with two digits. `1` should be printed as `01`
+- The combination of numbers must be separated by comma, followed by a space
+- The combinations of numbers should be printed in ascending order
+- `00 01` and `01 00` are considered as the same combination of the numbers `0` and `1`
+- You can only use the `putchar` function (every other function (`printf`, `puts`, etc...) is forbidden)
+- You can only use `putchar` eight times maximum in your code
+- You are not allowed to use any variable of type `char`
+- All your code should be in the `main` function
+
+```
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 102-print_comb5.c -o 102-print_comb5
+julien@ubuntu:~/$ ./102-print_comb5
+00 01, 00 02, 00 03, 00 04, 00 05, 00 06, 00 07, 00 08, 00 09, 00 10, 00 11, [...] 40 91, 40 92, 40 93, 40 94, 40 95, 40 96, 40 97, 40 98, 40 99, 41 42, 41 43, 41 44, 41 45, 41 46, 41 47, 41 48, 41 49, 41 50, 41 51, 41 52, 41 53 [...] 93 95, 93 96, 93 97, 93 98, 93 99, 94 95, 94 96, 94 97, 94 98, 94 99, 95 96, 95 97, 95 98, 95 99, 96 97, 96 98, 96 99, 97 98, 97 99, 98 99
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: variables_if_else_while
+            File: 102-print_comb5.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                12. Software is eating the World
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "12. Software is eating the World"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -1012,9 +1249,13 @@ julien@ubuntu:~/$
 
                   9
 
-            Task 0 of 9
+                  10
 
-      Done with the mandatory tasks? Unlock 3 advanced tasks now!
+                  11
+
+                  12
+
+            Task 10 of 12
 
                        Previous project
 
@@ -1065,5 +1306,23 @@ julien@ubuntu:~/$
               9. Patience, persistence and perspiration make an unbeatable combination for success
 
                   7/7
+
+              10. Inventing is a combination of brains and materials. The more brains you use, the less material you need
+
+                  Advanced
+
+                  0/7
+
+              11. The success combination in business is: Do what you do better... and: do more of what you do...
+
+                  Advanced
+
+                  0/7
+
+              12. Software is eating the World
+
+                  Advanced
+
+                  0/7
 
         ×Recommended User container

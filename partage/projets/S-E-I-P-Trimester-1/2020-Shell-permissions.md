@@ -8,7 +8,7 @@ Description
 
 **Read or watch**:
 
-- [Permissions](/rltoken/UL7cEzRpzknNKTQ-3-zH2w)
+- [Permissions](http://linuxcommand.org/lc3_lts0090.php)
 
 **man or help**:
 
@@ -26,7 +26,7 @@ Description
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/LqhmtqR7VtVlYvHbe7v1_w), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### Permissions
 

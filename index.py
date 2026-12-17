@@ -15,8 +15,10 @@ def premiere_ligne(f):
 
 L = ["# Holberton — export de l'intranet", "",
      "Sauvegarde de ce que l'intranet https://intranet.hbtn.io me montre (état au 2026-12-17) : "
-     "énoncés des projets, concepts, corrections de quiz, avec une capture d'écran de chaque page.", "",
-     "Les liens `/rltoken/...` dans les textes redirigent vers les ressources externes ; ils ne marchent qu'une fois connecté à l'intranet.", ""]
+     "énoncés des projets (tâches avancées comprises), concepts, corrections de quiz, fiches de QA review, "
+     "avec une capture d'écran de chaque page.", "",
+     "Les liens de ressources pointent vers leur vraie destination (table complète : [liens-ressources](export/liens-ressources.md)) ; "
+     "les documents hébergés par l'intranet sont dans `export/ressources-intranet/`.", ""]
 
 parcours = json.load(open(os.path.join(E, "parcours.json"), encoding="utf-8"))
 for nom, projets in parcours.items():
@@ -30,7 +32,7 @@ for nom, projets in parcours.items():
                  + (f"[png]({lien(cap)})" if cap and os.path.exists(os.path.join(ICI, cap)) else "") + " |")
     L.append("")
 
-for titre, dossier in (("Concepts", "concepts"), ("Corrections de quiz", "quiz")):
+for titre, dossier in (("Concepts", "concepts"), ("Corrections de quiz", "quiz"), ("Fiches de QA review (projets d'autres élèves)", "corrections-qa")):
     L += [f"## {titre}", ""]
     for f in sorted(glob.glob(os.path.join(E, dossier, "*.md"))):
         rel = os.path.relpath(f, ICI)

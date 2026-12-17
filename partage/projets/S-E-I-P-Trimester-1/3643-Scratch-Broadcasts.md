@@ -25,10 +25,10 @@ By the end of this project, learners will be able to:
 
 ### Resources
 
-* [Scratch Wiki – Broadcast Blocks](/rltoken/fvyo6qg-DJhRfmrg1Jiorw)
-* [Scratch Wiki – Event Blocks](/rltoken/KvTNhhscMsKygbMhBDmIhw)
-* [Scratch Wiki – Event-based Programming](/rltoken/dSsZB69Cl13B9RZ6xzdYEg)
-* [Scratch Editor](/rltoken/zQs5VPeK2DKUEwqR2S_Fuw)
+* [Scratch Wiki – Broadcast Blocks](https://en.scratch-wiki.info/wiki/Broadcast_%28block%29)
+* [Scratch Wiki – Event Blocks](https://en.scratch-wiki.info/wiki/Event_Blocks)
+* [Scratch Wiki – Event-based Programming](https://en.scratch-wiki.info/wiki/Event-Based_Programming)
+* [Scratch Editor](https://scratch.mit.edu/projects/editor)
 
 ---
 
@@ -73,7 +73,7 @@ Before you can create message-driven interaction, you need **multiple actors** (
 Each sprite will later respond to messages — like characters in a play that react when their cue is called.
 
 **Further reading:**
-* [Scratch Wiki – Backdrops](/rltoken/_AlU1m5WF7dVyqYFUa-8aQ)
+* [Scratch Wiki – Backdrops](https://en.scratch-wiki.info/wiki/Backdrops)
 
 **Instructions:**
 
@@ -114,7 +114,7 @@ A **broadcast** acts like a global announcement — any sprite listening for tha
 This concept mirrors **signals and events** used in real-world software and game engines (e.g., Unity’s event system).
 
 **Further reading:**
-* [Scratch Wiki – Broadcast Block](/rltoken/fvyo6qg-DJhRfmrg1Jiorw)
+* [Scratch Wiki – Broadcast Block](https://en.scratch-wiki.info/wiki/Broadcast_%28block%29)
 
 **Instructions:**
 
@@ -242,7 +242,7 @@ By adding **motion and looks** blocks inside your broadcast scripts, you synchro
 This introduces the idea of **parallel execution**, where multiple actions (movement and speech) occur at the same time — an essential concept in game design and UI animation.
 
 **Further reading:**
-* [Dr. Scratch – Parallelization](/rltoken/dv5fWssdbyg1NT_6Ai78HA) (Web Archive)
+* [Dr. Scratch – Parallelization](https://web.archive.org/web/20251205001308/https://www.drscratch.org/learn/Dimensions/Parallelization/) (Web Archive)
 
 **Instructions:**
 
@@ -282,7 +282,7 @@ This models the concept of **scene management** used in modern software and game
 
 **Further reading:**
 
-* [Scratch Wiki – Stage and Backdrops](/rltoken/hpPzWqe5X3kEdKGmiGj0Mg)
+* [Scratch Wiki – Stage and Backdrops](https://en.scratch-wiki.info/wiki/Stage)
 
 **Instructions:**
 

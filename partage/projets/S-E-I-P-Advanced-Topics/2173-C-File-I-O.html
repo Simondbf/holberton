@@ -9,7 +9,7 @@
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
     <meta name="description" content="">
     <meta name="google" content="notranslate">
-    <title>Projects | Holberton Virtual Campus, France Intranet</title>
+    <title>Project: C - File I/O | Holberton Virtual Campus, France Intranet</title>
       <link rel="stylesheet" href="https://use.typekit.net/xgz4ilr.css">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
       <link rel="stylesheet" href="/assets/application-ba9441cbf7f976aad6e3647bc6bbb7e2670329e3812b97602330327ceb1fcc2b.css" media="all" />
@@ -18,7 +18,7 @@
       <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
       <link rel="icon" type="image/x-icon" href="/favicon.ico" />
       <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="NtzDhRxGMrNAxQ7AT5kQV1omfWQfWHaOVOw9uS3vFcNfP-htBTtLz4B6r5wcN0hGDOrKJDmsEhZyF46_ESSepA" />
+<meta name="csrf-token" content="6yz74btDBb3FwaRtwSkUnJxyhs69bEJk1_GEif25e8-Cz9AJoj58wQV-BTGSh0yNyr4xjpuYJvzxCjePwXLwqA" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png">
       <!-- Google OAuth -->
         <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -99,7 +99,65 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
+      <!-- Highlight.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/ruby.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/shell.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script>
+    // Initialize highlight.js and KaTeX on page load and for dynamically added content
+    function initializeHighlightAndMath() {
+      // Highlight code blocks
+      if (typeof hljs !== 'undefined') {
+        document.querySelectorAll('pre code').forEach(function(block) {
+          // Skip if already highlighted to avoid warnings
+          if (!block.dataset.highlighted) {
+            hljs.highlightElement(block);
+          }
+        });
+      }
+      
+      // Render math expressions with KaTeX
+      if (typeof katex !== 'undefined') {
+        document.querySelectorAll('.katex-inline, .katex-display').forEach(function(element) {
+          var mathContent = element.getAttribute('data-math');
+          if (mathContent && !element.hasAttribute('data-rendered')) {
+            try {
+              if (element.classList.contains('katex-display')) {
+                katex.render(mathContent, element, { displayMode: true, throwOnError: false });
+              } else {
+                katex.render(mathContent, element, { displayMode: false, throwOnError: false });
+              }
+              element.setAttribute('data-rendered', 'true');
+            } catch (e) {
+              console.error('KaTeX rendering error:', e, 'Content:', mathContent);
+            }
+          }
+        });
+      }
+    }
     
+    document.addEventListener('DOMContentLoaded', initializeHighlightAndMath);
+    
+    // Also initialize when content is dynamically added (e.g., collapsed sections, tabs)
+    if (typeof jQuery !== 'undefined') {
+      jQuery(document).on('shown.bs.collapse shown.bs.tab', function() {
+        setTimeout(initializeHighlightAndMath, 100);
+      });
+    }
+  </script>
+
   </head>
   <body class="
     signed_in
@@ -273,7 +331,7 @@
       title="My Profile">
       <a href="/users/my_profile">
           <div class="image ">
-            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T103338Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9087c08b2b073820eed1a50c5bd23fdb9f118b1499af8b16d5b8b0c1edff9a60')"></div>
           </div>
 
         <div class="visible-xs">My Profile</div>
@@ -436,7 +494,7 @@
       title="My Profile">
       <a href="/users/my_profile">
           <div class="image ">
-            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T103338Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9087c08b2b073820eed1a50c5bd23fdb9f118b1499af8b16d5b8b0c1edff9a60')"></div>
           </div>
 
         <div class="visible-xs">My Profile</div>
@@ -454,112 +512,916 @@
         
       </div>
       <article class="">
-          <div class="alert alert-danger sm-gap big-zindex">The project you requested is not available to you yet!</div>
         
-<div class="page-header-banner">
-  <div class="page-header-banner-content">
-    <div class="page-header-banner-icon">
-      <i aria-hidden="true" class="fa fa-code-fork page-header-banner-icon-white"></i>
-    </div>
-    <div class="page-header-banner-text">
-      <h1 class="page-header-banner-title">Projects</h1>
-      <p class="page-header-banner-subtitle">Track your modules, projects, and deadlines.</p>
-    </div>
+
+<div class="project row container-max" id="project-show-container"
+>
+
+
+    <div class="sm-gap">
+    <div data-react-class="projects/ProjectHeader" data-react-props="{&quot;metadata&quot;:{&quot;level&quot;:&quot;Amateur&quot;,&quot;author&quot;:&quot;Julien Barbier&quot;,&quot;weight&quot;:1,&quot;migrated_to_sasheck&quot;:true,&quot;task_level_review_type&quot;:&quot;Your score will be updated as you progress.&quot;,&quot;correction&quot;:{&quot;released&quot;:true,&quot;requires_manual_correction&quot;:false}},&quot;project&quot;:{&quot;completion&quot;:0.0,&quot;id&quot;:2173,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;imagePath&quot;:&quot;/assets/pathway/001_color-bb105595db22648e67fe1bf13ccc170165764f9c481034cdfd49dbb416af34af.png&quot;,&quot;name&quot;:&quot;C - File I/O&quot;,&quot;score&quot;:{&quot;mandatory&quot;:null,&quot;optional&quot;:null},&quot;tasksCount&quot;:1,&quot;correctionType&quot;:&quot;only_auto&quot;},&quot;showMetadata&quot;:true,&quot;slackLink&quot;:null,&quot;tags&quot;:[],&quot;videoRoomLink&quot;:null}" data-react-cache-id="projects/ProjectHeader-0"></div>
+  </div>
+
+
+    
+
+  <div id="project_id" class="d-none" data-project-id="2173"></div>
+
+
+    <div>
+      <ul class="nav nav-pills nav-justified" role="tablist">
+          <li class="active"><a href="#description" role="tab" data-toggle="tab">Description</a></li>
+          <li class=""><a href="#quiz" role="tab" data-toggle="tab">Quiz</a></li>
+      </ul>
+      <div class="tab-content mt-4">
+        <div role="tabpanel" class="tab-pane active" id="description">
+          <div class="panel panel-default position-relative" id="project-description">
+  <div class="panel-body text-justify">
+    <div class="project-description-markdown" data-markdown="true"><script type="application/json" class="project-markdown-data">"## Resources\r\n\r\n**Read or watch**:\r\n\r\n- [File descriptors](https://en.wikipedia.org/wiki/File_descriptor) \r\n- [How to Use the I/O System Calls Open, Close, Read and Write.](https://medium.com/@muirujackson/how-to-use-the-i-o-system-calls-open-close-read-and-write-f6f80dc61e2a)\r\n- [C Programming in Linux Tutorial - open() read() write() Functions](https://www.youtube.com/watch?v=WxNSJAbQ8Ik&ab_channel=DexTutor) \r\n\r\n**man or help**:\r\n\r\n- `open`\r\n- `close`\r\n- `read`\r\n- `write`\r\n- `dprintf`\r\n\r\n## Learning Objectives\r\n\r\nAt the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:\r\n\r\n### General\r\n\r\n- Look for the right source of information online\r\n- How to create, open, close, read and write files\r\n- What are file descriptors\r\n- What are the 3 standard file descriptors, what are their purpose and what are their `POSIX` names\r\n- How to use the I/O system calls `open`, `close`, `read` and `write`\r\n- What are and how to use the flags `O_RDONLY`, `O_WRONLY`, `O_RDWR`\r\n- What are file permissions, and how to set them when creating a file with the `open` system call\r\n- What is a system call\r\n- What is the difference between a function and a system call\r\n\r\n## Requirements\r\n\r\n### General\r\n\r\n- Allowed editors: `vi`, `vim`, `emacs`\r\n- All your files will be compiled on Ubuntu 20.04 LTS using `gcc`, using the options `-Wall -Werror -Wextra -pedantic -std=gnu89`\r\n- All your files should end with a new line\r\n- A `README.md` file, at the root of the folder of the project is mandatory\r\n- Your code should use the `Betty` style. It will be checked using [betty-style.pl](https://github.com/hs-hq/Betty/blob/master/betty-style.pl) and [betty-doc.pl](https://github.com/hs-hq/Betty/blob/master/betty-doc.pl)\r\n- You are not allowed to use global variables\r\n- No more than 5 functions per file\r\n- The only C standard library functions allowed are `malloc`, `free` and `exit`. Any use of functions like `printf`, `puts`, `calloc`, `realloc` etc... is forbidden\r\n- Allowed syscalls: `read`, `write`, `open`, `close`\r\n- You are allowed to use [_putchar](https://github.com/hs-hq/_putchar.c/blob/master/_putchar.c)\r\n- You don't have to push `_putchar.c`, we will use our file. If you do it won't be taken into account\r\n- In the following examples, the `main.c` files are shown as examples. You can use them to test your functions, but you don't have to push them to your repo (if you do we won't take them into account). We will use our own `main.c` files at compilation. Our `main.c` files might be different from the one shown in the examples\r\n- The prototypes of all your functions and the prototype of the function `_putchar` should be included in your header file called `main.h`\r\n- Don't forget to push your header file\r\n- All your header files should be include guarded\r\n- Tip: always prefer using symbolic constants (`POSIX`) vs numbers when it makes sense. For instance `read(STDIN_FILENO, ...` vs `read(0, ...`\r"</script><div class="project-description-content">## Resources
+
+**Read or watch**:
+
+- [File descriptors](https://en.wikipedia.org/wiki/File_descriptor) 
+- [How to Use the I/O System Calls Open, Close, Read and Write.](https://medium.com/@muirujackson/how-to-use-the-i-o-system-calls-open-close-read-and-write-f6f80dc61e2a)
+- [C Programming in Linux Tutorial - open() read() write() Functions](https://www.youtube.com/watch?v=WxNSJAbQ8Ik&ab_channel=DexTutor) 
+
+**man or help**:
+
+- `open`
+- `close`
+- `read`
+- `write`
+- `dprintf`
+
+## Learning Objectives
+
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
+
+### General
+
+- Look for the right source of information online
+- How to create, open, close, read and write files
+- What are file descriptors
+- What are the 3 standard file descriptors, what are their purpose and what are their `POSIX` names
+- How to use the I/O system calls `open`, `close`, `read` and `write`
+- What are and how to use the flags `O_RDONLY`, `O_WRONLY`, `O_RDWR`
+- What are file permissions, and how to set them when creating a file with the `open` system call
+- What is a system call
+- What is the difference between a function and a system call
+
+## Requirements
+
+### General
+
+- Allowed editors: `vi`, `vim`, `emacs`
+- All your files will be compiled on Ubuntu 20.04 LTS using `gcc`, using the options `-Wall -Werror -Wextra -pedantic -std=gnu89`
+- All your files should end with a new line
+- A `README.md` file, at the root of the folder of the project is mandatory
+- Your code should use the `Betty` style. It will be checked using [betty-style.pl](https://github.com/hs-hq/Betty/blob/master/betty-style.pl) and [betty-doc.pl](https://github.com/hs-hq/Betty/blob/master/betty-doc.pl)
+- You are not allowed to use global variables
+- No more than 5 functions per file
+- The only C standard library functions allowed are `malloc`, `free` and `exit`. Any use of functions like `printf`, `puts`, `calloc`, `realloc` etc... is forbidden
+- Allowed syscalls: `read`, `write`, `open`, `close`
+- You are allowed to use [_putchar](https://github.com/hs-hq/_putchar.c/blob/master/_putchar.c)
+- You don&#39;t have to push `_putchar.c`, we will use our file. If you do it won&#39;t be taken into account
+- In the following examples, the `main.c` files are shown as examples. You can use them to test your functions, but you don&#39;t have to push them to your repo (if you do we won&#39;t take them into account). We will use our own `main.c` files at compilation. Our `main.c` files might be different from the one shown in the examples
+- The prototypes of all your functions and the prototype of the function `_putchar` should be included in your header file called `main.h`
+- Don&#39;t forget to push your header file
+- All your header files should be include guarded
+- Tip: always prefer using symbolic constants (`POSIX`) vs numbers when it makes sense. For instance `read(STDIN_FILENO, ...` vs `read(0, ...`
+</div></div>
   </div>
 </div>
+        </div>
+          <div role="tabpanel" class="tab-pane " id="quiz">
+              <div class="panel panel-default" id="project-quiz-questions-title">
+    <div class="panel-body">
 
-  <div class="row" style="margin-bottom: 20px;">
-    <div class="col-md-12">
-      <div class="curriculum-tabs-wrapper">
-        <ul class="nav curriculum-tabs-modern" role="tablist" id="progress-curriculum-tabs">
-            <li role="presentation" class="active">
-              <a href="#" 
-                 role="tab" 
-                 class="curriculum-tab-link"
-                 data-ucs-id="117649"
-                 data-curriculum-id="657"
-                 aria-controls="curriculum-117649">
-                Holberton Tools
-              </a>
-            </li>
-            <li role="presentation" class="">
-              <a href="#" 
-                 role="tab" 
-                 class="curriculum-tab-link"
-                 data-ucs-id="117650"
-                 data-curriculum-id="774"
-                 aria-controls="curriculum-117650">
-                S.E.I.P. - Trimester 1
-              </a>
-            </li>
-            <li role="presentation" class="">
-              <a href="#" 
-                 role="tab" 
-                 class="curriculum-tab-link"
-                 data-ucs-id="117651"
-                 data-curriculum-id="658"
-                 aria-controls="curriculum-117651">
-                S.E.I.P. - AI introduction
-              </a>
-            </li>
-            <li role="presentation" class="">
-              <a href="#" 
-                 role="tab" 
-                 class="curriculum-tab-link"
-                 data-ucs-id="117652"
-                 data-curriculum-id="659"
-                 aria-controls="curriculum-117652">
-                S.E.I.P. - Integration Projects
-              </a>
-            </li>
-            <li role="presentation" class="">
-              <a href="#" 
-                 role="tab" 
-                 class="curriculum-tab-link"
-                 data-ucs-id="117653"
-                 data-curriculum-id="660"
-                 aria-controls="curriculum-117653">
-                S.E.I.P. - Advanced Topics
-              </a>
-            </li>
+
+      <section class="quiz_questions_show_container">
+          <div class="quiz_question_item_container" data-role="quiz_question5788" data-position="1">
+            <div class=" clearfix" id="quiz_question-5788">
+
+    <h4 class="quiz_question">
+        
+        Question #0
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What is the <code>unistd</code> symbolic constant for the standard input?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5788">
+                <li class="">
+
+  <input type="radio" name="5788" id="5788-1498923968754" value="1498923968754" data-quiz-answer-id="1498923968754" data-quiz-question-id="5788" />
+  <label for="5788-1498923968754"><p>STDIN_FILENO</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5788" id="5788-1498923971951" value="1498923971951" data-quiz-answer-id="1498923971951" data-quiz-question-id="5788" />
+  <label for="5788-1498923971951"><p>STDOUT_FILENO</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5788" id="5788-1498923979988" value="1498923979988" data-quiz-answer-id="1498923979988" data-quiz-question-id="5788" />
+  <label for="5788-1498923979988"><p>STDERR_FILENO</p>
+</label>
+</li>
+
         </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5789" data-position="2">
+            <div class=" clearfix" id="quiz_question-5789">
+
+    <h4 class="quiz_question">
+        
+        Question #1
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What is the <code>unistd</code> symbolic constant for the standard output?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5789">
+                <li class="">
+
+  <input type="radio" name="5789" id="5789-1498923990607" value="1498923990607" data-quiz-answer-id="1498923990607" data-quiz-question-id="5789" />
+  <label for="5789-1498923990607"><p>STDIN_FILENO</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5789" id="5789-1498923991979" value="1498923991979" data-quiz-answer-id="1498923991979" data-quiz-question-id="5789" />
+  <label for="5789-1498923991979"><p>STDOUT_FILENO</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5789" id="5789-1498923993593" value="1498923993593" data-quiz-answer-id="1498923993593" data-quiz-question-id="5789" />
+  <label for="5789-1498923993593"><p>STDERR_FILENO</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5790" data-position="3">
+            <div class=" clearfix" id="quiz_question-5790">
+
+    <h4 class="quiz_question">
+        
+        Question #2
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What is the <code>unistd</code> symbolic constant for the Standard error?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5790">
+                <li class="">
+
+  <input type="radio" name="5790" id="5790-1498924008238" value="1498924008238" data-quiz-answer-id="1498924008238" data-quiz-question-id="5790" />
+  <label for="5790-1498924008238"><p>STDIN_FILENO</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5790" id="5790-1498924010290" value="1498924010290" data-quiz-answer-id="1498924010290" data-quiz-question-id="5790" />
+  <label for="5790-1498924010290"><p>STDOUT_FILENO</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5790" id="5790-1498924012199" value="1498924012199" data-quiz-answer-id="1498924012199" data-quiz-question-id="5790" />
+  <label for="5790-1498924012199"><p>STDERR_FILENO</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5791" data-position="4">
+            <div class=" clearfix" id="quiz_question-5791">
+
+    <h4 class="quiz_question">
+        
+        Question #3
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What is the <code>oflag</code> used to open a file with the mode read only?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5791">
+                <li class="">
+
+  <input type="radio" name="5791" id="5791-1498924028775" value="1498924028775" data-quiz-answer-id="1498924028775" data-quiz-question-id="5791" />
+  <label for="5791-1498924028775"><p><code>O_WRONLY</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5791" id="5791-1498924038753" value="1498924038753" data-quiz-answer-id="1498924038753" data-quiz-question-id="5791" />
+  <label for="5791-1498924038753"><p><code>O_RDONLY</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5791" id="5791-1498924046781" value="1498924046781" data-quiz-answer-id="1498924046781" data-quiz-question-id="5791" />
+  <label for="5791-1498924046781"><p><code>O_RDWR</code></p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5792" data-position="5">
+            <div class=" clearfix" id="quiz_question-5792">
+
+    <h4 class="quiz_question">
+        
+        Question #4
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What is the <code>oflag</code> used to open a file in mode read + write?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5792">
+                <li class="">
+
+  <input type="radio" name="5792" id="5792-1498924057145" value="1498924057145" data-quiz-answer-id="1498924057145" data-quiz-question-id="5792" />
+  <label for="5792-1498924057145"><p><code>O_WRONLY</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5792" id="5792-1498924065619" value="1498924065619" data-quiz-answer-id="1498924065619" data-quiz-question-id="5792" />
+  <label for="5792-1498924065619"><p><code>O_RDONLY</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5792" id="5792-1498924077087" value="1498924077087" data-quiz-answer-id="1498924077087" data-quiz-question-id="5792" />
+  <label for="5792-1498924077087"><p><code>O_RDWR</code></p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5793" data-position="6">
+            <div class=" clearfix" id="quiz_question-5793">
+
+    <h4 class="quiz_question">
+        
+        Question #5
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What is the correct combination of <code>oflag</code>s used to open a file with the mode write only, create it if it doesn&#39;t exist and append new content at the end if it already exists?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5793">
+                <li class="">
+
+  <input type="radio" name="5793" id="5793-1498924082997" value="1498924082997" data-quiz-answer-id="1498924082997" data-quiz-question-id="5793" />
+  <label for="5793-1498924082997"><p><code>O_WRONLY</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5793" id="5793-1498924120337" value="1498924120337" data-quiz-answer-id="1498924120337" data-quiz-question-id="5793" />
+  <label for="5793-1498924120337"><p><code>O_WRONLY | O_CREAT | O_EXCL</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5793" id="5793-1498924121481" value="1498924121481" data-quiz-answer-id="1498924121481" data-quiz-question-id="5793" />
+  <label for="5793-1498924121481"><p><code>O_WRONLY | O_CREAT | O_APPEND</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5793" id="5793-1498924154712" value="1498924154712" data-quiz-answer-id="1498924154712" data-quiz-question-id="5793" />
+  <label for="5793-1498924154712"><p><code>O_RDWR | O_CREAT | O_APPEND</code></p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5794" data-position="7">
+            <div class=" clearfix" id="quiz_question-5794">
+
+    <h4 class="quiz_question">
+        
+        Question #6
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>is <code>open</code> a function or a system call? (select all valid answers)</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5794">
+                <li class="">
+
+  <input type="checkbox" name="5794" id="5794-1498952866464" value="1498952866464" data-quiz-answer-id="1498952866464" data-quiz-question-id="5794" />
+  <label for="5794-1498952866464"><p>it&#39;s a function</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5794" id="5794-1498952892954" value="1498952892954" data-quiz-answer-id="1498952892954" data-quiz-question-id="5794" />
+  <label for="5794-1498952892954"><p>it&#39;s a system call</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5794" id="5794-1498953061627" value="1498953061627" data-quiz-answer-id="1498953061627" data-quiz-question-id="5794" />
+  <label for="5794-1498953061627"><p>it&#39;s a library call</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5794" id="5794-1498953080366" value="1498953080366" data-quiz-answer-id="1498953080366" data-quiz-question-id="5794" />
+  <label for="5794-1498953080366"><p>it&#39;s a function provided by the kernel</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5794" id="5794-1498953120424" value="1498953120424" data-quiz-answer-id="1498953120424" data-quiz-question-id="5794" />
+  <label for="5794-1498953120424"><p>it&#39;s a kernel routine</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5795" data-position="8">
+            <div class=" clearfix" id="quiz_question-5795">
+
+    <h4 class="quiz_question">
+        
+        Question #7
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What system call would you use to write to a file descriptor?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5795">
+                <li class="">
+
+  <input type="radio" name="5795" id="5795-1498952920192" value="1498952920192" data-quiz-answer-id="1498952920192" data-quiz-question-id="5795" />
+  <label for="5795-1498952920192"><p>printf</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5795" id="5795-1498952925291" value="1498952925291" data-quiz-answer-id="1498952925291" data-quiz-question-id="5795" />
+  <label for="5795-1498952925291"><p>fprintf</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5795" id="5795-1498952929368" value="1498952929368" data-quiz-answer-id="1498952929368" data-quiz-question-id="5795" />
+  <label for="5795-1498952929368"><p>write</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5796" data-position="9">
+            <div class=" clearfix" id="quiz_question-5796">
+
+    <h4 class="quiz_question">
+        
+        Question #8
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>Without context, on Ubuntu 14.04 LTS, <code>write</code> is a ... (please select all correct answers):</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5796">
+                <li class="">
+
+  <input type="checkbox" name="5796" id="5796-1498952991794" value="1498952991794" data-quiz-answer-id="1498952991794" data-quiz-question-id="5796" />
+  <label for="5796-1498952991794"><p>executable</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5796" id="5796-1498952996350" value="1498952996350" data-quiz-answer-id="1498952996350" data-quiz-question-id="5796" />
+  <label for="5796-1498952996350"><p>system call</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5796" id="5796-1498953003821" value="1498953003821" data-quiz-answer-id="1498953003821" data-quiz-question-id="5796" />
+  <label for="5796-1498953003821"><p>library call</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5796" id="5796-1498953008500" value="1498953008500" data-quiz-answer-id="1498953008500" data-quiz-question-id="5796" />
+  <label for="5796-1498953008500"><p>game</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5796" id="5796-1498953145208" value="1498953145208" data-quiz-answer-id="1498953145208" data-quiz-question-id="5796" />
+  <label for="5796-1498953145208"><p>kernel routine</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5797" data-position="10">
+            <div class=" clearfix" id="quiz_question-5797">
+
+    <h4 class="quiz_question">
+        
+        Question #9
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What is the return value of the system call <code>open</code> if it fails?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5797">
+                <li class="">
+
+  <input type="radio" name="5797" id="5797-1498953221630" value="1498953221630" data-quiz-answer-id="1498953221630" data-quiz-question-id="5797" />
+  <label for="5797-1498953221630"><p>0</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5797" id="5797-1498953224711" value="1498953224711" data-quiz-answer-id="1498953224711" data-quiz-question-id="5797" />
+  <label for="5797-1498953224711"><p>-1</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5797" id="5797-1498953228888" value="1498953228888" data-quiz-answer-id="1498953228888" data-quiz-question-id="5797" />
+  <label for="5797-1498953228888"><p>98</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5798" data-position="11">
+            <div class=" clearfix" id="quiz_question-5798">
+
+    <h4 class="quiz_question">
+        
+        Question #10
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>Most of the time, on a classic, modern Linux system, what will be the value of the first file descriptor you will get after opening a new file with <code>open</code> (if <code>open</code> succeeds of course):</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5798">
+                <li class="">
+
+  <input type="radio" name="5798" id="5798-1498953259397" value="1498953259397" data-quiz-answer-id="1498953259397" data-quiz-question-id="5798" />
+  <label for="5798-1498953259397"><p>0</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5798" id="5798-1498953262036" value="1498953262036" data-quiz-answer-id="1498953262036" data-quiz-question-id="5798" />
+  <label for="5798-1498953262036"><p>1</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5798" id="5798-1498953264169" value="1498953264169" data-quiz-answer-id="1498953264169" data-quiz-question-id="5798" />
+  <label for="5798-1498953264169"><p>2</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5798" id="5798-1498953266120" value="1498953266120" data-quiz-answer-id="1498953266120" data-quiz-question-id="5798" />
+  <label for="5798-1498953266120"><p>3</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5798" id="5798-1498953268062" value="1498953268062" data-quiz-answer-id="1498953268062" data-quiz-question-id="5798" />
+  <label for="5798-1498953268062"><p>4</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5798" id="5798-1498953270188" value="1498953270188" data-quiz-answer-id="1498953270188" data-quiz-question-id="5798" />
+  <label for="5798-1498953270188"><p>5</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5798" id="5798-1498953272606" value="1498953272606" data-quiz-answer-id="1498953272606" data-quiz-question-id="5798" />
+  <label for="5798-1498953272606"><p>6</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5799" data-position="12">
+            <div class=" clearfix" id="quiz_question-5799">
+
+    <h4 class="quiz_question">
+        
+        Question #11
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>why? #AlwaysAskWhy</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5799">
+                <li class="">
+
+  <input type="radio" name="5799" id="5799-1498953320654" value="1498953320654" data-quiz-answer-id="1498953320654" data-quiz-question-id="5799" />
+  <label for="5799-1498953320654"><p>Because this will be the first opened file descriptor and in CS we start counting starting from <code>0</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5799" id="5799-1498953366875" value="1498953366875" data-quiz-answer-id="1498953366875" data-quiz-question-id="5799" />
+  <label for="5799-1498953366875"><p>Because this will be the first opened file descriptor and we start counting starting from <code>1</code></p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5799" id="5799-1498953391781" value="1498953391781" data-quiz-answer-id="1498953391781" data-quiz-question-id="5799" />
+  <label for="5799-1498953391781"><p>Because this will be the second opened file descriptor for my process</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5799" id="5799-1498953439291" value="1498953439291" data-quiz-answer-id="1498953439291" data-quiz-question-id="5799" />
+  <label for="5799-1498953439291"><p>Because this will be the third opened file descriptor for my process</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5799" id="5799-1498953443963" value="1498953443963" data-quiz-answer-id="1498953443963" data-quiz-question-id="5799" />
+  <label for="5799-1498953443963"><p>Because most of the time, I will already have <code>stdin</code> (value 0), <code>stdout</code> (value <code>1</code>) and <code>stderr</code> (value 2) opened when my program starts executing.</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5799" id="5799-1498953460806" value="1498953460806" data-quiz-answer-id="1498953460806" data-quiz-question-id="5799" />
+  <label for="5799-1498953460806"><p>I don&#39;t care I never ask why, just let me access the tasks!</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5800" data-position="13">
+            <div class=" clearfix" id="quiz_question-5800">
+
+    <h4 class="quiz_question">
+        
+        Question #12
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>Which of these answers are the equivalent of <code>O_RDWR</code> on Ubuntu 14.04 LTS? (select all correct answers):</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5800">
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953610522" value="1498953610522" data-quiz-answer-id="1498953610522" data-quiz-question-id="5800" />
+  <label for="5800-1498953610522"><p>O_RDONLY</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498954037315" value="1498954037315" data-quiz-answer-id="1498954037315" data-quiz-question-id="5800" />
+  <label for="5800-1498954037315"><p>1</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498954039826" value="1498954039826" data-quiz-answer-id="1498954039826" data-quiz-question-id="5800" />
+  <label for="5800-1498954039826"><p>2</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498954042208" value="1498954042208" data-quiz-answer-id="1498954042208" data-quiz-question-id="5800" />
+  <label for="5800-1498954042208"><p>3</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498954045808" value="1498954045808" data-quiz-answer-id="1498954045808" data-quiz-question-id="5800" />
+  <label for="5800-1498954045808"><p>1 &lt;&lt; 1</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498954056800" value="1498954056800" data-quiz-answer-id="1498954056800" data-quiz-question-id="5800" />
+  <label for="5800-1498954056800"><p>3 &amp; 2</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498954074852" value="1498954074852" data-quiz-answer-id="1498954074852" data-quiz-question-id="5800" />
+  <label for="5800-1498954074852"><p>3 | 2</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953946923" value="1498953946923" data-quiz-answer-id="1498953946923" data-quiz-question-id="5800" />
+  <label for="5800-1498953946923"><p>O_WRONLY</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953954340" value="1498953954340" data-quiz-answer-id="1498953954340" data-quiz-question-id="5800" />
+  <label for="5800-1498953954340"><p>(O_RDONLY + O_WRONLY)</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953963482" value="1498953963482" data-quiz-answer-id="1498953963482" data-quiz-question-id="5800" />
+  <label for="5800-1498953963482"><p>(O_RDONLY | O_WRONLY)</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953972741" value="1498953972741" data-quiz-answer-id="1498953972741" data-quiz-question-id="5800" />
+  <label for="5800-1498953972741"><p>(O_RDONLY &amp; O_WRONLY)</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953980621" value="1498953980621" data-quiz-answer-id="1498953980621" data-quiz-question-id="5800" />
+  <label for="5800-1498953980621"><p>(O_RDONLY &amp;&amp; O_WRONLY)</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953985398" value="1498953985398" data-quiz-answer-id="1498953985398" data-quiz-question-id="5800" />
+  <label for="5800-1498953985398"><p>(O_RDONLY &lt;&lt; 1)</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498953991418" value="1498953991418" data-quiz-answer-id="1498953991418" data-quiz-question-id="5800" />
+  <label for="5800-1498953991418"><p>(O_WRONLY &lt;&lt; 1)</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="checkbox" name="5800" id="5800-1498954030598" value="1498954030598" data-quiz-answer-id="1498954030598" data-quiz-question-id="5800" />
+  <label for="5800-1498954030598"><p>0</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5801" data-position="14">
+            <div class=" clearfix" id="quiz_question-5801">
+
+    <h4 class="quiz_question">
+        
+        Question #13
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>What happens if you try to write &quot;Best&quot; to the standard <strong>input</strong> on Ubuntu 14.04 LTS?</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5801">
+                <li class="">
+
+  <input type="radio" name="5801" id="5801-1498954133618" value="1498954133618" data-quiz-answer-id="1498954133618" data-quiz-question-id="5801" />
+  <label for="5801-1498954133618"><p>Nothing</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5801" id="5801-1498954136782" value="1498954136782" data-quiz-answer-id="1498954136782" data-quiz-question-id="5801" />
+  <label for="5801-1498954136782"><p>Segmentation fault</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5801" id="5801-1498954142379" value="1498954142379" data-quiz-answer-id="1498954142379" data-quiz-question-id="5801" />
+  <label for="5801-1498954142379"><p>The text will be printed on the terminal but I can&#39;t pipe it</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5801" id="5801-1498954176391" value="1498954176391" data-quiz-answer-id="1498954176391" data-quiz-question-id="5801" />
+  <label for="5801-1498954176391"><p>The text will be printed on the terminal on the standard output</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+          <div class="quiz_question_item_container" data-role="quiz_question5802" data-position="15">
+            <div class=" clearfix" id="quiz_question-5802">
+
+    <h4 class="quiz_question">
+        
+        Question #14
+    </h4>
+
+    <!-- Quiz question Body -->
+    <p>When I am using <code>O_WRONLY | O_CREAT | O_APPEND</code> -&gt; the <code>|</code> are bitwise operators.</p>
+
+
+    <!-- Quiz question Answers -->
+        <ul class="quiz_question_answers" data-question-id="5802">
+                <li class="">
+
+  <input type="radio" name="5802" id="5802-1498954394582" value="1498954394582" data-quiz-answer-id="1498954394582" data-quiz-question-id="5802" />
+  <label for="5802-1498954394582"><p>True</p>
+</label>
+</li>
+
+                <li class="">
+
+  <input type="radio" name="5802" id="5802-1498954398188" value="1498954398188" data-quiz-answer-id="1498954398188" data-quiz-question-id="5802" />
+  <label for="5802-1498954398188"><p>False</p>
+</label>
+</li>
+
+        </ul>
+
+    <!-- Quiz question Tips -->
+
+</div>
+
+          </div>
+
+          <div class="quiz_questions_results">
+            <div class="spinner">
+              <div class="bounce1"></div>
+              <div class="bounce2"></div>
+              <div class="bounce3"></div>
+            </div>
+            <button class="btn btn-primary" data-project-id="2173">Submit answers</button>
+            <div class="error"></div>
+          </div>
+      </section>
+    </div>
+  </div>
+
+          </div>
       </div>
     </div>
-  </div>
-  
-  <script>
-    (function() {
-      var curriculumTabs = document.getElementById('progress-curriculum-tabs');
-      if (!curriculumTabs) return;
-      
-      var currentUcsId = 117649;
-      
-      curriculumTabs.addEventListener('click', function(e) {
-        var tabLink = e.target.closest('.curriculum-tab-link');
-        if (!tabLink) return;
-        
-        e.preventDefault();
-        
-        var selectedUcsId = tabLink.getAttribute('data-ucs-id');
-        var curriculumId = tabLink.getAttribute('data-curriculum-id');
-        
-        if (!selectedUcsId || selectedUcsId == currentUcsId) return;
-        
-        // Switch curriculum by navigating to observe endpoint, which will redirect back here
-        var observeUrl = '/curriculums/' + curriculumId + '/observe/' + selectedUcsId;
-        observeUrl += '?redirect_to=' + encodeURIComponent(window.location.pathname);
-        
-        window.location.href = observeUrl;
-      });
-    })();
-  </script>
 
-  
-<div class="panel panel-default panel-tile sm-gap projects-current-pathway-tile">
-  <div class="panel-body">
-    <div data-react-class="projects/pathway/Container" data-react-props="{&quot;itemsPerRow&quot;:4,&quot;maxItemsPerRow&quot;:4,&quot;pathThickness&quot;:8,&quot;projects&quot;:[{&quot;completion&quot;:100.0,&quot;id&quot;:3814,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;index&quot;:0,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;milestones&quot;:{},&quot;name&quot;:&quot;Linux Introduction&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;url&quot;:&quot;https://intranet.hbtn.io/projects/3814&quot;},{&quot;completion&quot;:100.0,&quot;id&quot;:2436,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;index&quot;:1,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;milestones&quot;:{},&quot;name&quot;:&quot;Shell, navigation&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;url&quot;:&quot;https://intranet.hbtn.io/projects/2436&quot;},{&quot;completion&quot;:100.0,&quot;id&quot;:2437,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;index&quot;:2,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;milestones&quot;:{},&quot;name&quot;:&quot;Emacs&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;url&quot;:&quot;https://intranet.hbtn.io/projects/2437&quot;},{&quot;completion&quot;:100.0,&quot;id&quot;:2438,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;index&quot;:3,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;milestones&quot;:{},&quot;name&quot;:&quot;vi&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;url&quot;:&quot;https://intranet.hbtn.io/projects/2438&quot;},{&quot;completion&quot;:100.0,&quot;id&quot;:3607,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;index&quot;:4,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;milestones&quot;:{},&quot;name&quot;:&quot;Open Visual Studio Code&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:100.0},&quot;tasksCount&quot;:1,&quot;url&quot;:&quot;https://intranet.hbtn.io/projects/3607&quot;},{&quot;completion&quot;:100.0,&quot;id&quot;:3608,&quot;imagePath&quot;:&quot;/assets/pathway/002_color-261c5d8dcd9df7930ced5c51da7ac8a20266ad8b3861fea9ce55fbc3a4df3fd7.png&quot;,&quot;index&quot;:5,&quot;isAccessible&quot;:true,&quot;isOptional&quot;:false,&quot;milestones&quot;:{&quot;deadline&quot;:&quot;2026-10-25&quot;,&quot;release&quot;:null},&quot;name&quot;:&quot;AI Assistant&quot;,&quot;score&quot;:{&quot;mandatory&quot;:100.0,&quot;optional&quot;:0.0},&quot;tasksCount&quot;:0,&quot;url&quot;:&quot;https://intranet.hbtn.io/projects/3608&quot;}],&quot;scale&quot;:1.2,&quot;scrollingElementSelector&quot;:&quot;main&quot;,&quot;straightPathMaxWidth&quot;:50}" data-react-cache-id="projects/pathway/Container-0"></div>
-  </div>
+      <div class="alert alert-info">
+        <strong>Attention!</strong>
+        You must validate all the questions of the quiz before moving on to the project tasks
+      </div>
+
 </div>
+
 
 
       </article>
@@ -683,7 +1545,7 @@ alert(example);
                             data-slack-id=""
                             data-is-staff="false"
                             data-location="Holberton Virtual Campus, France"
-                            data-project-id=""
+                            data-project-id="2173"
                             data-location-white-label="false"></div>
 <script type="module" src="https://clippy.hbtn.io/static/client/js/clippy/app.js"></script>
     

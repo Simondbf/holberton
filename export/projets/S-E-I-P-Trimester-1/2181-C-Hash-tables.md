@@ -5,13 +5,13 @@ https://intranet.hbtn.io/projects/2181
 
 **Read or watch**:
 
-- [What is a HashTable Data Structure - Introduction to Hash Tables , Part 0](/rltoken/hUqezg6bjjjJJStOluPSIw)
-- [Hash function](/rltoken/dH6ANz5XtVNVhbEwvzDPGA)
-- [Hash table](/rltoken/X-LAuhHv9e21-388SUsqWw)
+- [What is a HashTable Data Structure - Introduction to Hash Tables , Part 0](https://www.youtube.com/watch?v=MfhjkfocRR0)
+- [Hash function](https://en.wikipedia.org/wiki/Hash_function)
+- [Hash table](https://en.wikipedia.org/wiki/Hash_table)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/TYd0rtgWdnYZVZYW0z73pg), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -81,9 +81,9 @@ We strongly encourage you to work all together on a set of tests
 
 ### Python Dictionaries
 
-Python dictionaries are implemented using hash tables. When you will be done with this project, you will be able to better understand the power and simplicity of Python dictionaries. So much is actually happening when you type `d = {'a': 1, 'b': 2}`, but everything looks so simple for the user. Python doesn't use the exact same implementation than the one you will work on today though. If you are curious on how it works under the hood, here is a good blog post about [how dictionaries are implemented in Python 2.7](/rltoken/CcZhSrKWac6Y8aM5txuODQ) (not mandatory).
+Python dictionaries are implemented using hash tables. When you will be done with this project, you will be able to better understand the power and simplicity of Python dictionaries. So much is actually happening when you type `d = {'a': 1, 'b': 2}`, but everything looks so simple for the user. Python doesn't use the exact same implementation than the one you will work on today though. If you are curious on how it works under the hood, here is a good blog post about [how dictionaries are implemented in Python 2.7](https://www.laurentluce.com/posts/python-dictionary-implementation/) (not mandatory).
 
-Note that all dictionaries are not implemented using hash tables and there is a difference between a dictionary and a hash table. [Read more here](/rltoken/jyBuNL75AlTZwJLGcsv2qQ) (not mandatory).
+Note that all dictionaries are not implemented using hash tables and there is a difference between a dictionary and a hash table. [Read more here](https://stackoverflow.com/questions/2061222/what-is-the-true-difference-between-a-dictionary-and-a-hash-table) (not mandatory).
 
     Tasks
 
@@ -104,6 +104,7 @@ Note that all dictionaries are not implemented using hash tables and there is a 
                   >>> ht['betty']
                   >>> print(ht)
                   >>> del ht
+                  $ht['Betty'] = 'Cool'
 
               What kind of problem is it?
 
@@ -221,7 +222,7 @@ julien@ubuntu:~/Hash tables$
     Write a hash function implementing the djb2 algorithm.
 
 - Prototype: `unsigned long int hash_djb2(const unsigned char *str);`
-- You are allowed to copy and paste the function from [this page](/rltoken/jkD3ABHG1UbmsimRicXazA)
+- You are allowed to copy and paste the function from [this page](https://gist.github.com/papamuziko/7bb52dfbb859fdffc4bd0f95b76f71e8)
 
 ```
 julien@ubuntu:~/Hash tables$ cat 1-djb2.c
@@ -793,6 +794,170 @@ julien@ubuntu:~/Hash tables$
 
     ×Recommended Sandboxes
 
+      7. $ht['Betty'] = 'Cool'
+
+              #advanced
+
+    In [PHP](https://www.php.net/manual/en/intro-whatis.php), hash tables are **ordered**. Wait... WAT? How is this even possible?
+
+![gif](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2020/9/5ebbea5dea5a575b38243d597604000715982925.gif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103504Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=ca2e9e730562f2abf74a6bdd887d6c6d0ee5045a91ce116341b917b1729ea513)
+<br />
+
+**Before you continue**, please take a moment to think about it: how you would implement it if you were asked to during an interview or a job. What data structures would you use? How would it work?
+
+For this task, please:
+
+- Read [PHP Internals Book: HashTable](https://www.phpinternalsbook.com/hashtables/basic_structure.html)
+- Use the same hash function
+- Use these data structures:
+
+```
+/**
+ * struct shash_node_s - Node of a sorted hash table
+ *
+ * @key: The key, string
+ * The key is unique in the HashTable
+ * @value: The value corresponding to a key
+ * @next: A pointer to the next node of the List
+ * @sprev: A pointer to the previous element of the sorted linked list
+ * @snext: A pointer to the next element of the sorted linked list
+ */
+typedef struct shash_node_s
+{
+     char *key;
+     char *value;
+     struct shash_node_s *next;
+     struct shash_node_s *sprev;
+     struct shash_node_s *snext;
+} shash_node_t;
+
+/**
+ * struct shash_table_s - Sorted hash table data structure
+ *
+ * @size: The size of the array
+ * @array: An array of size @size
+ * Each cell of this array is a pointer to the first node of a linked list,
+ * because we want our HashTable to use a Chaining collision handling
+ * @shead: A pointer to the first element of the sorted linked list
+ * @stail: A pointer to the last element of the sorted linked list
+ */
+typedef struct shash_table_s
+{
+     unsigned long int size;
+     shash_node_t **array;
+     shash_node_t *shead;
+     shash_node_t *stail;
+} shash_table_t;
+```
+
+Rewrite the previous functions using these data structures:
+
+- `shash_table_t *shash_table_create(unsigned long int size);`
+- `int shash_table_set(shash_table_t *ht, const char *key, const char *value);`
+  - The key/value pair should be inserted in the sorted list at the right place
+  - Note that here we do not want to do exactly like `PHP`: we want to create a sorted linked list, by key (sorted on ASCII value), that we can print by traversing it. See example.
+- `char *shash_table_get(const shash_table_t *ht, const char *key);`
+- `void shash_table_print(const shash_table_t *ht);`
+  - Should print the hash table using the sorted linked list
+- `void shash_table_print_rev(const shash_table_t *ht);`
+  - Should print the hash tables key/value pairs in reverse order using the sorted linked list
+- `void shash_table_delete(shash_table_t *ht);`
+- You are allowed to have more than 5 functions in your file
+
+```
+julien@ubuntu:~/Hash tables$ cat 100-main.c
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include "hash_tables.h"
+
+/**
+ * main - check the code
+ *
+ * Return: Always EXIT_SUCCESS.
+ */
+int main(void)
+{
+	shash_table_t *ht;
+
+	ht = shash_table_create(1024);
+	shash_table_set(ht, "y", "0");
+	shash_table_print(ht);
+	shash_table_set(ht, "j", "1");
+	shash_table_print(ht);
+	shash_table_set(ht, "c", "2");
+	shash_table_print(ht);
+	shash_table_set(ht, "b", "3");
+	shash_table_print(ht);
+	shash_table_set(ht, "z", "4");
+	shash_table_print(ht);
+	shash_table_set(ht, "n", "5");
+	shash_table_print(ht);
+	shash_table_set(ht, "a", "6");
+	shash_table_print(ht);
+	shash_table_set(ht, "m", "7");
+	shash_table_print(ht);
+	shash_table_print_rev(ht);
+        shash_table_delete(ht);
+	return (EXIT_SUCCESS);
+}
+julien@ubuntu:~/Hash tables$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 100-main.c 100-sorted_hash_table.c 1-djb2.c 2-key_index.c -o sht
+julien@ubuntu:~/Hash tables$ ./sht
+{'y': '0'}
+{'j': '1', 'y': '0'}
+{'c': '2', 'j': '1', 'y': '0'}
+{'b': '3', 'c': '2', 'j': '1', 'y': '0'}
+{'b': '3', 'c': '2', 'j': '1', 'y': '0', 'z': '4'}
+{'b': '3', 'c': '2', 'j': '1', 'n': '5', 'y': '0', 'z': '4'}
+{'a': '6', 'b': '3', 'c': '2', 'j': '1', 'n': '5', 'y': '0', 'z': '4'}
+{'a': '6', 'b': '3', 'c': '2', 'j': '1', 'm': '7', 'n': '5', 'y': '0', 'z': '4'}
+{'z': '4', 'y': '0', 'n': '5', 'm': '7', 'j': '1', 'c': '2', 'b': '3', 'a': '6'}
+julien@ubuntu:~/Hash tables$
+```
+<br />
+<img src="https://s3.eu-west-3.amazonaws.com/hbtn.intranet.project.files/holbertonschool-low_level_programming/253/php.png" width="50%" />
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: hash_tables
+            File: 100-sorted_hash_table.c
+
+      Score of the task
+
+              0
+
+            /21
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "7. $ht['Betty'] = 'Cool'"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -809,9 +974,9 @@ julien@ubuntu:~/Hash tables$
 
                   6
 
-            Task 0 of 6
+                  7
 
-      Done with the mandatory tasks? Unlock 1 advanced task now!
+            Task 0 of 7
 
                        Previous project
 
@@ -850,5 +1015,11 @@ julien@ubuntu:~/Hash tables$
               6. >>> del ht
 
                   0/10
+
+              7. $ht['Betty'] = 'Cool'
+
+                  Advanced
+
+                  0/21
 
         ×Recommended User container

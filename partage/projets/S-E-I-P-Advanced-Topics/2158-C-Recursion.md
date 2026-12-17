@@ -10,15 +10,15 @@ Description
 
 **Read or watch**:
 
-- [Recursion, introduction](/rltoken/RZZmKmQJAnyqS_Ci1fFy2A)
-- [What on Earth is Recursion?](/rltoken/2W6GbB5XNktHDrjqoRPy2g)
-- [C - Recursion](/rltoken/DC8k2o4fIaE379ozY_Gl1A)
-- [C Programming Tutorial 85, Recursion pt.1](/rltoken/z4N9mWZKHoonkjFmeA2moA)
-- [C Programming Tutorial 86, Recursion pt.2](/rltoken/IOJxRGq3Ts8lNhR2IWwCnA)
+- [Recursion, introduction](../../ressources-intranet/5c444577fe04.pdf)
+- [What on Earth is Recursion?](https://www.youtube.com/watch?v=Mv9NEXX1VHc)
+- [C - Recursion](https://www.tutorialspoint.com/cprogramming/c_recursion.htm)
+- [C Programming Tutorial 85, Recursion pt.1](https://www.youtube.com/watch?v=XGxbXMP6k8k)
+- [C Programming Tutorial 86, Recursion pt.2](https://www.youtube.com/watch?v=7XiIS6HobNs)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/bqw8EDfaKm0M065Lw3ia5w), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -696,7 +696,7 @@ julien@ubuntu:~/Recursion$
 
       6. Inception. Is it possible?
 
-    Write a function that returns `1` if the input integer is a [prime number](/rltoken/hlTQsmjMQmfHqTYQct3-uA), otherwise return `0`.
+    Write a function that returns `1` if the input integer is a [prime number](https://en.wikipedia.org/wiki/Prime_number), otherwise return `0`.
 
 - Prototype: `int is_prime_number(int n);`
 

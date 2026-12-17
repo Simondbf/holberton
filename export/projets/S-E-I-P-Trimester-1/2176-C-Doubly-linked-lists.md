@@ -8,11 +8,11 @@ Description
 
 **Read or watch**:
 
-- [What is a Doubly Linked List](/rltoken/4k13B5KYF6vxzGZpOn4lXQ)
+- [What is a Doubly Linked List](https://www.youtube.com/watch?v=k0pjD12bzP0)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/e8Zsk4cGDpToUN3-Sp9n1Q), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -99,6 +99,9 @@ typedef struct dlistint_s
                   Sum list
                   Insert at index
                   Delete at index
+                  Crackme4
+                  Palindromes
+                  crackme5
 
               What kind of problem is it?
 
@@ -1171,6 +1174,212 @@ julien@ubuntu:~/Doubly linked lists$
 
     ×Recommended Sandboxes
 
+      9. Crackme4
+
+              #advanced
+
+    Find the password for [crackme4](https://github.com/hs-hq/0x17.c).
+
+- Save the password in the file `100-password`
+- Your file should contain the exact password, no new line, no extra space
+- Hint: The program prints "OK" when the password is correct
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: doubly_linked_lists
+            File: 100-password
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                9. Crackme4
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "9. Crackme4"
+
+    ×Recommended Sandboxes
+
+      10. Palindromes
+
+              #advanced
+
+    A palindromic number reads the same both ways. The largest palindrome made from the product of two 2-digit numbers is `9009` = `91` × `99`.
+
+Find the largest palindrome made from the product of two 3-digit numbers.
+
+- Save the result in the file `102-result`
+- Your file should contain the exact result, no new line, no extra space
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: doubly_linked_lists
+            File: 102-result
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                10. Palindromes
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "10. Palindromes"
+
+    ×Recommended Sandboxes
+
+      11. crackme5
+
+              #advanced
+
+    Write a keygen for [crackme5](https://github.com/hs-hq/0x17.c).
+
+- Usage of the crackme: `./crackme5 username key`
+- The crackme will segfault if you do not enter the correct key for the user
+- Usage for your keygen: `./keygen5 username`
+- Your keygen should print a valid key for the `username`
+
+```
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 103-keygen.c -o keygen5
+julien@ubuntu:~/$ ./crackme5 julien javascript
+Segmentation fault (core dumped)
+julien@ubuntu:~/$ ./crackme5 julien `./keygen5 julien`
+Congrats!
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: doubly_linked_lists
+            File: 103-keygen.c
+
+      Score of the task
+
+              0
+
+            /6
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                11. crackme5
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "11. crackme5"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -1191,9 +1400,13 @@ julien@ubuntu:~/Doubly linked lists$
 
                   8
 
-            Task 0 of 8
+                  9
 
-      Done with the mandatory tasks? Unlock 3 advanced tasks now!
+                  10
+
+                  11
+
+            Task 9 of 11
 
                        Previous project
 
@@ -1240,5 +1453,23 @@ julien@ubuntu:~/Doubly linked lists$
               8. Delete at index
 
                   11/11
+
+              9. Crackme4
+
+                  Advanced
+
+                  0/5
+
+              10. Palindromes
+
+                  Advanced
+
+                  0/5
+
+              11. crackme5
+
+                  Advanced
+
+                  0/6
 
         ×Recommended User container

@@ -149,6 +149,7 @@ Take the time.
                   Subtraction
                   Multiplication
                   Division
+                  Invalid Input Recovery
 
               What kind of problem is it?
 
@@ -651,6 +652,99 @@ Result: 2.5
 
     ×Recommended Sandboxes
 
+      6. Invalid Input Recovery
+
+              #advanced
+
+    ### Objective
+
+Make the program robust when the user enters non-numeric input.
+
+### Description
+
+By default, your program may fail if the user enters non-numeric input because scanf does not consume invalid tokens automatically.
+
+As an optional challenge:
+
+- Research what remains in stdin when scanf fails.
+- Implement a strategy to discard invalid input.
+- Ensure the program does not loop indefinitely on the same invalid token.
+
+Rules
+
+- This task is optional.
+- It does not affect project completion.
+- Do not add new libraries.
+- Compilation flags remain unchanged.
+
+### Expected Outcome (example)
+
+```
+Choice: x
+Invalid choice
+Choice: 1
+A: hello
+Invalid number
+A: 5
+B: 2
+Result: 7
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: simple-calculator
+            File: calculator.c
+
+      Score of the task
+
+              0
+
+            /1
+
+              pt
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                6. Invalid Input Recovery
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "6. Invalid Input Recovery"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -665,9 +759,9 @@ Result: 2.5
 
                   5
 
-            Task 0 of 5
+                  6
 
-      Done with the mandatory tasks? Unlock 1 advanced task now!
+            Task 6 of 6
 
                           Next project
 
@@ -698,5 +792,11 @@ Result: 2.5
               5. Division
 
                   1/1
+
+              6. Invalid Input Recovery
+
+                  Advanced
+
+                  0/1
 
         ×Recommended User container

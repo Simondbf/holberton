@@ -1,5 +1,5 @@
 # export/ : version brute, perso (reste en local). partage/ : version nettoyée, poussée (dépôt privé depuis le 2026-12-17)
-hbtn-donnees.json
+hbtn-donnees*.json
 # profil, rapports, camarades, clé API, relevé…
 export/pages/
 export/captures/pages/

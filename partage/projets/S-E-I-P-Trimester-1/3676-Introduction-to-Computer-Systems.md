@@ -38,37 +38,37 @@ After completing this project, you will be able to:
 ## **Resources**
 
 * Crash Course Computer Science — “Early Computing”
-  [https://www.youtube.com/watch?v=O5nskjZ_GoI](/rltoken/MuSv9jzwFo2G88KCwwzf2g)
+  [https://www.youtube.com/watch?v=O5nskjZ_GoI](https://www.youtube.com/watch?v=O5nskjZ_GoI)
 * CPU Architecture Explained
-  [https://www.youtube.com/watch?v=GtVDTp826DE](/rltoken/h5_Q9CkcQfy5asQfTke63w)
+  [https://www.youtube.com/watch?v=GtVDTp826DE](https://www.youtube.com/watch?v=GtVDTp826DE)
 * Crash Course Computer Science — “Instructions & Programs”
-  [https://www.youtube.com/watch?v=zltgXvg6r3k](/rltoken/_1-hl4bbRXinWkj9A-sxrw)
+  [https://www.youtube.com/watch?v=zltgXvg6r3k](https://www.youtube.com/watch?v=zltgXvg6r3k)
 * Binary Numbers
-  [https://www.tutorialspoint.com/binary-number-system](/rltoken/8Iw0O7SdRKSN3M7_kHFdMg)
+  [https://www.tutorialspoint.com/binary-number-system](https://www.tutorialspoint.com/binary-number-system)
 * Hexadecimal Numbers
-  [https://www.tutorialspoint.com/hexadecimal-number-system](/rltoken/dfPHctcRA0_IDt5iZ4rs9w)
+  [https://www.tutorialspoint.com/hexadecimal-number-system](https://www.tutorialspoint.com/hexadecimal-number-system)
 * The Complete ASCII Table
-  [https://www.asciitable.com](/rltoken/UGW9ymtONov2v5Y_WY21aQ)
+  [https://www.asciitable.com](https://www.asciitable.com/)
 * “What is ASCII?”
-  [https://www.computerhope.com/jargon/a/ascii.htm](/rltoken/quHMrsTbd7GIzksYAc5B0w)
+  [https://www.computerhope.com/jargon/a/ascii.htm](https://www.computerhope.com/jargon/a/ascii.htm)
 * “Bitmap Graphics Explained”
-  [https://www.computerhope.com/jargon/b/bitmap.htm](/rltoken/J1ii5lAFV1y87MYpFV8IaQ)
+  [https://www.computerhope.com/jargon/b/bitmap.htm](https://www.computerhope.com/jargon/b/bitmap.htm)
 * All about Bitmap Images
-  [https://www.youtube.com/watch?v=2mWc3YqlM7c](/rltoken/6qMprKbD9VhpmJ2xziirPw)
+  [https://www.youtube.com/watch?v=2mWc3YqlM7c](https://www.youtube.com/watch?v=2mWc3YqlM7c)
 * Crash Course Computer Science — “Operating Systems”
-  [https://www.youtube.com/watch?v=26QPDBe-NB8](/rltoken/VUnF6euYuzqSTjCYoxWzCQ)
+  [https://www.youtube.com/watch?v=26QPDBe-NB8](https://www.youtube.com/watch?v=26QPDBe-NB8)
 * What is an operating system?
-  [https://www.ibm.com/think/topics/operating-systems](/rltoken/FHdu3q2jUjHFEltK9xRixA)
+  [https://www.ibm.com/think/topics/operating-systems](https://www.ibm.com/think/topics/operating-systems)
 * OS Responsibilities Overview (GeeksForGeeks)
-  [https://www.geeksforgeeks.org/functions-of-operating-system/](/rltoken/x_q0qbXzwTsq_wXHpES0lA)
+  [https://www.geeksforgeeks.org/functions-of-operating-system/](https://www.geeksforgeeks.org/functions-of-operating-system/)
 * Linux Filesystem Structure Explained (free, text-based)
-  [https://linuxhandbook.com/linux-directory-structure/](/rltoken/R42nLIBT1zn6s8BvaCA_3A)
+  [https://linuxhandbook.com/linux-directory-structure/](https://linuxhandbook.com/linux-directory-structure/)
 * Absolute vs Relative Paths
-  [https://www.geeksforgeeks.org/linux-unix/absolute-relative-pathnames-unix/](/rltoken/7nZQ-wgW_f4K8JDbrRgKsg)
+  [https://www.geeksforgeeks.org/linux-unix/absolute-relative-pathnames-unix/](https://www.geeksforgeeks.org/linux-unix/absolute-relative-pathnames-unix/)
 * First-Come, First-Served (FCFS) Explained
-  [https://www.geeksforgeeks.org/dsa/first-come-first-serve-cpu-scheduling-non-preemptive/](/rltoken/-frm7mt7SoMPRvqp2EcEhA)
+  [https://www.geeksforgeeks.org/dsa/first-come-first-serve-cpu-scheduling-non-preemptive/](https://www.geeksforgeeks.org/dsa/first-come-first-serve-cpu-scheduling-non-preemptive/)
 * Crash Course — “Operating Systems: Memory & Processes”
-  [https://www.youtube.com/watch?v=26QPDBe-NB8](/rltoken/VUnF6euYuzqSTjCYoxWzCQ)
+  [https://www.youtube.com/watch?v=26QPDBe-NB8](https://www.youtube.com/watch?v=26QPDBe-NB8)
 
     Tasks
 

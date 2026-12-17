@@ -42,10 +42,10 @@ By completing this project, you will be able to:
 ### Resources
 
 * **Python Tutor – C Visualizer**
-  [https://pythontutor.com/c.html](/rltoken/_cD2Nlad1AdoFawaJKNwrg)
+  [https://pythontutor.com/c.html](https://pythontutor.com/c.html)
 
 * **Python Tutor – Tool overview**
-  [https://pythontutor.com/](/rltoken/JrAgz4GZ2Q0dMumcKb3ytQ)
+  [https://pythontutor.com/](https://pythontutor.com/)
 
 ---
 

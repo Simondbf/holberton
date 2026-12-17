@@ -24,10 +24,10 @@ By the end of this project, learners will be able to:
 
 ### Resources
 
-* [Scratch Wiki – Variables](/rltoken/g4bB2C-0bGuzVzkuFb8JKw)
-* [Scratch Wiki – My Blocks (Custom Blocks)](/rltoken/_y-6Cz1C2PGzix61U4-JJg)
-* [Scratch Wiki – Ask and Answer Blocks](/rltoken/nbD2dXRSjLWPREhGYtbvnA)
-* [Scratch Editor](/rltoken/FMInbN_tMLFJOh0EzOkjoQ)
+* [Scratch Wiki – Variables](https://en.scratch-wiki.info/wiki/Variables)
+* [Scratch Wiki – My Blocks (Custom Blocks)](https://en.scratch-wiki.info/wiki/My_Blocks)
+* [Scratch Wiki – Ask and Answer Blocks](https://en.scratch-wiki.info/wiki/Ask_%28%29_and_Wait)
+* [Scratch Editor](https://scratch.mit.edu/projects/editor)
 
     Tasks
 
@@ -71,7 +71,7 @@ A **polygon** is a closed figure made of equal-length sides and equal-turn angle
 
 **References:**
 
-* [Scratch Wiki – Repeat Block](/rltoken/tVXfJ8F9Xk9p76n94BHazw)
+* [Scratch Wiki – Repeat Block](https://en.scratch-wiki.info/wiki/Repeat_%28block%29)
 
 **Instructions:**
 
@@ -125,7 +125,7 @@ This demonstrates **parametric design** — programming behavior based on variab
 
 **References:**
 
-* [Scratch Wiki – Variables](/rltoken/g4bB2C-0bGuzVzkuFb8JKw)
+* [Scratch Wiki – Variables](https://en.scratch-wiki.info/wiki/Variables)
 
 **Instructions:**
 
@@ -172,7 +172,7 @@ By using the `ask` and `answer` blocks, you can let users decide the polygon’s
 
 **References:**
 
-* [Scratch Wiki – Ask and Answer Blocks](/rltoken/nbD2dXRSjLWPREhGYtbvnA)
+* [Scratch Wiki – Ask and Answer Blocks](https://en.scratch-wiki.info/wiki/Ask_%28%29_and_Wait)
 
 **Instructions:**
 
@@ -217,7 +217,7 @@ You’ll make a block named `drawPolygon` that takes parameters and performs the
 
 **References:**
 
-* [Scratch Wiki – My Blocks](/rltoken/_y-6Cz1C2PGzix61U4-JJg)
+* [Scratch Wiki – My Blocks](https://en.scratch-wiki.info/wiki/My_Blocks)
 
 **Instructions:**
 
@@ -265,7 +265,7 @@ This task introduces **conditional validation**, ensuring that user input makes 
 
 **References:**
 
-* [Scratch Wiki – If Else Block](/rltoken/eV0dhDxM6u72Ld1BldYNkQ)
+* [Scratch Wiki – If Else Block](https://en.scratch-wiki.info/wiki/If_%28%29_Then,_Else)
 
 **Instructions:**
 
@@ -311,7 +311,7 @@ This challenge extends your logic with **iteration and transformation** — draw
 
 **References:**
 
-* [Scratch Wiki – Change Variable By (Block)](/rltoken/NEabXfXDmCMTv8KdT3xJXQ)
+* [Scratch Wiki – Change Variable By (Block)](https://en.scratch-wiki.info/wiki/Change_%28%29_by_%28%29_%28block%29)
 
 **Instructions:**
 

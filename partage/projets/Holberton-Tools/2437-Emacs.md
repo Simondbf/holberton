@@ -16,12 +16,12 @@ During this project you will play with **Emacs** - tomorrow, the same but with *
 
 **Read or watch**:
 
-- [An Emacs Tutorial: Beginner’s Guide to Emacs](/rltoken/h0wAzsZfM92kBD84OJX1hw)
-- [The Emacs Editor documentation](/rltoken/Fknb_4lN5snwmXK9WRENOA)
+- [An Emacs Tutorial: Beginner’s Guide to Emacs](https://www.masteringemacs.org/article/beginners-guide-to-emacs)
+- [The Emacs Editor documentation](https://emacsdocs.org/docs/emacs/The-Emacs-Editor)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/ocZyLpZHrZBJAodRJ0nRBw), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 

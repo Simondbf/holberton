@@ -8,15 +8,15 @@ Description
 
 **Read or watch**:
 
-- [Function Pointer in C](/rltoken/sXLp2KFv2xf0qBO8xX5B1A)
-- [Pointers to functions](/rltoken/zH2EY_rooZFB4zyN7gRFEQ)
-- [Function Pointers in C / C++](/rltoken/ZMt6k0RrDVvF3WeLK2Wllw)
-- [why pointers to functions?](/rltoken/61rj01NJ8P7cBMd8m6Sm7w)
-- [Everything you need to know about pointers in C](/rltoken/Z0tUxkCEq-2HssDEnN0bsg)
+- [Function Pointer in C](https://www.geeksforgeeks.org/c/function-pointer-in-c/)
+- [Pointers to functions](https://publications.gbdirect.co.uk//c_book/chapter5/function_pointers.html)
+- [Function Pointers in C / C++](https://www.youtube.com/watch?v=ynYtgGUNelE)
+- [why pointers to functions?](https://www.youtube.com/watch?v=sxTFSDAZM8s&feature=youtu.be)
+- [Everything you need to know about pointers in C](https://boredzo.org/pointers/)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/4kBKT387HAObIjyuUe4nVg), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -126,6 +126,7 @@ to the variable f of type pointer to a function that does not take any argument 
                   If you spend too much time thinking about a thing, you'll never get it done
                   To hell with circumstances; I create opportunities
                   A goal is not always meant to be reached, it often serves simply as something to aim at
+                  Most hackers are young because young people tend to be adaptable. As long as you remain adaptable, you can always be a good hacker
 
               What kind of problem is it?
 
@@ -674,6 +675,109 @@ julien@ubuntu:~/0x0e. Function pointers$
 
     ×Recommended Sandboxes
 
+      4. Most hackers are young because young people tend to be adaptable. As long as you remain adaptable, you can always be a good hacker
+
+              #advanced
+
+    Write a program that prints the [opcodes](https://en.wikipedia.org/wiki/Opcode) of its own main function.
+
+- Usage: `./main number_of_bytes`
+- Output format:
+  - the opcodes should be printed in hexadecimal, lowercase
+  - each opcode is two char long
+  - listing ends with a new line
+  - see example
+- You are allowed to use `printf` and `atoi`
+- You have to use `atoi` to convert the argument to an `int`
+- If the number of argument is not the correct one, print `Error`, followed by a new line, and exit with the status `1`
+- If the number of bytes is negative, print `Error`, followed by a new line, and exit with the status `2`
+- You do not have to compile with any flags
+
+Note: if you want to translate your opcodes to assembly instructions, you can use, for instance [udcli](https://sourceforge.net/projects/udis86/).
+
+```
+julien@ubuntu:~/0x0e. Function pointers$ gcc -std=gnu89 100-main_opcodes.c -o main
+julien@ubuntu:~/0x0e. Function pointers$ ./main 21
+55 48 89 e5 48 83 ec 30 89 7d dc 48 89 75 d0 83 7d dc 02 74 14
+julien@ubuntu:~/0x0e. Function pointers$ objdump -d -j.text -M intel main
+[...]
+00000000004005f6 <main>:
+  4005f6:	55                   	push   rbp
+  4005f7:	48 89 e5             	mov    rbp,rsp
+  4005fa:	48 83 ec 30          	sub    rsp,0x30
+  4005fe:	89 7d dc             	mov    DWORD PTR [rbp-0x24],edi
+  400601:	48 89 75 d0          	mov    QWORD PTR [rbp-0x30],rsi
+  400605:	83 7d dc 02          	cmp    DWORD PTR [rbp-0x24],0x2
+  400609:	74 14                	je     40061f <main+0x29>
+[...]
+julien@ubuntu:~/0x0e. Function pointers$ ./main 21 | udcli -64 -x -o 4005f6
+00000000004005f6 55               push rbp
+00000000004005f7 4889e5           mov rbp, rsp
+00000000004005fa 4883ec30         sub rsp, 0x30
+00000000004005fe 897ddc           mov [rbp-0x24], edi
+0000000000400601 488975d0         mov [rbp-0x30], rsi
+0000000000400605 837ddc02         cmp dword [rbp-0x24], 0x2
+0000000000400609 7414             jz 0x40061f
+julien@ubuntu:~/0x0e. Function pointers$
+```
+- _Note 0: `je` is equivalent to `jz`_
+- _Note 1: depending on how you write your `main` function, and on which machine you compile your program, the opcodes (and by extension the assembly code) might be different than the above example_
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: function_pointers
+            File: 100-main_opcodes.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                4. Most hackers are young because young people tend to be adaptable. As long as you remain adaptable, you can always be a good hacker
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "4. Most hackers are young because young people tend to be adaptable. As long as you remain adaptable, you can always be a good hacker"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -684,9 +788,9 @@ julien@ubuntu:~/0x0e. Function pointers$
 
                   3
 
-            Task 0 of 3
+                  4
 
-      Done with the mandatory tasks? Unlock 1 advanced task now!
+            Task 4 of 4
 
                        Previous project
 
@@ -713,5 +817,11 @@ julien@ubuntu:~/0x0e. Function pointers$
               3. A goal is not always meant to be reached, it often serves simply as something to aim at
 
                   15/15
+
+              4. Most hackers are young because young people tend to be adaptable. As long as you remain adaptable, you can always be a good hacker
+
+                  Advanced
+
+                  0/7
 
         ×Recommended User container

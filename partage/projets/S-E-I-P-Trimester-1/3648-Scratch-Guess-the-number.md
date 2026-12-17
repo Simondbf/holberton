@@ -24,12 +24,12 @@ By the end of this project, learners will be able to:
 
 ### Resources
 
-* [Scratch Wiki – Variables](/rltoken/nSkmUsbDv0i2w39t0O4iOA)
-* [Scratch Wiki – Operators (Comparison)](/rltoken/uSVnFmScrR7duKO7pSWEAw)
-* [Scratch Wiki – Ask and Answer Blocks](/rltoken/LodvI3FAirSrqHFXI52A6A)
-* [Scratch Wiki – Pick Random (Block)](/rltoken/QkIejO0EoiSDBiNZzMubUg)
-* [Scratch Wiki – Repeat Until (Block)](/rltoken/p7NX2Ftzg7I1DPyR1uhTsg)
-* [Scratch Wiki – Sounds](/rltoken/Sk8LF6k6O_CN9fYBhplstw)
+* [Scratch Wiki – Variables](https://en.scratch-wiki.info/wiki/Variables)
+* [Scratch Wiki – Operators (Comparison)](https://en.scratch-wiki.info/wiki/Operators_Blocks)
+* [Scratch Wiki – Ask and Answer Blocks](https://en.scratch-wiki.info/wiki/Ask_%28%29_and_Wait)
+* [Scratch Wiki – Pick Random (Block)](https://en.scratch-wiki.info/wiki/Pick_Random_%28%29_to_%28%29)
+* [Scratch Wiki – Repeat Until (Block)](https://en.scratch-wiki.info/wiki/Repeat_Until_%28%29)
+* [Scratch Wiki – Sounds](https://en.scratch-wiki.info/wiki/Sound_Blocks)
 
     Tasks
 
@@ -73,7 +73,7 @@ Understanding how to manage state with variables is critical for all future prog
 
 **References:**
 
-* [Scratch Wiki – Variables Overview](/rltoken/nSkmUsbDv0i2w39t0O4iOA)
+* [Scratch Wiki – Variables Overview](https://en.scratch-wiki.info/wiki/Variables)
 
 **Instructions:**
 
@@ -118,7 +118,7 @@ The `pick random` block lets the computer make unpredictable choices — introdu
 
 **References:**
 
-* [Scratch Wiki – Pick Random (Block)](/rltoken/QkIejO0EoiSDBiNZzMubUg)
+* [Scratch Wiki – Pick Random (Block)](https://en.scratch-wiki.info/wiki/Pick_Random_%28%29_to_%28%29)
 
 **Instructions:**
 
@@ -160,7 +160,7 @@ Interactivity requires player input. The `ask` and `answer` blocks let you read 
 
 **References:**
 
-* [Scratch Wiki – Ask and Answer](/rltoken/LodvI3FAirSrqHFXI52A6A)
+* [Scratch Wiki – Ask and Answer](https://en.scratch-wiki.info/wiki/Ask_%28%29_and_Wait)
 
 **Instructions:**
 
@@ -215,7 +215,7 @@ Adding a range selector introduces flexible difficulty and generalizes your prog
 
 **References:**
 
-* [Scratch Wiki – Input Blocks](/rltoken/LodvI3FAirSrqHFXI52A6A)
+* [Scratch Wiki – Input Blocks](https://en.scratch-wiki.info/wiki/Ask_%28%29_and_Wait)
 
 **Instructions:**
 
@@ -260,7 +260,7 @@ Audio and visuals improve engagement and **user feedback**, reinforcing the conn
 
 **References:**
 
-* [Scratch Wiki – Sound Blocks](/rltoken/Sk8LF6k6O_CN9fYBhplstw)
+* [Scratch Wiki – Sound Blocks](https://en.scratch-wiki.info/wiki/Sound_Blocks)
 
 **Instructions:**
 
@@ -304,7 +304,7 @@ Adding a limit introduces **game state control** and **conditional termination**
 
 **References:**
 
-* [Scratch Wiki – Logical Operators](/rltoken/uSVnFmScrR7duKO7pSWEAw)
+* [Scratch Wiki – Logical Operators](https://en.scratch-wiki.info/wiki/Operators_Blocks)
 
 **Instructions:**
 

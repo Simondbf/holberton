@@ -8,8 +8,8 @@ Description
 
 **Read or watch**:
 
-- [Shell, I/O Redirection](/rltoken/dJRc-mwT3vNw7SCWZNlGcg)
-- [Special Characters](/rltoken/k2EzFVxAXrpfJMvl8-1ukQ)
+- [Shell, I/O Redirection](http://linuxcommand.org/lc3_lts0070.php)
+- [Special Characters](http://mywiki.wooledge.org/BashGuide/SpecialCharacters)
 
 **man or help**:
 
@@ -29,7 +29,7 @@ Description
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/_8qe4Oe4Yt_LMrFO_nHHUQ), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### Shell, I/O Redirection
 
@@ -193,6 +193,10 @@ Note: You do not have to learn about `fmt`, `pr`, `du`, `gzip`, `tar`, `lpr`, `s
                   Without C, you would live in hiago
                   esreveR
                   DJ Cut Killer
+                  Empty casks make the most noise
+                  A gif is worth ten thousand words
+                  Acrostic
+                  The biggest fan
 
               What kind of problem is it?
 
@@ -2103,6 +2107,462 @@ julien@ubuntu:/tmp/0x02$
 
     ×Recommended Sandboxes
 
+      23. Empty casks make the most noise
+
+              #advanced
+
+    Write a command that finds all empty files and directories in the current directory and all sub-directories.
+
+- Only the names of the files and directories should be displayed (not the entire path)
+- Hidden files should be listed
+- One file name per line
+- The listing should end with a new line
+- You are not allowed to use `basename`, `grep`, `egrep`, `fgrep` or `rgrep`
+
+```
+ubuntu@ip-172-31-63-244:~/0x02-shell_redirections$ ls -laR
+.:
+total 64
+drwxrwxr-x 5 ubuntu ubuntu 4096 Oct  7 00:48 .
+drwxrwxr-x 7 ubuntu ubuntu 4096 Sep 29 21:36 ..
+-rwxrwxr-x 1 ubuntu ubuntu   56 Feb  8  2016 0-commas
+drwxrwxr-x 2 ubuntu ubuntu 4096 Feb  8  2016 0-commas-checks
+-rwxrwxr-x 1 ubuntu ubuntu   48 Feb  8  2016 1-empty_casks
+-rwxrwxr-x 1 ubuntu ubuntu   68 Feb  8  2016 2-gifs
+-rwxrwxr-x 1 ubuntu ubuntu   47 Feb  8  2016 3-directories
+-rwxrwxr-x 1 ubuntu ubuntu   41 Feb  8  2016 4-zeros
+-rwxrwxr-x 1 ubuntu ubuntu   43 Feb  8  2016 5-rot13
+-rwxrwxr-x 1 ubuntu ubuntu   25 Feb  8  2016 6-odd
+-rwxrwxr-x 1 ubuntu ubuntu   73 Feb  8  2016 7-sort_rot13
+-rw-rw-r-- 1 ubuntu ubuntu    0 Oct  7 00:46 ........gif
+-rw-rw-r-- 1 ubuntu ubuntu    0 Oct  7 00:47 ..hello.gif
+drwxrwxr-x 2 ubuntu ubuntu 4096 Oct  7 00:41 javascript
+-rw-rw-r-- 1 ubuntu ubuntu    0 Oct  7 00:48 Kris_is_awesome :)
+-rw-rw-r-- 1 ubuntu ubuntu   14 Feb  8  2016 Makefile
+-rw-rw-r-- 1 ubuntu ubuntu   69 Feb  8  2016 quote
+-rw-rw-r-- 1 ubuntu ubuntu    0 Oct  7 00:24 Rona_napping.gif
+-rw-rw-r-- 1 ubuntu ubuntu    0 Oct  6 23:59 root.gif
+-rw-rw-r-- 1 ubuntu ubuntu    0 Mar 24  2016 ..something
+drwxrwxr-x 3 ubuntu ubuntu 4096 Feb  8  2016 test_dir
+-rwxrwxr-x 1 ubuntu ubuntu   54 Feb  8  2016 test.var
+
+./0-commas-checks:
+total 16
+drwxrwxr-x 2 ubuntu ubuntu 4096 Feb  8  2016 .
+drwxrwxr-x 5 ubuntu ubuntu 4096 Oct  7 00:48 ..
+-rw-rw-r-- 1 ubuntu ubuntu 1361 Feb  8  2016 28-check.php
+-rw-rw-r-- 1 ubuntu ubuntu  481 Feb  8  2016 28-check.php~
+
+./javascript:
+total 8
+drwxrwxr-x 2 ubuntu ubuntu 4096 Oct  7 00:41 .
+drwxrwxr-x 5 ubuntu ubuntu 4096 Oct  7 00:48 ..
+
+./test_dir:
+total 12
+drwxrwxr-x 3 ubuntu ubuntu 4096 Feb  8  2016 .
+drwxrwxr-x 5 ubuntu ubuntu 4096 Oct  7 00:48 ..
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 docker.gif
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 file.sh
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 .horrible_selfie.gif
+drwxrwxr-x 2 ubuntu ubuntu 4096 Feb  8  2016 photos
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 README.md
+
+./test_dir/photos:
+total 8
+drwxrwxr-x 2 ubuntu ubuntu 4096 Feb  8  2016 .
+drwxrwxr-x 3 ubuntu ubuntu 4096 Feb  8  2016 ..
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 cat.gif
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 index.html
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 main.gif
+-rw-rw-r-- 1 ubuntu ubuntu    0 Feb  8  2016 rudy_rigot.gif
+ubuntu@ip-172-31-63-244:~/0x02-shell_redirections$ ./23-empty_casks
+Rona_napping.gif
+javascript
+root.gif
+..something
+Kris_is_awesome :)
+..hello.gif
+file.sh
+docker.gif
+README.md
+index.html
+main.gif
+cat.gif
+rudy_rigot.gif
+.horrible_selfie.gif
+........gif
+ubuntu@ip-172-31-63-244:~/0x02-shell_redirections$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: io_redirections_and_filters
+            File: 23-empty_casks
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                23. Empty casks make the most noise
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "23. Empty casks make the most noise"
+
+    ×Recommended Sandboxes
+
+      24. A gif is worth ten thousand words
+
+              #advanced
+
+    Write a script that lists all the files with a `.gif` extension in the current directory and all its sub-directories.
+
+- Hidden files should be listed
+- Only regular files (not directories) should be listed
+- The names of the files should be displayed without their extensions
+- The files should be sorted by byte values, but case-insensitive (file `aaa` should be listed before file `bbb`, file `.b` should be listed before file `a`, and file `Rona` should be listed after file `jay`)
+- One file name per line
+- The listing should end with a new line
+- You are not allowed to use `basename`, `grep`, `egrep`, `fgrep` or `rgrep`
+
+```
+    julien@production-503e7013:~/shell/fun_with_the_shell$ ls -Rla
+    .:
+    total 28
+    drwxrwxr-x 3 julien julien 4096 Jan 20 03:35 .
+    drwxrwxr-x 3 julien julien 4096 Jan 20 02:58 ..
+    -rwxr--r-- 1 julien julien 43 Jan 20 02:59 0-commas
+    -rwxr--r-- 1 julien julien 47 Jan 20 02:50 1-empty_casks
+    -rwxrw-r-- 1 julien julien 68 Jan 20 03:35 2-gifs
+    -rw-rw-r-- 1 julien julien 14 Jan 20 03:35 Makefile
+    drwxrwxr-x 4 julien julien 4096 Jan 20 03:42 test_dir
+
+    ./test_dir:
+    total 16
+    drwxrwxr-x 4 julien julien 4096 Jan 20 03:42 .
+    drwxrwxr-x 3 julien julien 4096 Jan 20 03:35 ..
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:40 .horrible_selfie.gif
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:23 README.md
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:17 docker.gif
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:17 file.sh
+    drwxrwxr-x 2 julien julien 4096 Jan 20 03:23 photos
+    drwxrwxr-x 2 julien julien 4096 Jan 20 03:23 rep.gif
+
+    ./test_dir/photos:
+    total 8
+    drwxrwxr-x 2 julien julien 4096 Jan 20 03:23 .
+    drwxrwxr-x 4 julien julien 4096 Jan 20 03:42 ..
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:23 cat.gif
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:22 index.html
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:23 main.gif
+    -rw-rw-r-- 1 julien julien 0 Jan 20 03:23 Electra_napping.gif
+
+    ./test_dir/rep.gif:
+    total 8
+    drwxrwxr-x 2 julien julien 4096 Jan 20 03:23 .
+    drwxrwxr-x 4 julien julien 4096 Jan 20 03:42 ..
+    julien@production-503e7013:~/shell/fun_with_the_shell$ ./24-gifs
+    .horrible_selfie
+    cat
+    docker
+    Electra_napping
+    main
+    julien@production-503e7013:~/shell/fun_with_the_shell$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: io_redirections_and_filters
+            File: 24-gifs
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                24. A gif is worth ten thousand words
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "24. A gif is worth ten thousand words"
+
+    ×Recommended Sandboxes
+
+      25. Acrostic
+
+              #advanced
+
+    An acrostic is a poem (or other form of writing) in which the first letter (or syllable, or word) of each line (or paragraph, or other recurring feature in the text) spells out a word, message or the alphabet. The word comes from the French acrostiche from post-classical Latin acrostichis). As a form of constrained writing, an acrostic can be used as a mnemonic device to aid memory retrieval. [Read more](https://en.wikipedia.org/wiki/Acrostic).
+
+Create a script that decodes acrostics that use the first letter of each line.
+
+- The ‘decoded’ message has to end with a new line
+- You are not allowed to use `grep`, `egrep`, `fgrep` or `rgrep`
+
+```
+julien@ubuntu:/tmp/0x02$ cat An\ Acrostic
+Elizabeth it is in vain you say
+Love not"—thou sayest it in so sweet a way:
+In vain those words from thee or L.E.L.
+Zantippe's talents had enforced so well:
+Ah! if that language from thy heart arise,
+Breath it less gently forth—and veil thine eyes.
+Endymion, recollect, when Luna tried
+To cure his love—was cured of all beside—
+His follie—pride—and passion—for he died.
+julien@ubuntu:/tmp/0x02$ ./25-acrostic < An\ Acrostic
+ELIZABETH
+julien@ubuntu:/tmp/0x02$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: io_redirections_and_filters
+            File: 25-acrostic
+
+      Score of the task
+
+              0
+
+            /3
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                25. Acrostic
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "25. Acrostic"
+
+    ×Recommended Sandboxes
+
+      26. The biggest fan
+
+              #advanced
+
+    Write a script that parses web servers logs in TSV format as input and displays the 11 hosts or IP addresses which did the most requests.
+
+- Order by number of requests, most active host or IP at the top
+- You are not allowed to use `grep`, `egrep`, `fgrep` or `rgrep`
+
+Format:
+
+```
+host	When possible, the hostname making the request. Uses the IP address if the hostname was unavailable.
+logname	Unused, always -
+time	In seconds, since 1970
+method	HTTP method: GET, HEAD, or POST
+url	Requested path
+response	HTTP response code
+bytes	Number of bytes in the reply
+```
+
+Here is an example with one day of logs of the NASA website (1995).
+
+```
+julien@ubuntu:/tmp/0x02$ wget https://s3.amazonaws.com/alx-intranet.hbtn.io/public/nasa_19950801.tsv
+--2022-03-08 11:08:26--  https://s3.amazonaws.com/alx-intranet.hbtn.io/public/nasa_19950801.tsv
+Resolving s3.amazonaws.com (s3.amazonaws.com)... 52.217.171.144
+Connecting to s3.amazonaws.com (s3.amazonaws.com)|52.217.171.144|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 782913 (765K) [binary/octet-stream]
+Saving to: ‘nasa_19950801.tsv’
+
+nasa_19950801.tsv   100%[===================>] 764.56K  --.-KB/s    in 0.008s
+
+2022-03-08 11:08:26 (98.4 MB/s) - ‘nasa_19950801.tsv’ saved [782913/782913]
+
+julien@ubuntu:/tmp/0x02$ head nasa_19950801.tsv
+host    logname time    method  url     response        bytes
+in24.inetnebr.com       -       807249601       GET     /shuttle/missions/sts-68/news/sts-68-mcc-05.txt 200     1839
+uplherc.upl.com -       807249607       GET     /       304     0
+uplherc.upl.com -       807249608       GET     /images/ksclogo-medium.gif      304     0
+uplherc.upl.com -       807249608       GET     /images/MOSAIC-logosmall.gif    304     0
+uplherc.upl.com -       807249608       GET     /images/USA-logosmall.gif       304     0
+ix-esc-ca2-07.ix.netcom.com     -       807249609       GET     /images/launch-logo.gif 200     1713
+uplherc.upl.com -       807249610       GET     /images/WORLD-logosmall.gif     304     0
+slppp6.intermind.net    -       807249610       GET     /history/skylab/skylab.html     200     1687
+piweba4y.prodigy.com    -       807249610       GET     /images/launchmedium.gif        200     11853
+julien@ubuntu:/tmp/0x02$ ./26-the_biggest_fan < nasa_19950801.tsv
+edams.ksc.nasa.gov
+130.110.74.81
+www-relay.pa-x.dec.com
+derec
+163.205.16.75
+piweba3y.prodigy.com
+poppy.hensa.ac.uk
+163.206.89.4
+gw1.att.com
+arc.dental.upenn.edu
+131.110.62.74
+julien@ubuntu:/tmp/0x02$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: io_redirections_and_filters
+            File: 26-the_biggest_fan
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                26. The biggest fan
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "26. The biggest fan"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -2151,9 +2611,15 @@ julien@ubuntu:/tmp/0x02$
 
                   22
 
-            Task 0 of 22
+                  23
 
-      Done with the mandatory tasks? Unlock 4 advanced tasks now!
+                  24
+
+                  25
+
+                  26
+
+            Task 23 of 26
 
                        Previous project
 
@@ -2256,5 +2722,29 @@ julien@ubuntu:/tmp/0x02$
               22. DJ Cut Killer
 
                   5/5
+
+              23. Empty casks make the most noise
+
+                  Advanced
+
+                  0/5
+
+              24. A gif is worth ten thousand words
+
+                  Advanced
+
+                  0/5
+
+              25. Acrostic
+
+                  Advanced
+
+                  0/3
+
+              26. The biggest fan
+
+                  Advanced
+
+                  0/5
 
         ×Recommended User container

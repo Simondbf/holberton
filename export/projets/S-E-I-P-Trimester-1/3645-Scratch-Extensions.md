@@ -23,11 +23,11 @@ By the end of this project, learners will be able to:
 
 ### Resources
 
-* [Scratch Wiki – Pen Extension](/rltoken/MDGeQWBSXzy1XuHhEKbJog)
-* [Scratch Wiki – Key Pressed? Block](/rltoken/9DvSitV-znnrAN4cgK-oMA)
-* [Scratch Wiki – Variables](/rltoken/lilTxLPbUNSAt1T2wmFhlA)
-* [Scratch Wiki – Operators (Boolean logic)](/rltoken/kb1YlEH_PSp7u4YQqS3yYg)
-* [Scratch Editor](/rltoken/1xFfYOwd688euCDcVkcn6w)
+* [Scratch Wiki – Pen Extension](https://en.scratch-wiki.info/wiki/Pen_Extension)
+* [Scratch Wiki – Key Pressed? Block](https://en.scratch-wiki.info/wiki/Key_%28%29_Pressed%3F)
+* [Scratch Wiki – Variables](https://en.scratch-wiki.info/wiki/Variables)
+* [Scratch Wiki – Operators (Boolean logic)](https://en.scratch-wiki.info/wiki/Operators_Blocks)
+* [Scratch Editor](https://scratch.mit.edu/projects/editor)
 
     Tasks
 
@@ -71,7 +71,7 @@ The **Pen extension** lets sprites draw directly on the stage — every move of 
 
 **References:**
 
-* [Scratch Wiki – Pen Extension Overview](/rltoken/MDGeQWBSXzy1XuHhEKbJog)
+* [Scratch Wiki – Pen Extension Overview](https://en.scratch-wiki.info/wiki/Pen_Extension)
 
 **Instructions:**
 
@@ -113,8 +113,8 @@ By combining `pen down` and `move` commands, you create your first programmable 
 
 **References:**
 
-* [Scratch Wiki – Pen Down (Block)](/rltoken/122Qbm79skSV76Ws_fTCkQ)
-* [Scratch Wiki – Move (Block)](/rltoken/liwOfJn37fh9uvOmnZt-Ag)
+* [Scratch Wiki – Pen Down (Block)](https://en.scratch-wiki.info/wiki/Pen_Down)
+* [Scratch Wiki – Move (Block)](https://en.scratch-wiki.info/wiki/Move_%28%29_Steps)
 
 **Instructions:**
 
@@ -162,8 +162,8 @@ This illustrates **input mapping** — translating physical user input into prog
 
 **References:**
 
-* [Scratch Wiki – Mouse X and Mouse Y](/rltoken/uZJlhCHI2VA4xy9itQHXYw)
-* [Scratch Wiki – Forever Loop](/rltoken/S7H76L1-0OSqbB8YzMLkoQ)
+* [Scratch Wiki – Mouse X and Mouse Y](https://en.scratch-wiki.info/wiki/Mouse_X_%28block%29)
+* [Scratch Wiki – Forever Loop](https://en.scratch-wiki.info/wiki/Forever_%28block%29)
 
 **Instructions:**
 
@@ -219,8 +219,8 @@ By modifying pen attributes, you start to understand **dynamic configuration** a
 
 **References:**
 
-* [Scratch Wiki – Change Pen Color by (Block)](/rltoken/Dd4DkJca9vQ-0b2BQwscng)
-* [Scratch Wiki – Change Pen Size by (Block)](/rltoken/ptFPNRGGCOBiQKoAyHLMQw)
+* [Scratch Wiki – Change Pen Color by (Block)](https://en.scratch-wiki.info/wiki/Change_Pen_Color_by_%28%29)
+* [Scratch Wiki – Change Pen Size by (Block)](https://en.scratch-wiki.info/wiki/Change_Pen_Size_by_%28%29)
 
 **Instructions:**
 
@@ -333,7 +333,7 @@ By letting users clear the drawing area, you reinforce the concept of **program 
 
 **References:**
 
-* [Scratch Wiki – Erase All (Block)](/rltoken/1qaWlaf5hdMG_q7vU_KGAQ)
+* [Scratch Wiki – Erase All (Block)](https://en.scratch-wiki.info/wiki/Erase_All)
 
 **Instructions:**
 

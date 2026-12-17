@@ -26,7 +26,7 @@ By the end of this project, you will be able to:
 
 ## Resources
 
-- [Official Visual Studio Code Documentation](/rltoken/1oMnHFCrhf4K6p9EICHGGg)
+- [Official Visual Studio Code Documentation](https://code.visualstudio.com/docs)
 
 ---
 

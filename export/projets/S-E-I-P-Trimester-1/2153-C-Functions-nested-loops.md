@@ -8,16 +8,16 @@ Description
 
 **Read or watch**:
 
-- [Nested while loops](/rltoken/XR1FqLCngwWdV5-sOcTkYA)
-- [C - Functions](/rltoken/ZrhtaM9n50dtKqY7_oC9hQ)
-- [Learning to Program in C (Part 06)](/rltoken/znVekiyJaZQ12d15MhS8fQ) (*stop at 14:00*)
-- [What is a function prototype (read only the "Function prototype paragraph")](/rltoken/5LM45CAPlfwlu5Q3eCctAg)
-- [What is the purpose of a function prototype?](/rltoken/62V-Ulva9eEoIHAQiUx0PQ)
-- [C - Header Files](/rltoken/erpTD0m97ydWAVtyyGkbRA) (*stop before the "Once-Only Headers" paragraph*)
+- [Nested while loops](https://www.youtube.com/watch?v=Z3iGeQ1gIss)
+- [C - Functions](https://www.tutorialspoint.com/cprogramming/c_functions.htm)
+- [Learning to Program in C (Part 06)](https://www.youtube.com/watch?v=qMlnFwYdqIw) (*stop at 14:00*)
+- [What is a function prototype (read only the "Function prototype paragraph")](https://www.programiz.com/c-programming/c-user-defined-functions#:~:text=A%20function%20prototype%20is%20simply,be%20used%20in%20the%20program.)
+- [What is the purpose of a function prototype?](https://www.geeksforgeeks.org/c/c-programming-language/)
+- [C - Header Files](https://www.tutorialspoint.com/cprogramming/c_header_files.htm) (*stop before the "Once-Only Headers" paragraph*)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/AxVpYap6ZFrpx86DqPISyg), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -206,6 +206,11 @@ You do not have to understand the call by reference (address), stack, static var
                   Learn your times table
                   a + b
                   98 Battery Street, the OG
+                  The World looks like a multiplication-table, or a mathematical equation, which, turn it how you will, balances itself
+                  Nature made the natural numbers; All else is the work of women
+                  In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A
+                  Even Liber Abbaci
+                  In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A+
 
               What kind of problem is it?
 
@@ -946,7 +951,7 @@ julien@ubuntu:~/$
     Write a function that prints every minute of the day of Jack Bauer, starting from 00:00 to 23:59.
 
 - Prototype: `void jack_bauer(void);`
-- You can listen to [this soundtrack](/rltoken/mJ7JsWWRo9nxTuauK1Uyuw) while coding :)
+- You can listen to [this soundtrack](https://www.youtube.com/watch?v=btAfXqgMkPs) while coding :)
 
 ```
 julien@ubuntu:~/$ cat 8-main.c
@@ -1326,6 +1331,405 @@ julien@ubuntu:~/$
 
     ×Recommended Sandboxes
 
+      12. The World looks like a multiplication-table, or a mathematical equation, which, turn it how you will, balances itself
+
+              #advanced
+
+    Write a function that prints the `n` times table, starting with 0.
+
+- Prototype: `void print_times_table(int n);`
+- If `n` is greater than `15` or less than `0` the function should not print anything
+- Format: see example
+
+```
+julien@ubuntu:~/$ cat 100-main.c
+#include "main.h"
+
+/**
+ * main - check the code.
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+	print_times_table(3);
+	_putchar('\n');
+	print_times_table(5);
+	_putchar('\n');
+	print_times_table(98);
+	_putchar('\n');
+	print_times_table(12);
+	return (0);
+}
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 _putchar.c 100-main.c 100-times_table.c -o 100-times_table
+julien@ubuntu:~/$ ./100-times_table
+0,   0,   0,   0
+0,   1,   2,   3
+0,   2,   4,   6
+0,   3,   6,   9
+
+0,   0,   0,   0,   0,   0
+0,   1,   2,   3,   4,   5
+0,   2,   4,   6,   8,  10
+0,   3,   6,   9,  12,  15
+0,   4,   8,  12,  16,  20
+0,   5,  10,  15,  20,  25
+
+0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0
+0,   1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12
+0,   2,   4,   6,   8,  10,  12,  14,  16,  18,  20,  22,  24
+0,   3,   6,   9,  12,  15,  18,  21,  24,  27,  30,  33,  36
+0,   4,   8,  12,  16,  20,  24,  28,  32,  36,  40,  44,  48
+0,   5,  10,  15,  20,  25,  30,  35,  40,  45,  50,  55,  60
+0,   6,  12,  18,  24,  30,  36,  42,  48,  54,  60,  66,  72
+0,   7,  14,  21,  28,  35,  42,  49,  56,  63,  70,  77,  84
+0,   8,  16,  24,  32,  40,  48,  56,  64,  72,  80,  88,  96
+0,   9,  18,  27,  36,  45,  54,  63,  72,  81,  90,  99, 108
+0,  10,  20,  30,  40,  50,  60,  70,  80,  90, 100, 110, 120
+0,  11,  22,  33,  44,  55,  66,  77,  88,  99, 110, 121, 132
+0,  12,  24,  36,  48,  60,  72,  84,  96, 108, 120, 132, 144
+julien@ubuntu:~/$ ./100-times_table | tr ' ' . | cat -e
+0,...0,...0,...0$
+0,...1,...2,...3$
+0,...2,...4,...6$
+0,...3,...6,...9$
+$
+0,...0,...0,...0,...0,...0$
+0,...1,...2,...3,...4,...5$
+0,...2,...4,...6,...8,..10$
+0,...3,...6,...9,..12,..15$
+0,...4,...8,..12,..16,..20$
+0,...5,..10,..15,..20,..25$
+$
+$
+0,...0,...0,...0,...0,...0,...0,...0,...0,...0,...0,...0,...0$
+0,...1,...2,...3,...4,...5,...6,...7,...8,...9,..10,..11,..12$
+0,...2,...4,...6,...8,..10,..12,..14,..16,..18,..20,..22,..24$
+0,...3,...6,...9,..12,..15,..18,..21,..24,..27,..30,..33,..36$
+0,...4,...8,..12,..16,..20,..24,..28,..32,..36,..40,..44,..48$
+0,...5,..10,..15,..20,..25,..30,..35,..40,..45,..50,..55,..60$
+0,...6,..12,..18,..24,..30,..36,..42,..48,..54,..60,..66,..72$
+0,...7,..14,..21,..28,..35,..42,..49,..56,..63,..70,..77,..84$
+0,...8,..16,..24,..32,..40,..48,..56,..64,..72,..80,..88,..96$
+0,...9,..18,..27,..36,..45,..54,..63,..72,..81,..90,..99,.108$
+0,..10,..20,..30,..40,..50,..60,..70,..80,..90,.100,.110,.120$
+0,..11,..22,..33,..44,..55,..66,..77,..88,..99,.110,.121,.132$
+0,..12,..24,..36,..48,..60,..72,..84,..96,.108,.120,.132,.144$
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: functions_nested_loops
+            File: 100-times_table.c
+
+      Score of the task
+
+              0
+
+            /8
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                12. The World looks like a multiplication-table, or a mathematical equation, which, turn it how you will, balances itself
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "12. The World looks like a multiplication-table, or a mathematical equation, which, turn it how you will, balances itself"
+
+    ×Recommended Sandboxes
+
+      13. Nature made the natural numbers; All else is the work of women
+
+              #advanced
+
+    If we list all the natural numbers below `10` that are multiples of `3` or `5`, we get `3`, `5`, `6` and `9`. The sum of these multiples is `23`. Write a program that computes and prints the sum of all the multiples of `3` or `5` below `1024` (excluded), followed by a new line.
+
+- You are allowed to use the standard library
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: functions_nested_loops
+            File: 101-natural.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                13. Nature made the natural numbers; All else is the work of women
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "13. Nature made the natural numbers; All else is the work of women"
+
+    ×Recommended Sandboxes
+
+      14. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A
+
+              #advanced
+
+    Write a program that prints the first 50 Fibonacci numbers, starting with `1` and `2`, followed by a new line.
+
+- The numbers must be separated by comma, followed by a space `, `
+- You are allowed to use the standard library
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: functions_nested_loops
+            File: 102-fibonacci.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                14. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "14. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A"
+
+    ×Recommended Sandboxes
+
+      15. Even Liber Abbaci
+
+              #advanced
+
+    Each new term in the Fibonacci sequence is generated by adding the previous two terms. By starting with `1` and `2`, the first 10 terms will be: `1, 2, 3, 5, 8, 13, 21, 34, 55, 89`. By considering the terms in the Fibonacci sequence whose values do not exceed 4,000,000, write a program that finds and prints the sum of the even-valued terms, followed by a new line.
+
+- You are allowed to use the standard library
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: functions_nested_loops
+            File: 103-fibonacci.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                15. Even Liber Abbaci
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "15. Even Liber Abbaci"
+
+    ×Recommended Sandboxes
+
+      16. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A+
+
+              #advanced
+
+    Write a program that finds and prints the first 98 Fibonacci numbers, starting with `1` and `2`, followed by a new line.
+
+- The numbers should be separated by comma, followed by a space  `, `
+- You are allowed to use the standard library
+- You are not allowed to use any other library (You can't use `GMP` etc...)
+- You are not allowed to use `long long`, `malloc`, pointers, arrays/tables, or structures
+- You are not allowed to hard code any Fibonacci number (except for `1` and `2`)
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: functions_nested_loops
+            File: 104-fibonacci.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                16. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A+
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "16. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A+"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -1352,9 +1756,17 @@ julien@ubuntu:~/$
 
                   11
 
-            Task 0 of 11
+                  12
 
-      Done with the mandatory tasks? Unlock 5 advanced tasks now!
+                  13
+
+                  14
+
+                  15
+
+                  16
+
+            Task 12 of 16
 
                        Previous project
 
@@ -1413,5 +1825,35 @@ julien@ubuntu:~/$
               11. 98 Battery Street, the OG
 
                   8/8
+
+              12. The World looks like a multiplication-table, or a mathematical equation, which, turn it how you will, balances itself
+
+                  Advanced
+
+                  0/8
+
+              13. Nature made the natural numbers; All else is the work of women
+
+                  Advanced
+
+                  0/7
+
+              14. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A
+
+                  Advanced
+
+                  0/7
+
+              15. Even Liber Abbaci
+
+                  Advanced
+
+                  0/7
+
+              16. In computer class, the first assignment was to write a program to print the first 100 Fibonacci numbers. Instead, I wrote a program that would steal passwords of students. My teacher gave me an A+
+
+                  Advanced
+
+                  0/7
 
         ×Recommended User container

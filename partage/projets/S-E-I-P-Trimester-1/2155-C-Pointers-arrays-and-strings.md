@@ -16,14 +16,14 @@ Description
 
 **Read or watch**:
 
-- [C - Arrays](/rltoken/1PQnbj1BHB7w_mKhxhMWdg)
-- [C - Pointers](/rltoken/G2_eTEuCaSAXfKYuEteXfQ)
-- [C - Strings](/rltoken/N7AFmcH2JyKF35ly2RH1Uw)
-- [Memory Layout](/rltoken/6MlL0ucmD6kNwXANZFZJEg)
+- [C - Arrays](https://www.tutorialspoint.com/cprogramming/c_arrays.htm)
+- [C - Pointers](https://www.tutorialspoint.com/cprogramming/c_pointers.htm)
+- [C - Strings](https://www.tutorialspoint.com/cprogramming/c_strings.htm)
+- [Memory Layout](https://aticleworld.com/memory-layout-of-c-program/)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/88QozRBD5q_7-ZufBCdmWg), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -261,6 +261,7 @@ What is the equivalent of typing arr[2]?
                   Arrays are not pointers
                   strcpy
                   Great leaders are willing to sacrifice the numbers to save the people. Poor leaders sacrifice the people to save the numbers
+                  Don't hate the hacker, hate the code
 
               What kind of problem is it?
 
@@ -1115,6 +1116,65 @@ julien@ubuntu:~/$
 
     ×Recommended Sandboxes
 
+      11. Don't hate the hacker, hate the code
+
+              #advanced
+
+    Create a program that generates random valid passwords for the program [101-crackme](https://github.com/hs-hq/0x04.c).
+
+- You are allowed to use the standard library
+- You don't have to pass the `betty-style` tests (you still need to pass the `betty-doc` tests)
+- man `srand`, `rand`, `time`
+- `gdb` and `objdump` can help
+
+```
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra 101-keygen.c -o 101-keygen
+julien@ubuntu:~/$ ./101-crackme "`./101-keygen`"
+Tada! Congrats
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: pointers_arrays_strings
+            File: 101-keygen.c
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "11. Don't hate the hacker, hate the code"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -1139,9 +1199,9 @@ julien@ubuntu:~/$
 
                   10
 
-            Task 10 of 10
+                  11
 
-      Done with the mandatory tasks? Unlock 1 advanced task now!
+            Task 10 of 11
 
                        Previous project
 
@@ -1196,5 +1256,11 @@ julien@ubuntu:~/$
               10. Great leaders are willing to sacrifice the numbers to save the people. Poor leaders sacrifice the people to save the numbers
 
                   0/19
+
+              11. Don't hate the hacker, hate the code
+
+                  Advanced
+
+                  0/5
 
         ×Recommended User container

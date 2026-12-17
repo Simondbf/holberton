@@ -14,14 +14,14 @@ Description
 
 **Read or watch**:
 
-- [C - Pointer to Pointer](/rltoken/YoasQWf5LbinwueEzXlghw)
-- [C – Pointer to Pointer with example](/rltoken/mLxqSzYyRIO3jGMy_MwxDA)
-- [Multi-dimensional Arrays in C](/rltoken/DCKFJFt4UwqEWwktR4T4Ug)
-- [Two dimensional (2D) arrays in C programming with example](/rltoken/ZlUU1KicmANpFOkMcruh_w)
+- [C - Pointer to Pointer](https://www.tutorialspoint.com/cprogramming/c_pointer_to_pointer.htm)
+- [C – Pointer to Pointer with example](https://beginnersbook.com/2014/01/c-pointer-to-pointer/)
+- [Multi-dimensional Arrays in C](https://www.tutorialspoint.com/cprogramming/c_multi_dimensional_arrays.htm)
+- [Two dimensional (2D) arrays in C programming with example](https://web.archive.org/sry)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/JOu6Fv_xrMSksw_YZqthTA), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -188,6 +188,8 @@ int *p;
                   strstr
                   Chess is mental torture
                   The line of life is a ragged diagonal between duty and desire
+                  Double pointer, double fun
+                  My primary goal of hacking was the intellectual curiosity, the seduction of adventure
 
               What kind of problem is it?
 
@@ -1043,6 +1045,163 @@ julien@ubuntu:~/$
 
     ×Recommended Sandboxes
 
+      8. Double pointer, double fun
+
+              #advanced
+
+    Write a function that sets the value of a pointer to a char.
+
+- Prototype: `void set_string(char **s, char *to);`
+
+```
+julien@ubuntu:~/$ cat 100-main.c
+#include "main.h"
+#include <stdio.h>
+
+/**
+ * main - check the code
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+	char *s0 = "Bob Dylan";
+	char *s1 = "Robert Allen";
+
+	printf("%s, %s\n", s0, s1);
+	set_string(&s1, s0);
+	printf("%s, %s\n", s0, s1);
+	return (0);
+}
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 100-main.c 100-set_string.c -o 100-set_string
+julien@ubuntu:~/$ ./100-set_string
+Bob Dylan, Robert Allen
+Bob Dylan, Bob Dylan
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: pointers_arrays_strings
+            File: 100-set_string.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                8. Double pointer, double fun
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "8. Double pointer, double fun"
+
+    ×Recommended Sandboxes
+
+      9. My primary goal of hacking was the intellectual curiosity, the seduction of adventure
+
+              #advanced
+
+    Create a file that contains the password for the [crackme2](https://github.com/hs-hq/0x06.c)  executable.
+
+- Your file should contain the exact password, no new line, no extra space
+- `ltrace`, `ldd`, `gdb` and `objdump` can help
+- You may need to install the `openssl` library to run the `crakme2` program: `sudo apt install libssl-dev`
+- Edit the source list `sudo nano /etc/apt/sources.list` to add the following line: `deb http://security.ubuntu.com/ubuntu xenial-security main`
+Then `sudo apt update` and `sudo apt install libssl1.0.0`
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: pointers_arrays_strings
+            File: 101-crackme_password
+
+      Score of the task
+
+              0
+
+            /10
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                9. My primary goal of hacking was the intellectual curiosity, the seduction of adventure
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "9. My primary goal of hacking was the intellectual curiosity, the seduction of adventure"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -1061,9 +1220,11 @@ julien@ubuntu:~/$
 
                   7
 
-            Task 5 of 7
+                  8
 
-      Done with the mandatory tasks? Unlock 2 advanced tasks now!
+                  9
+
+            Task 5 of 9
 
                        Previous project
 
@@ -1106,5 +1267,17 @@ julien@ubuntu:~/$
               7. The line of life is a ragged diagonal between duty and desire
 
                   4.55/7
+
+              8. Double pointer, double fun
+
+                  Advanced
+
+                  0/7
+
+              9. My primary goal of hacking was the intellectual curiosity, the seduction of adventure
+
+                  Advanced
+
+                  0/10
 
         ×Recommended User container

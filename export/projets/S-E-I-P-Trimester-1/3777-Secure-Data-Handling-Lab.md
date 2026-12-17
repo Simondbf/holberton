@@ -43,11 +43,11 @@ You are expected to consult official documentation and prior knowledge as needed
 Recommended references:
 
 * Valgrind documentation
-  [https://valgrind.org/docs/](/rltoken/kim7JfUTizQ8B95-w9n9qg)
+  [https://valgrind.org/docs/](https://valgrind.org/docs/)
 * GNU GDB documentation
-  [https://www.gnu.org/software/gdb/documentation/](/rltoken/4Qjk5k7z_FhVH7X_OQ04Pg)
+  [https://www.gnu.org/software/gdb/documentation/](https://www.gnu.org/software/gdb/documentation/)
 * CERT C Secure Coding Standard (memory-related rules)
-  [https://wiki.sei.cmu.edu/confluence/display/c](/rltoken/_MXLQA_leaS2_jSOopGiKg)
+  [https://wiki.sei.cmu.edu/confluence/display/c](https://intranet.hbtn.io/rltoken/_MXLQA_leaS2_jSOopGiKg)
 
 ---
 
@@ -144,7 +144,7 @@ Your focus must be on **secure data handling inside the data structures**, not o
 
 The following repository contains the complete starter code you will work on:
 
-**[Secure Data Handling Lab – Student Bundle](/rltoken/wmLBDx8k0S6JOQTynubodA)**
+**[Secure Data Handling Lab – Student Bundle](https://github.com/hbtn-edu/public_resources/tree/main/3777-secure_data_handling_lab)**
 
 ### Remember
 
@@ -241,7 +241,7 @@ Identify the role of each file:
 
 Determine which files:
 
-* implement [business logic](/rltoken/jS83cahwd-PMmqr0qKrhKA),
+* implement [business logic](https://en.wikipedia.org/wiki/Business_logic),
 * define data structures,
 * should not be modified.
 

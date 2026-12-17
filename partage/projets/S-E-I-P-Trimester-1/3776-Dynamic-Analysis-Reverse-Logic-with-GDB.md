@@ -38,11 +38,11 @@ By completing this project, you will be able to:
 You are expected to consult official documentation as needed.
 
 * GNU GDB Documentation
-  [https://www.gnu.org/software/gdb/documentation/](/rltoken/GGD06FuQNXoL1EOfjay3Gw)
+  [https://www.gnu.org/software/gdb/documentation/](https://www.gnu.org/software/gdb/documentation/)
 * GCC Debugging Options
-  [https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html](/rltoken/WXyR538IXQvWbx94-Fu7dA)
+  [https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html](https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html)
 * Visual Studio Code C/C++ Debugging
-  [https://code.visualstudio.com/docs/cpp/cpp-debug](/rltoken/sWTnA95wH_LwIf52Upx_Sw)
+  [https://code.visualstudio.com/docs/cpp/cpp-debug](https://code.visualstudio.com/docs/cpp/cpp-debug)
 
 > For this project you'll use this code: [source.c](https://github.com/hbtn-edu/public_resources/blob/main/3776-dynamic_analysis/source.c)
 

@@ -11,7 +11,7 @@ You will gradually move from identifying concepts, to analyzing scenarios, to wr
 
 By the end, you will have a strong foundation in how computers “think,” preparing you for pseudocode and programming in future modules.
 
-![computational_thinking.png](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2025/12/76a93263fe0342bfef3954c471af61e0c9422dbc.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T093733Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=8be917d21237eb2b2ee68ebdc18d5eddda2124d8689ef4b33400b4bbe7daefeb)
+![computational_thinking.png](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2025/12/76a93263fe0342bfef3954c471af61e0c9422dbc.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103437Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=1adab76e7a7635418d858a0d5642430c21b54e6e1ca930a2c7590303f049b224)
 
 ---
 
@@ -49,21 +49,21 @@ You may find the following resources useful as you progress:
 ### **Understanding Computational Thinking**
 
 * BBC Bitesize: *Computational Thinking*
-  [https://www.bbc.co.uk/bitesize/topics/z7tp34j](/rltoken/7F0DV_hUn2AMpQUixoS-xQ)
+  [https://www.bbc.co.uk/bitesize/topics/z7tp34j](https://www.bbc.co.uk/bitesize/topics/z7tp34j)
 * Computational Thinking: What Is It? How Is It Used?
-  [https://www.youtube.com/watch?v=qbnTZCj0ugI](/rltoken/0ZtskocPhA49_-PS4ry20w)
+  [https://www.youtube.com/watch?v=qbnTZCj0ugI](https://www.youtube.com/watch?v=qbnTZCj0ugI)
 
 ### **Flowcharts and Algorithms**
 
 * *Flowchart Symbols and Meaning*
-  [https://www.geeksforgeeks.org/dsa/an-introduction-to-flowcharts/](/rltoken/J7GA8vbI_CgTlg7CMQ69eA)
+  [https://www.geeksforgeeks.org/dsa/an-introduction-to-flowcharts/](https://www.geeksforgeeks.org/dsa/an-introduction-to-flowcharts/)
 * Tutorialspoint: *Algorithm Basics*
-  [https://www.tutorialspoint.com/design_and_analysis_of_algorithms/index.htm](/rltoken/a16nCtAyWggltYfS4jp6TA)
+  [https://www.tutorialspoint.com/design_and_analysis_of_algorithms/index.htm](https://www.tutorialspoint.com/design_and_analysis_of_algorithms/index.htm)
 
 ### **General Problem-Solving**
 
 * Khan Academy: *Intro to Algorithms*
-  [https://www.khanacademy.org/computing/computer-science/algorithms](/rltoken/wbox7TYEjXr_uV6EtHQgFw)
+  [https://www.khanacademy.org/computing/computer-science/algorithms](https://www.khanacademy.org/computing/computer-science/algorithms)
 
 These resources are optional: the tasks are designed to be completed with the instructions provided.
 Use them only if you want clarification or further examples.

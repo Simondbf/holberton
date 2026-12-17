@@ -28,13 +28,13 @@ By completing this project, you will be able to:
 Use the following references to research and validate your work:
 
 * Linux `time` command manual:
-  [https://man7.org/linux/man-pages/man1/time.1.html](/rltoken/Xngydh6iAAUrbgQw6jMl2g)
+  [https://man7.org/linux/man-pages/man1/time.1.html](https://man7.org/linux/man-pages/man1/time.1.html)
 * `clock()` and `CLOCKS_PER_SEC` documentation:
-  [https://en.cppreference.com/w/c/chrono/clock](/rltoken/EBeilplWvztMFkzUgOVZpg)
+  [https://en.cppreference.com/w/c/chrono/clock](https://en.cppreference.com/w/c/chrono/clock)
 * Intro to algorithm analysis / Big-O (conceptual):
-  [https://www.geeksforgeeks.org/analysis-algorithms-big-o-analysis/](/rltoken/D1W3dU2gs8yaj_FPvbu4HA)
+  [https://www.geeksforgeeks.org/analysis-algorithms-big-o-analysis/](https://www.geeksforgeeks.org/analysis-algorithms-big-o-analysis/)
 * Efficient code and sustainability (conceptual overview):
-  [https://hmnshudhmn24.medium.com/the-silent-byte-why-your-codes-carbon-footprint-matters-and-how-to-shrink-it-a434b7ef420c](/rltoken/D5Uh2s8koVRLeYPFL5fyaw)
+  [https://hmnshudhmn24.medium.com/the-silent-byte-why-your-codes-carbon-footprint-matters-and-how-to-shrink-it-a434b7ef420c](https://hmnshudhmn24.medium.com/the-silent-byte-why-your-codes-carbon-footprint-matters-and-how-to-shrink-it-a434b7ef420c)
 
 ---
 

@@ -12,8 +12,8 @@ Description
 
 **Read or watch**:
 
-- [0x0a - malloc & free - quick overview.pdf](/rltoken/jLHiF8lDWmdjL7HMjrsyKQ)
-- [Dynamic memory allocation in C - malloc calloc realloc free](/rltoken/q_SFo9w6mIBGMJk_1nzbVQ) (*stop at 6:50*)
+- [0x0a - malloc & free - quick overview.pdf](../../ressources-intranet/6319ded1203a.pdf)
+- [Dynamic memory allocation in C - malloc calloc realloc free](https://www.youtube.com/watch?v=xDVC3wKjS64) (*stop at 6:50*)
 
 **man or help**:
 
@@ -22,7 +22,7 @@ Description
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/GSBkjrDuNeB9hcLbz3RAjg), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -165,6 +165,8 @@ malloc((sizeof(char) * 10) + 1)
                   He who is not courageous enough to take risks will accomplish nothing in life
                   If you even dream of beating me you'd better wake up and apologize
                   It's not bragging if you can back it up
+                  It isn't the mountains ahead to climb that wear you out; it's the pebble in your shoe
+                  I will show you how great I am
 
               What kind of problem is it?
 
@@ -779,6 +781,226 @@ julien@ubuntu:~/0x0a. malloc, free$
 
     ×Recommended Sandboxes
 
+      5. It isn't the mountains ahead to climb that wear you out; it's the pebble in your shoe
+
+              #advanced
+
+    Write a function that concatenates all the arguments of your program.
+
+- Prototype: `char *argstostr(int ac, char **av);`
+- Returns `NULL` if `ac == 0` or `av == NULL`
+- Returns a pointer to a new string, or `NULL` if it fails
+- Each argument should be followed by a `\n` in the new string
+
+```
+julien@ubuntu:~/0x0a. malloc, free$ cat 100-main.c
+#include "main.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+/**
+ * main - check the code
+ *
+ * Return: Always 0.
+ */
+int main(int ac, char *av[])
+{
+	char *s;
+
+	s = argstostr(ac, av);
+	if (s == NULL)
+	{
+		return (1);
+	}
+	printf("%s", s);
+	free(s);
+	return (0);
+}
+julien@ubuntu:~/0x0a. malloc, free$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 100-main.c 100-argstostr.c -o args
+julien@ubuntu:~/0x0a. malloc, free$ ./args I will "show you" how great I am
+./args
+I
+will
+show you
+how
+great
+I
+am
+julien@ubuntu:~/0x0a. malloc, free$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: malloc_free
+            File: 100-argstostr.c
+
+      Score of the task
+
+              0
+
+            /9
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                5. It isn't the mountains ahead to climb that wear you out; it's the pebble in your shoe
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "5. It isn't the mountains ahead to climb that wear you out; it's the pebble in your shoe"
+
+    ×Recommended Sandboxes
+
+      6. I will show you how great I am
+
+              #advanced
+
+    Write a function that splits a string into words.
+
+- Prototype: `char **strtow(char *str);`
+- The function returns a pointer to an array of strings (words)
+- Each element of this array should contain a single word, null-terminated
+- The last element of the returned array should be `NULL`
+- Words are separated by spaces
+- Returns `NULL` if `str == NULL` or `str == ""`
+- If your function fails, it should return `NULL`
+
+```
+julien@ubuntu:~/0x0a. malloc, free$ cat 101-main.c
+#include "main.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+/**
+ * print_tab - Prints an array of string
+ * @tab: The array to print
+ *
+ * Return: nothing
+ */
+void print_tab(char **tab)
+{
+	int i;
+
+	for (i = 0; tab[i] != NULL; ++i)
+	{
+		printf("%s\n", tab[i]);
+	}
+}
+
+/**
+ * main - check the code
+ *
+ * Return: 1 if an error occurred, 0 otherwise
+ */
+int main(void)
+{
+	char **tab;
+
+	tab = strtow("      Best School         #cisfun      ");
+	if (tab == NULL)
+	{
+		printf("Failed\n");
+		return (1);
+	}
+	print_tab(tab);
+	return (0);
+}
+julien@ubuntu:~/0x0a. malloc, free$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 101-main.c 101-strtow.c -o strtow
+julien@ubuntu:~/0x0a. malloc, free$ ./strtow | cat -e
+Best$
+School$
+#cisfun$
+julien@ubuntu:~/0x0a. malloc, free$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: malloc_free
+            File: 101-strtow.c
+
+      Score of the task
+
+              0
+
+            /9
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                6. I will show you how great I am
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "6. I will show you how great I am"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -791,9 +1013,11 @@ julien@ubuntu:~/0x0a. malloc, free$
 
                   4
 
-            Task 0 of 4
+                  5
 
-      Done with the mandatory tasks? Unlock 2 advanced tasks now!
+                  6
+
+            Task 5 of 6
 
                        Previous project
 
@@ -824,5 +1048,17 @@ julien@ubuntu:~/0x0a. malloc, free$
               4. It's not bragging if you can back it up
 
                   7/7
+
+              5. It isn't the mountains ahead to climb that wear you out; it's the pebble in your shoe
+
+                  Advanced
+
+                  0/9
+
+              6. I will show you how great I am
+
+                  Advanced
+
+                  0/9
 
         ×Recommended User container

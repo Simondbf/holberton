@@ -5,12 +5,12 @@ https://intranet.hbtn.io/projects/2166
 
 **Read or watch**:
 
-- [stdarg.h](/rltoken/gyP9q81fzXR7FIeHScaKyw)
-- [Variadic Functions](/rltoken/ploSYGvJmS6umd87DoWk8w)
-- [Const Keyword](/rltoken/8IGI7fBTuIOm1T-2BAUDIg)
+- [stdarg.h](https://en.wikipedia.org/wiki/Stdarg.h)
+- [Variadic Functions](https://sourceware.org/glibc/manual/)
+- [Const Keyword](https://www.youtube.com/watch?v=1W4oyuOdXv8)
 
-<!-- - [C - Variable Arguments](/rltoken/sibNg6fqEJ5uw_wVx71K0Q)
-- [Functions with Variable Argument Lists in C using va_list](/rltoken/ZN6UY0wyqSA3twa7s9cN5Q) -->
+<!-- - [C - Variable Arguments](https://www.tutorialspoint.com/cprogramming/c_variable_arguments.htm)
+- [Functions with Variable Argument Lists in C using va_list](https://www.cprogramming.com/tutorial/c/lesson17.html) -->
 
 **man or help**:
 
@@ -18,7 +18,7 @@ https://intranet.hbtn.io/projects/2166
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/_r8i6_hyAB73kOu9A4N0sw), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -62,6 +62,7 @@ At the end of this project, you are expected to be able to [explain to anyone](/
                   To be is to be the value of a variable
                   One woman's constant is another woman's variable
                   To be is a to be the value of a variable
+                  Real programmers can write assembly code in any language
 
               What kind of problem is it?
 
@@ -433,6 +434,83 @@ julien@ubuntu:~/0x0f. Variadic functions$
 
     ×Recommended Sandboxes
 
+      4. Real programmers can write assembly code in any language
+
+              #advanced
+
+    Write a 64-bit program in assembly that prints `Hello, World`, followed by a new line.
+
+- You are only allowed to use the system call `write` (use `int` or `syscall`, not a call)
+- Your program will be compiled using `nasm` and `gcc` (as follows)
+
+```
+julien@ubuntu:~/0x0f. Variadic functions$ nasm -f elf64 100-hello_world.asm && gcc -no-pie -std=gnu89 100-hello_world.o -o hello
+julien@ubuntu:~/0x0f. Variadic functions$ ./hello
+Hello, World
+julien@ubuntu:~/0x0f. Variadic functions$
+```
+
+`Note:` GCC may display an error because it will soon remove this functionality from its environment. You can try to compile with
+
+```
+julien@ubuntu:~/0x0f. Variadic functions$ nasm -f elf64 100-hello_world.asm && ld -s -o 100-hello_world hello.o
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: variadic_functions
+            File: 100-hello_world.asm
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                4. Real programmers can write assembly code in any language
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "4. Real programmers can write assembly code in any language"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -443,9 +521,9 @@ julien@ubuntu:~/0x0f. Variadic functions$
 
                   3
 
-            Task 0 of 3
+                  4
 
-      Done with the mandatory tasks? Unlock 1 advanced task now!
+            Task 4 of 4
 
                        Previous project
 
@@ -472,5 +550,11 @@ julien@ubuntu:~/0x0f. Variadic functions$
               3. To be is a to be the value of a variable
 
                   9/9
+
+              4. Real programmers can write assembly code in any language
+
+                  Advanced
+
+                  0/5
 
         ×Recommended User container

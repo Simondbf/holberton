@@ -18,7 +18,7 @@
       <script src="/assets/application-ce25d5dde99c59ceabd1d4abaf164cc74384ba3d562b048d661323f2304b0d4d.js"></script>
       <link rel="icon" type="image/x-icon" href="/favicon.ico" />
       <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="M-luSN-ps9-YSAuoyz2qh5ewAorMvceIVnmPPWlfemJaCkWgxtTKo1j3qvSYk_KWwXy1yupJoxBwgjw7VZTxBQ" />
+<meta name="csrf-token" content="3xp_spc8ecJkxydbyKzyLnk8m9xD3mOz2olzpmETMN22-VRajkEAvqR4hgebAqo_L_AsnGUqByv8csCgXdi7ug" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png">
       <!-- Google OAuth -->
         <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -273,7 +273,7 @@
       title="My Profile">
       <a href="/users/my_profile">
           <div class="image ">
-            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T103338Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9087c08b2b073820eed1a50c5bd23fdb9f118b1499af8b16d5b8b0c1edff9a60')"></div>
           </div>
 
         <div class="visible-xs">My Profile</div>
@@ -436,7 +436,7 @@
       title="My Profile">
       <a href="/users/my_profile">
           <div class="image ">
-            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T093245Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=4bd7cbc2dd9e4a04a2271a149301f94820e1ae16ecd303d75aeda30f09a80f88')"></div>
+            <div class="inner" style="background-image: url('https://s3.eu-west-3.amazonaws.com/hbtn.intranet/users/photos/000/015/556/thumb/.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T103338Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=9087c08b2b073820eed1a50c5bd23fdb9f118b1499af8b16d5b8b0c1edff9a60')"></div>
           </div>
 
         <div class="visible-xs">My Profile</div>
@@ -489,7 +489,7 @@ julien@ubuntu:~/c/malloc$
 </code></pre>
 <p>In the above example, the arguments and the local variables are stored automatically in memory when the function is called. The program reserves space and uses it without you having to think about it.</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/5e99f98d12baed10.PNG" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/e0deb0bce8138ee6.PNG" alt="" loading='lazy' style="" /></p>
 
 <p>By default, the memory used to store those variables can be read and written.
 When the program leaves the function, the memory used for all the above variables is released for future use. </p>
@@ -534,11 +534,11 @@ julien@ubuntu:~/c/malloc$
 </code></pre>
 <p>In the above example, the variable <code>str</code> is a pointer to a char, that is initialized to the address of the first character of the string &ldquo;School&rdquo;. But the memory storing the string &ldquo;School&rdquo; is read-only, and will also not be released when the function returns. This is the state of the memory after the line <code>str = &quot;School&quot;;</code> is executed (in red: read-only memory):</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/e62de0c6d7b7dbb3.png" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/29942c275030a20a.png" alt="" loading='lazy' style="" /></p>
 
 <p>And this is the state of the memory after the function returns:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/b3964affadadbef2.png" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/87bd8fb78a0250c7.png" alt="" loading='lazy' style="" /></p>
 
 <p>Note that when using the notation: <code>char s[] = &quot;School&quot;</code>, the array <code>s</code> holds a <strong>copy</strong> of the string <code>&quot;School&quot;</code>. So it is possible to modify this copy.</p>
 <pre><code>julien@ubuntu:~/c/malloc$ cat print_school.c 
@@ -574,13 +574,13 @@ julien@ubuntu:~/c/malloc$
 </code></pre>
 <p>This is the memory before the call to <code>print_school</code>:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/dd5c8423536b99cb.png" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/06a54cbe211adffb.png" alt="" loading='lazy' style="" /></p>
 
 <p>Note that the string <code>&quot;School&quot;</code> is always present in the memory. We will see why later.</p>
 
 <p>This is the memory right before the line <code>str[0] = &#39;s&#39;;</code> is executed:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/e9c76af7c42db56d.png" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/7047c4f352c9147e.png" alt="" loading='lazy' style="" /></p>
 
 <p>Note the differences:</p>
 
@@ -591,7 +591,7 @@ julien@ubuntu:~/c/malloc$
 
 <p>And this is the memory state when the program leaves the function <code>print_school</code>:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/7476f6cdb851d71b.png" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/60bd4b5edd560dc2.png" alt="" loading='lazy' style="" /></p>
 
 <p>Note, again, that the string <code>&quot;School&quot;</code> is still present in the memory.</p>
 
@@ -710,11 +710,11 @@ julien@ubuntu:~/c/malloc$
 </code></pre>
 <p>This is what the memory would look like before the function <code>m</code> returns:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/f77e2305d0837995.PNG" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/ce0ba32630e1285c.PNG" alt="" loading='lazy' style="" /></p>
 
 <p>And this will be the state of the memory after the function <code>m</code> returns:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/2063ac857ea2a0a6.PNG" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/a3e909d27dc43cad.PNG" alt="" loading='lazy' style="" /></p>
 
 <p><strong>The memory is not initialized</strong></p>
 
@@ -802,7 +802,7 @@ int main(void)
 
 <h4>Valgrind</h4>
 
-<p>When writing big and complex programs, it is not always easy to keep track of all allocated and deallocated memory. We can use the program <a href="/rltoken/0yjuhaU3zJ_eBUxiko08WA" title="Valgrind" target="_blank">Valgrind</a> in order to ensure we are freeing all allocated memory. It is a programming tool for memory debugging, memory leak detection, and profiling.</p>
+<p>When writing big and complex programs, it is not always easy to keep track of all allocated and deallocated memory. We can use the program <a href="https://valgrind.org/" title="Valgrind" target="_blank">Valgrind</a> in order to ensure we are freeing all allocated memory. It is a programming tool for memory debugging, memory leak detection, and profiling.</p>
 <pre><code>julien@ubuntu:~/c/malloc$ cat malloc_mem.c
 #include <stdio.h>
 #include <stdlib.h>
@@ -1093,7 +1093,7 @@ julien@ubuntu:~/c/strings$ ./ps
 school
 julien@ubuntu:~/c/strings$ 
 </code></pre>
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/d265c3c22f26bec3.gif" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/22c60d193b7ef072.gif" alt="" loading='lazy' style="" /></p>
 
 <p>So how does the program know what to print, without actually using the string? Well, sometimes (actually more often than you think), the compiler will optimize your code and modify it, without telling you. Let&rsquo;s analyse what happens with <code>objdump</code>:</p>
 <pre><code>julien@ubuntu:~/c/strings$ objdump -d -Mintel ps
@@ -1154,7 +1154,7 @@ ps:     file format elf64-x86-64
 </code></pre>
 <p><code>4005ad:    48 b8 48 6f 6c 62 65    movabs rax,0x6f747265626c6f48</code> is where the trick happens. The program moves the value <code>0x6f747265626c6f48</code> into the 64-bit register <code>rax</code>, and then copies this value on the stack, at the address where the array <code>str</code> is stored (<code>4005b7:   48 89 45 e0             mov    QWORD PTR [rbp-0x20],rax</code>). Note that the value <code>0x6f747265626c6f48</code> takes 8 bytes in memory. As a result, this is what the memory looks like after the execution of <code>mov    QWORD PTR [rbp-0x20],rax</code>:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/9af67f92fb5c887e.PNG" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/257a36bf58bfb9b7.PNG" alt="" loading='lazy' style="" /></p>
 
 <p>Since <code>str</code> is an array of <code>char</code>, those bytes stored in <code>str</code> will be used as ASCII values of chars. Looking quickly at the ASCII table (<code>man ascii</code>), we can translate this into chars:</p>
 
@@ -1180,11 +1180,11 @@ ps:     file format elf64-x86-64
 
 <p>After the execution of the line <code>mov    WORD PTR [rbp-0x18],0x6e</code>, the memory looks like this:</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/a8d06514fc23eca8.PNG" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/7f30bf53f617dbfb.PNG" alt="" loading='lazy' style="" /></p>
 
 <p>And you have the complete string <code>Holberton</code> stored in the array. In other words, it is possible that a string is stored as &ldquo;code&rdquo; and not as &ldquo;data&rdquo; in your executable.</p>
 
-<p><img src="file:///D:/AI/intranet-holberton/export/images-cours/a198d91a7b4da65e.gif" alt="" loading='lazy' style="" /></p>
+<p><img src="file:///D:/Outils Windows/Bureau/intranet-holberton/export/images-cours/e513536419a33ae1.gif" alt="" loading='lazy' style="" /></p>
 
 <p><strong>HolbertoH</strong></p>
 

@@ -26,12 +26,12 @@ By the end of this project, learners will be able to:
 
 ### Resources
 
-* [Scratch Official Website](/rltoken/TvfBv7Mh2WWohD7kDTZJCQ)
-* [Getting Started with Scratch (MIT Guide)](/rltoken/_o590sVQ8VAFTa5o8jC2ow)
-* [Scratch Wiki – Motion Blocks](/rltoken/3c7xvGxHcwJrJFgJarrHvg)
-* [Scratch Wiki – Looks Blocks](/rltoken/p6EAqeE46EKyCh2tGlCneQ)
-* [Scratch Wiki – Control Blocks](/rltoken/VWkKstayhLRPSo9j-1YcAg)
-* [Scratch Wiki – Event Blocks](/rltoken/5P1KvNUZKYbYB8_x3mrqJQ)
+* [Scratch Official Website](https://scratch.mit.edu/)
+* [Getting Started with Scratch (MIT Guide)](https://sip.scratch.mit.edu/wp-content/uploads/2020/06/Getting-Started-With-Scratch-3.0.pdf)
+* [Scratch Wiki – Motion Blocks](https://en.scratch-wiki.info/wiki/Motion_Blocks)
+* [Scratch Wiki – Looks Blocks](https://en.scratch-wiki.info/wiki/Looks_Blocks)
+* [Scratch Wiki – Control Blocks](https://en.scratch-wiki.info/wiki/Control_Blocks)
+* [Scratch Wiki – Event Blocks](https://en.scratch-wiki.info/wiki/Event_Blocks)
 
     Tasks
 
@@ -75,11 +75,11 @@ Learning to navigate it efficiently is essential for building and debugging futu
 
 **Further reading:**
 
-* [Scratch Interface Overview (Scratch Wiki)](/rltoken/QVirZBZtGlNwR4eOYXnPfw)
+* [Scratch Interface Overview (Scratch Wiki)](https://en.scratch-wiki.info/wiki/Scratch_3.0_Interface)
 
 **Instructions:**
 
-1. Open [Scratch Online Editor](/rltoken/VkUB7QYBbbAZkn1qRr3O9Q).
+1. Open [Scratch Online Editor](https://scratch.mit.edu/projects/editor).
 2. Identify and explore:
 
    * **Stage** – where the animation plays.
@@ -121,8 +121,8 @@ You’ll also learn the concept of **events** — in this case, the “green fla
 
 **Further reading:**
 
-* [Scratch Wiki – Motion Category](/rltoken/3c7xvGxHcwJrJFgJarrHvg)
-* [Scratch Wiki – Looks Category](/rltoken/p6EAqeE46EKyCh2tGlCneQ)
+* [Scratch Wiki – Motion Category](https://en.scratch-wiki.info/wiki/Motion_Blocks)
+* [Scratch Wiki – Looks Category](https://en.scratch-wiki.info/wiki/Looks_Blocks)
 
 **Instructions:**
 
@@ -203,7 +203,7 @@ Most programs combine multiple entities (sprites) interacting with each other. B
 
 **Further reading:**
 
-* [Scratch Wiki – Backdrops](/rltoken/miB8IET04rnkF9ZoGgoXIA)
+* [Scratch Wiki – Backdrops](https://en.scratch-wiki.info/wiki/Backdrops)
 
 **Instructions:**
 
@@ -244,7 +244,7 @@ Sharing allows for peer feedback and collaboration, two key skills in our learni
 
 **Further reading:**
 
-* [Scratch Wiki – Sharing Projects](/rltoken/d_sUlGk1MmbsvjCC2ZQm-A)
+* [Scratch Wiki – Sharing Projects](https://en.scratch-wiki.info/wiki/Sharing)
 
 **Instructions:**
 
@@ -286,7 +286,7 @@ In Scratch, **event-based programming** allows your sprite to respond to differe
 
 **Further reading:**
 
-* [Scratch Wiki – Event-Based Programming](/rltoken/BBj5TUUOlC-p8v4gWGgiwA)
+* [Scratch Wiki – Event-Based Programming](https://en.scratch-wiki.info/wiki/Event-Based_Programming)
 
 **Instructions:**
 

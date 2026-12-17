@@ -25,11 +25,11 @@ By the end of this project, you will be able to:
 
 ## Resources
 
-- [Guide to Prompt Engineering](/rltoken/D5xgvN-4h55vmPaAN0bDQw)
-- [OpenAi Best practice prompting](/rltoken/e-S_xBlXh33IrUH77cWoNA)
-- [Comprehensive Guide to Prompt Engineering Techniques](/rltoken/5VaGjC54hOCZb6wpeYT1nA)
-- [Master Prompt Engineering in 5 Minutes](/rltoken/D2fIADo4na4VE_txqe_n8A)
-- [Prompt engineering essentials (9min)](/rltoken/DcrV0cj0qtxcX6EazIOXVw)
+- [Guide to Prompt Engineering](https://www.ibm.com/think/prompt-engineering)
+- [OpenAi Best practice prompting](https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt)
+- [Comprehensive Guide to Prompt Engineering Techniques](https://claude.ai/public/artifacts/d3981927-4a8c-4e95-bc61-12c64cc10132)
+- [Master Prompt Engineering in 5 Minutes](https://www.youtube.com/watch?v=kOs8H4j0cFg)
+- [Prompt engineering essentials (9min)](https://www.youtube.com/watch?v=LAF-lACf2QY)
 
     Tasks
 

@@ -8,14 +8,14 @@ Description
 
 **Read or watch**:
 
-- [Arguments to main](/rltoken/ro9HSskzyAhNpzdcVhdVWw)
-- [argc and argv](/rltoken/zjdRHZTL-ImDCnGuMfHYfA)
-- [What does argc and argv mean?](/rltoken/RT0y1HPM-AChT_JQedpdaA)
-- [how to compile with unused variables](/rltoken/GvQNF9qKoUuY1t0U1AsetA)
+- [Arguments to main](https://publications.gbdirect.co.uk//c_book/chapter10/arguments_to_main.html)
+- [argc and argv](http://crasseux.com/books/ctutorial/argc-and-argv.html)
+- [What does argc and argv mean?](https://www.youtube.com/watch?v=aP1ijjeZc24)
+- [how to compile with unused variables](https://www.google.com/webhp?q=unused+variable+C)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/mixi0RLDGmKIaS1nqcn0xg), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -178,6 +178,7 @@ $ ./argv "My School is fun"
                   The best argument against democracy is a five-minute conversation with the average voter
                   Neither irony nor sarcasm is argument
                   To infinity and beyond
+                  Minimal Number of Coins for Change
 
               What kind of problem is it?
 
@@ -571,6 +572,89 @@ julien@ubuntu:~/argc, argv$
 
     ×Recommended Sandboxes
 
+      5. Minimal Number of Coins for Change
+
+              #advanced
+
+    Write a program that prints the minimum number of coins to make change for an amount of money.
+
+- Usage: `./change cents`
+- where `cents` is the amount of cents you need to give back
+- if the number of arguments passed to your program is not exactly `1`, print `Error`, followed by a new line, and return `1`
+- you should use `atoi` to parse the parameter passed to your program
+- If the number passed as the argument is negative, print `0`, followed by a new line
+- You can use an unlimited number of coins of values 25, 10, 5, 2, and 1 cent
+
+```
+julien@ubuntu:~/argc, argv$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 100-change.c -o change
+julien@ubuntu:~/argc, argv$ ./change
+Error
+julien@ubuntu:~/argc, argv$ ./change 10
+1
+julien@ubuntu:~/argc, argv$ ./change 100
+4
+julien@ubuntu:~/argc, argv$ ./change 101
+5
+julien@ubuntu:~/argc, argv$ ./change 13
+3
+julien@ubuntu:~/argc, argv$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: argc_argv
+            File: 100-change.c
+
+      Score of the task
+
+              0
+
+            /9
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                5. Minimal Number of Coins for Change
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "5. Minimal Number of Coins for Change"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -583,9 +667,9 @@ julien@ubuntu:~/argc, argv$
 
                   4
 
-            Task 0 of 4
+                  5
 
-      Done with the mandatory tasks? Unlock 1 advanced task now!
+            Task 5 of 5
 
                        Previous project
 
@@ -616,5 +700,11 @@ julien@ubuntu:~/argc, argv$
               4. To infinity and beyond
 
                   8/8
+
+              5. Minimal Number of Coins for Change
+
+                  Advanced
+
+                  0/9
 
         ×Recommended User container

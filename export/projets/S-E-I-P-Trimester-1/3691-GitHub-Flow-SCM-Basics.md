@@ -41,27 +41,27 @@ You are expected to use the following official references during the workshop:
 ### **Git & GitHub Documentation**
 
 * **GitHub Flow (official guide)**
-  [https://docs.github.com/en/get-started/using-github/github-flow](/rltoken/zwLnbeXKzK-R9v3H0ZgEtA)
+  [https://docs.github.com/en/get-started/using-github/github-flow](https://docs.github.com/en/get-started/using-github/github-flow)
 * **Forking a Repository**
-  [https://docs.github.com/en/get-started/quickstart/fork-a-repo](/rltoken/vM2pmBaAYXU0q8PcUznYTg)
+  [https://docs.github.com/en/get-started/quickstart/fork-a-repo](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
 * **Managing Branches**
-  [https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell](/rltoken/U2dHvEe8Q-5sm0pCsqobog)
+  [https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
 * **Creating and Managing Pull Requests**
-  [https://docs.github.com/en/pull-requests](/rltoken/-b_Q4rDEmHn43qakVPJzAw)
+  [https://docs.github.com/en/pull-requests](https://docs.github.com/en/pull-requests)
 * **Editing Files in GitHub**
-  [https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files](/rltoken/NHpwadp73mWdHuvvX7Zw9A)
+  [https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files)
 
 ### **Conflict Resolution**
 
 * **Resolving Merge Conflicts**
-  [https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts](/rltoken/yqqGk7OFFNotzdIbgH_VsA)
+  [https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests)
 
 ### **Releases and Version Tags**
 
 * **Semantic Versioning (SemVer)**
-  [https://semver.org/](/rltoken/wKVuQivG3JoM0JQkpf3Nvg)
+  [https://semver.org/](https://semver.org/)
 * **Creating Releases**
-  [https://docs.github.com/en/repositories/releasing-projects-on-github](/rltoken/OdC6SCsOwaUVIqlG7Gp3HQ)
+  [https://docs.github.com/en/repositories/releasing-projects-on-github](https://docs.github.com/en/repositories/releasing-projects-on-github)
 
 ---
 
@@ -1055,7 +1055,7 @@ You must complete **all** of the following requirements.
 
 Read the Semantic Versioning specification at:
 
-* [https://semver.org/](/rltoken/wKVuQivG3JoM0JQkpf3Nvg)
+* [https://semver.org/](https://semver.org/)
 
 Consider the following facts about the state of your project:
 

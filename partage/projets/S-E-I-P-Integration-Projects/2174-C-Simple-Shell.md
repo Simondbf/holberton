@@ -13,15 +13,15 @@ Write a simple UNIX command interpreter.
 
 ![Shell](https://s3.eu-west-3.amazonaws.com/hbtn.intranet.project.files/holbertonschool-low_level_programming/235/shell.jpeg)
 
-*^ "The Gates of Shell", by [Spencer Cheng](/rltoken/IBAW_i8ptSNg3Sf5hMLSJQ), featuring [Julien Barbier](/rltoken/YinaOdtW8C_NL3NlSD1Jdg)*
+*^ "The Gates of Shell", by [Spencer Cheng](https://twitter.com/x/migrate?tok=eyJlIjoiL3NwZW5jZXJoY2hlbmcvc3RhdHVzLzg1NTEwNDYzNTA2OTA1NDk3NyIsInQiOjE3MTU5NjI3NTd9vMWbDyDvMj7Ajvgs7jm9qQ%3D%3D), featuring [Julien Barbier](https://twitter.com/julienbarbier42)*
 
 ## Resources
 
 **Read or watch**:
 
-- [Unix shell](/rltoken/McTQ6qvcqZZQlZtZdjdVnQ)
-- [Thompson shell](/rltoken/FLRzIA3zLln5XV7erPHgsQ)
-- [Ken Thompson](/rltoken/Pzs_A3Wo6LTHE8WX_uKiWg)
+- [Unix shell](https://en.wikipedia.org/wiki/Unix_shell)
+- [Thompson shell](https://en.wikipedia.org/wiki/Thompson_shell)
+- [Ken Thompson](https://en.wikipedia.org/wiki/Ken_Thompson)
 - **Everything you need to know to start coding your own shell** concept page
 
 **man or help**:
@@ -30,7 +30,7 @@ Write a simple UNIX command interpreter.
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/fmCgGY50xkpiN1RkCWnLYA), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -61,7 +61,7 @@ At the end of this project, you are expected to be able to [explain to anyone](/
 - Your shell should not have any memory leaks
 - No more than 5 functions per file
 - All your header files should be include guarded
-- Use system calls only when you need to ([why?](/rltoken/rp53OodD6JzhS5Cv4DHkxQ))
+- Use system calls only when you need to ([why?](https://www.quora.com/Why-are-system-calls-expensive-in-operating-systems))
 
 ### GitHub
 **There should be one project repository per group. If you clone/fork/whatever a project repository with the same name before the second deadline, you risk a 0% score.**
@@ -192,6 +192,22 @@ After the deadline, you will need to fork the repository if it's not on your Git
                   Simple shell 0.3
                   Simple shell 0.4
                   Simple shell 1.0
+                  What happens when you type `ls -l *.c` in the shell
+                  Test suite
+                  Simple shell 0.1.1
+                  Simple shell 0.2.1
+                  Simple shell 0.4.1
+                  Simple shell 0.4.2
+                  setenv, unsetenv
+                  cd
+                  ;
+                  && and ||
+                  alias
+                  Variables
+                  Comments
+                  help
+                  history
+                  File as input
 
               What kind of problem is it?
 
@@ -210,7 +226,7 @@ After the deadline, you will need to fork the repository if it's not on your Git
 
     - Write a `README`
 - Write a `man` for your shell.
-- You should have an `AUTHORS` file at the root of your repository, listing all individuals having contributed content to the repository. Format, see [Docker](/rltoken/OkJnESwrC-LyYFtCyn7Axg)
+- You should have an `AUTHORS` file at the root of your repository, listing all individuals having contributed content to the repository. Format, see [Docker](https://github.com/moby/moby/blob/master/AUTHORS)
 
         Repo:
 
@@ -581,6 +597,823 @@ julien@ubuntu:~/shell$
 
     ×Recommended Sandboxes
 
+      7. What happens when you type `ls -l *.c` in the shell
+
+              #advanced
+
+    Write a blog post describing step by step what happens when you type `ls -l *.c` and hit Enter in a shell.
+Try to explain every step you know of, going in as much details as you can, give examples and draw diagrams when needed.
+You should merge your previous knowledge of the shell with the specifics of how it works under the hoods (including syscalls).
+
+- Have at least one picture, at the top of the blog post
+- Publish your blog post on Medium or LinkedIn
+- Share your blog post at least on LinkedIn
+- Only one blog post by team
+- The blog post must be done and published before the first deadline (it will be part of the manual review)
+- Please, remember that these blogs must be written in English to further your technical ability in a variety of settings
+
+When done, please add all urls below (blog post, LinkedIn post, etc.)
+
+      Score of the task
+
+              0
+
+            /30
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+          Add URLs here:
+
+                Save
+
+        ×
+        Students who are done with "7. What happens when you type `ls -l *.c` in the shell"
+
+      8. Test suite
+
+              #advanced
+
+    Contribute to a test suite for your shell.
+
+This is a task shared by everyone in the class.
+
+- Every team (who contributed) will get the same score for this task (The repository owner will not get more points)
+- You have to be pro-active and agree on one and unique repository to use for the test suite
+- Please provide the link to the repository you contributed to
+- Your contribution must be relevant (Correcting typos is nice and always appreciated on the open source sphere, but we won't consider this a contribution at this point, **unless** it fixes a bug)
+
+Guidelines for your test suite repository:
+
+- The test suite should cover every tasks from `0.` to `20.`
+- The test suite should cover every regular cases (many different examples) and possible edge cases
+- The entire class should work on the same test suite. Use only one repository (don't forget the `README.md` file)
+- Start adding tests ASAP and not just before the deadline in order to help everyone from day 0
+- You can take (or fork) inspiration from [this example](https://github.com/hs-hq/0x15.c/), but it is not mandatory to follow this format/way
+- Adopt a style and be consistent. You can, for example, follow this [style guide](https://google.github.io/styleguide/shell.xml). If you choose a style that already exists, add it to the `README.md` in a style section. If you write your own, create a Wiki page attached to the project and refer to it in the `README.md` style section.
+  - If you choose to use [this code](https://github.com/hs-hq/0x15.c/), make sure to update the style accordingly
+- You should have an `AUTHORS` file, listing all individuals having contributed content to the repository. Format, see [Docker](https://github.com/moby/moby/blob/master/AUTHORS)
+
+**Go teams!**
+
+      Score of the task
+
+              0
+
+            /54
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+          Add URLs here:
+
+                Save
+
+        ×
+        Students who are done with "8. Test suite"
+
+      9. Simple shell 0.1.1
+
+              #advanced
+
+    Simple shell 0.1 +
+
+- Write your own `getline` function
+- Use a buffer to read many chars at once and call the least possible the `read` system call
+- You will need to use `static` variables
+- You are not allowed to use `getline`
+
+You don't have to:
+
+- be able to move the cursor
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /3
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "9. Simple shell 0.1.1"
+
+    ×Recommended Sandboxes
+
+      10. Simple shell 0.2.1
+
+              #advanced
+
+    Simple shell 0.2 +
+
+- You are not allowed to use `strtok`
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /1
+
+              pt
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "10. Simple shell 0.2.1"
+
+    ×Recommended Sandboxes
+
+      11. Simple shell 0.4.1
+
+              #advanced
+
+    Simple shell 0.4 +
+
+- handle arguments for the built-in `exit`
+- Usage: `exit status`, where `status` is an integer used to exit the shell
+
+```
+julien@ubuntu:~/shell$ ./shell_0.4.1
+$ exit 98
+julien@ubuntu:~/shell$ echo $?
+98
+julien@ubuntu:~/shell$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /6
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "11. Simple shell 0.4.1"
+
+    ×Recommended Sandboxes
+
+      12. Simple shell 0.4.2
+
+              #advanced
+
+    Simple shell 0.4 +
+
+- Handle `Ctrl+C`: your shell should not quit when the user inputs `^C`
+
+man 2 `signal`.
+
+```
+julien@ubuntu:~/shell$ ./shell_0.4.2
+$ ^C
+$ ^C
+$ ^C
+$ ls /var
+backups  cache	crash  lib  local  lock  log  mail  metrics  opt  run  snap  spool  tmp
+$ ^C
+$ ^C
+$ ^C
+$ exit
+julien@ubuntu:~/shell$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /15
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+        ×
+        Students who are done with "12. Simple shell 0.4.2"
+
+      13. setenv, unsetenv
+
+              #advanced
+
+    Simple shell 1.0 +
+
+Implement the `setenv` and `unsetenv` builtin commands
+
+- `setenv`
+    - Initialize a new environment variable, or modify an existing one
+    - Command syntax: `setenv VARIABLE VALUE`
+    - Should print something on stderr on failure
+- `unsetenv`
+    - Remove an environment variable
+    - Command syntax: `unsetenv VARIABLE`
+    - Should print something on stderr on failure
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "13. setenv, unsetenv"
+
+    ×Recommended Sandboxes
+
+      14. cd
+
+              #advanced
+
+    Simple shell 1.0 +
+
+Implement the builtin command `cd`:
+
+- Changes the current directory of the process.
+- Command syntax: `cd [DIRECTORY]`
+- If no argument is given to `cd` the command must be interpreted like `cd $HOME`
+- You have to handle the command `cd -`
+- You have to update the environment variable `PWD` when you change directory
+
+`man chdir`, `man getcwd`
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /9
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "14. cd"
+
+    ×Recommended Sandboxes
+
+      15. ;
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Handle the commands separator `;`
+
+```
+alex@~$ ls /var ; ls /var
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$ ls /hbtn ; ls /var
+ls: cannot access /hbtn: No such file or directory
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$ ls /var ; ls /hbtn
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+ls: cannot access /hbtn: No such file or directory
+alex@~$ ls /var ; ls /hbtn ; ls /var ; ls /var
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+ls: cannot access /hbtn: No such file or directory
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /6
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "15. ;"
+
+    ×Recommended Sandboxes
+
+      16. && and ||
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Handle the `&&` and `||` shell logical operators
+
+```
+alex@~$ ls /var && ls /var
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$ ls /hbtn && ls /var
+ls: cannot access /hbtn: No such file or directory
+alex@~$ ls /var && ls /var && ls /var && ls /hbtn
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+ls: cannot access /hbtn: No such file or directory
+alex@~$ ls /var && ls /var && ls /var && ls /hbtn && ls /hbtn
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+ls: cannot access /hbtn: No such file or directory
+alex@~$
+alex@~$ ls /var || ls /var
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$ ls /hbtn || ls /var
+ls: cannot access /hbtn: No such file or directory
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$ ls /hbtn || ls /hbtn || ls /hbtn || ls /var
+ls: cannot access /hbtn: No such file or directory
+ls: cannot access /hbtn: No such file or directory
+ls: cannot access /hbtn: No such file or directory
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$ ls /hbtn || ls /hbtn || ls /hbtn || ls /var || ls /var
+ls: cannot access /hbtn: No such file or directory
+ls: cannot access /hbtn: No such file or directory
+ls: cannot access /hbtn: No such file or directory
+backups  cache  crash  lib  local  lock  log  mail  metrics  opt  run  spool  tmp
+alex@~$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /19
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "16. && and ||"
+
+    ×Recommended Sandboxes
+
+      17. alias
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Implement the `alias` builtin command
+- Usage: `alias [name[='value'] ...]`
+    - `alias`: Prints a list of all aliases, one per line, in the form `name='value'`
+    - `alias name [name2 ...]`: Prints the aliases `name`, `name2`, etc 1 per line, in the form `name='value'`
+    - `alias name='value' [...]`: Defines an alias for each `name` whose `value` is given. If `name` is already an alias, replaces its value with `value`
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /8
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "17. alias"
+
+    ×Recommended Sandboxes
+
+      18. Variables
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Handle variables replacement
+- Handle the `$?` variable
+- Handle the `$$` variable
+
+```
+julien@ubuntu:~/shell$ ./hsh
+$ ls /var
+backups  cache	crash  lib  local  lock  log  mail  metrics  opt  run  snap  spool  tmp
+$ echo $?
+0
+$ echo $$
+5104
+$ echo $PATH
+/home/julien/bin:/home/julien/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+$ exit
+julien@ubuntu:~/shell$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /8
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "18. Variables"
+
+    ×Recommended Sandboxes
+
+      19. Comments
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Handle comments (`#`)
+
+```
+julien@ubuntu:~/shell$ sh
+$ echo $$ # ls -la
+5114
+$ exit
+julien@ubuntu:~/shell$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "19. Comments"
+
+    ×Recommended Sandboxes
+
+      20. help
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Implement the `help` built-in
+- Usage: `help [BUILTIN]`
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /18
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+        ×
+        Students who are done with "20. help"
+
+      21. history
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Implement the history built-in, without any argument
+- The `history` built-in displays the history list, one command by line, preceded with line numbers (starting at `0`)
+- On `exit`, write the entire history, without line numbers, to a file named `.simple_shell_history` in the directory `$HOME`
+- When the shell starts, read the file `.simple_shell_history` in the directory `$HOME` if it exists, and set the first line number to the total number of lines in the file modulo `4096`
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /17
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+        ×
+        Students who are done with "21. history"
+
+      22. File as input
+
+              #advanced
+
+    Simple shell 1.0 +
+
+- Usage: `simple_shell [filename]`
+- Your shell can take a file as a command line argument
+- The file contains all the commands that your shell should run before exiting
+- The file should contain one command per line
+- In this mode, the shell should not print a prompt and should not read from `stdin`
+
+        Repo:
+
+          GitHub repository: holbertonschool-simple_shell
+
+      Score of the task
+
+              0
+
+            /4
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+        ×
+        Students who are done with "22. File as input"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -597,9 +1430,39 @@ julien@ubuntu:~/shell$
 
                   6
 
-            Task 0 of 6
+                  7
 
-      Done with the mandatory tasks? Unlock 16 advanced tasks now!
+                  8
+
+                  9
+
+                  10
+
+                  11
+
+                  12
+
+                  13
+
+                  14
+
+                  15
+
+                  16
+
+                  17
+
+                  18
+
+                  19
+
+                  20
+
+                  21
+
+                  22
+
+            Task 0 of 22
 
                        Previous project
 
@@ -634,5 +1497,101 @@ julien@ubuntu:~/shell$
               6. Simple shell 1.0
 
                   0/3
+
+              7. What happens when you type `ls -l *.c` in the shell
+
+                  Advanced
+
+                  0/30
+
+              8. Test suite
+
+                  Advanced
+
+                  0/54
+
+              9. Simple shell 0.1.1
+
+                  Advanced
+
+                  0/3
+
+              10. Simple shell 0.2.1
+
+                  Advanced
+
+                  0/1
+
+              11. Simple shell 0.4.1
+
+                  Advanced
+
+                  0/6
+
+              12. Simple shell 0.4.2
+
+                  Advanced
+
+                  0/15
+
+              13. setenv, unsetenv
+
+                  Advanced
+
+                  0/7
+
+              14. cd
+
+                  Advanced
+
+                  0/9
+
+              15. ;
+
+                  Advanced
+
+                  0/6
+
+              16. && and ||
+
+                  Advanced
+
+                  0/19
+
+              17. alias
+
+                  Advanced
+
+                  0/8
+
+              18. Variables
+
+                  Advanced
+
+                  0/8
+
+              19. Comments
+
+                  Advanced
+
+                  0/5
+
+              20. help
+
+                  Advanced
+
+                  0/18
+
+              21. history
+
+                  Advanced
+
+                  0/17
+
+              22. File as input
+
+                  Advanced
+
+                  0/4
 
         ×Recommended User container

@@ -68,7 +68,7 @@ You are expected to consult documentation and external references as part of the
 ### Required
 
 * **Valgrind User Manual**
-  [https://valgrind.org/docs/manual/manual.html](/rltoken/XxBUQisSys31hoVchAvDbA)
+  [https://valgrind.org/docs/manual/manual.html](https://valgrind.org/docs/manual/manual.html)
 
 * **CERT C Coding Standard – Memory Management (selected sections)**
   [https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/memory-management-mem/mem30-c/)

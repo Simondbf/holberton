@@ -10,15 +10,15 @@ Description
 
 **Read or watch**:
 
-- [Everything you need to know to start with C.pdf](/rltoken/84REXk5PZpCHvpqRhygpAw) (*You do not have to learn everything in there yet, but make sure you read it entirely first*)
-- [Dennis Ritchie](/rltoken/z_bMXWzGREPdNusi75hIaA)
-- ["C" Programming Language: Brian Kernighan](/rltoken/ALlxQP48pUddRMMOU9IYrw)
-- [Why C Programming Is Awesome](/rltoken/jeQhdiiq4EemF-jlzBCHKw)
-- [Learning to program in C part 1](/rltoken/y-sbT9uSCGF6ml1ZPOvyJg)
-- [Learning to program in C part 2](/rltoken/r3mDdJIpJHmu4TdJBV95gQ)
-- [Understanding C program Compilation Process](/rltoken/tjRducuDVR9ftHsOFxdYmw)
-- [Betty Coding Style](/rltoken/GG06ebtkejkhoyCOjx1S6w)
-- [Linus Torvalds on C vs. C++](/rltoken/fXapDTlCYs_KsVAJhxfz6A) (*Look at only after you finish consuming the other resources*)
+- [Everything you need to know to start with C.pdf](../../ressources-intranet/96eff1cf443e.pdf) (*You do not have to learn everything in there yet, but make sure you read it entirely first*)
+- [Dennis Ritchie](https://en.wikipedia.org/wiki/Dennis_Ritchie)
+- ["C" Programming Language: Brian Kernighan](https://www.youtube.com/watch?v=de2Hsvxaf8M)
+- [Why C Programming Is Awesome](https://www.youtube.com/watch?v=smGalmxPVYc)
+- [Learning to program in C part 1](https://www.youtube.com/watch?v=rk2fK2IIiiQ)
+- [Learning to program in C part 2](https://www.youtube.com/watch?v=FwpP_MsZWnU)
+- [Understanding C program Compilation Process](https://www.youtube.com/watch?v=VDslRumKvRA)
+- [Betty Coding Style](https://github.com/hs-hq/Betty/wiki)
+- [Linus Torvalds on C vs. C++](http://harmful.cat-v.org/software/c++/linus) (*Look at only after you finish consuming the other resources*)
 
 **man or help**:
 
@@ -29,7 +29,7 @@ Description
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/GEjg-T3E5s_G9FeK4Idz5A), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -74,8 +74,8 @@ At the end of this project, you are expected to be able to [explain to anyone](/
 
 To run the Betty linter just with command `betty <filename>`:
 
-- Go to the [Betty](/rltoken/rZaN7lEaiI2xs60Xknp2CA) repository
-- Clone the [repo](/rltoken/rZaN7lEaiI2xs60Xknp2CA) to your local machine
+- Go to the [Betty](https://github.com/hs-hq/Betty) repository
+- Clone the [repo](https://github.com/hs-hq/Betty) to your local machine
 - `cd` into the Betty directory
 - Install the linter with `sudo ./install.sh`
 - `emacs` or `vi` a new file called `betty`, and copy the script below:

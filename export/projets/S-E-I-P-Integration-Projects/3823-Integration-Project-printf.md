@@ -17,7 +17,7 @@ This project is not about “replicating” `printf` line by line, but about **u
 
 **Read or watch**:
 
-- [Secrets of printf](/rltoken/sL9Yayp_iDeR9slrQtPqYQ)
+- [Secrets of printf](../../ressources-intranet/3de9a7195cef.pdf)
 - **Group Projects** concept page (*Don't forget to read this*)
 - **Flowcharts** concept page
 
@@ -144,6 +144,8 @@ alex@ubuntu:~/c/printf$
                 Not specific to one task
                   I'm not going anywhere. You can print that wherever you want to. I'm here and I'm a Spur for life
                   Education is when you read the fine print. Experience is what you get if you don't
+                  With a face like mine, I do better in print
+                  What one has not experienced, one will never understand in print
 
               What kind of problem is it?
 
@@ -292,15 +294,166 @@ alex@ubuntu:~/c/printf$
 
     ×Recommended Sandboxes
 
+      2. With a face like mine, I do better in print
+
+              #advanced
+
+    Handle the following custom conversion specifiers:
+
+- `b`: the unsigned int argument is converted to binary
+
+```
+alex@ubuntu:~/c/printf$ cat main.c
+#include "main.h"
+
+/**
+ * main - Entry point
+ *
+ * Return: Always 0
+ */
+int main(void)
+{
+	_printf("%b\n", 98);
+	return (0);
+}
+alex@ubuntu:~/c/printf$ gcc -Wall -Wextra -Werror -pedantic -std=gnu89 main.c
+alex@ubuntu:~/c/printf$ ./a.out
+1100010
+alex@ubuntu:~/c/printf$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-printf
+
+      Score of the task
+
+              0
+
+            /80
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                2. With a face like mine, I do better in print
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "2. With a face like mine, I do better in print"
+
+    ×Recommended Sandboxes
+
+      3. What one has not experienced, one will never understand in print
+
+              #advanced
+
+    Handle the following conversion specifiers:
+
+- `u`
+- `o`
+- `x`
+- `X`
+- You don't have to handle the flag characters
+- You don't have to handle field width
+- You don't have to handle precision
+- You don't have to handle the length modifiers
+
+        Repo:
+
+          GitHub repository: holbertonschool-printf
+
+      Score of the task
+
+              0
+
+            /77
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                3. What one has not experienced, one will never understand in print
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "3. What one has not experienced, one will never understand in print"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
 
                   1
 
-            Task 0 of 1
+                  2
 
-      Done with the mandatory tasks? Unlock 2 advanced tasks now!
+                  3
+
+            Task 2 of 3
 
                        Previous project
 
@@ -319,5 +472,17 @@ alex@ubuntu:~/c/printf$
               1. Education is when you read the fine print. Experience is what you get if you don't
 
                   24/24
+
+              2. With a face like mine, I do better in print
+
+                  Advanced
+
+                  0/80
+
+              3. What one has not experienced, one will never understand in print
+
+                  Advanced
+
+                  0/77
 
         ×Recommended User container

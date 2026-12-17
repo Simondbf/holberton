@@ -14,13 +14,13 @@ Description
 
 **Read or watch**:
 
-- [Linked Lists](/rltoken/cg9u72K8oC40BifREzmx0g)
-- [Google](/rltoken/cOmrDflypepm1-sgGIXjNA)
-- [Youtube](/rltoken/6CP1oqEpl5hd1j18fusEEQ)
+- [Linked Lists](https://www.youtube.com/watch?v=udapt4FGY20&feature=youtu.be&t=2m10s)
+- [Google](https://www.google.com/#q=linked+lists)
+- [Youtube](https://www.youtube.com/results?search_query=linked+lists)
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/QoooFrklQh-pD3PEjxV8cA), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -155,6 +155,7 @@ typedef struct list_s
                   Add node
                   Add node at the end
                   Free list
+                  The Hare and the Tortoise
 
               What kind of problem is it?
 
@@ -793,6 +794,93 @@ julien@ubuntu:~/Singly linked lists$
 
     ×Recommended Sandboxes
 
+      5. The Hare and the Tortoise
+
+              #advanced
+
+    ![img](https://s3.eu-west-3.amazonaws.com/hbtn.intranet/uploads/medias/2020/9/de3291ccf5b255fff6ce37bfde7a13f481e7ed0c.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA4MYA5JM5DUTZGMZG%2F20261217%2Feu-west-3%2Fs3%2Faws4_request&X-Amz-Date=20261217T103504Z&X-Amz-Expires=345600&X-Amz-SignedHeaders=host&X-Amz-Signature=9efde9a54df14ecb01073c199b498e8cb727eaa4789213f31ee623667c37a08f)
+
+Write a function that prints `You're beat! and yet, you must allow,\nI bore my house upon my back!\n` before the `main` function is executed.
+
+- You are allowed to use the `printf` function
+
+```
+julien@ubuntu:~/Singly linked lists$ cat 100-main.c
+#include <stdio.h>
+
+/**
+ * main - check the code
+ *
+ * Return: Always 0.
+ */
+int main(void)
+{
+	printf("(A tortoise, having pretty good sense of a hare's nature, challenges one to a race.)\n");
+	return (0);
+}
+julien@ubuntu:~/$ gcc -Wall -pedantic -Werror -Wextra -std=gnu89 100-main.c 100-first.c -o first
+julien@ubuntu:~/$ ./first
+You're beat! and yet, you must allow,
+I bore my house upon my back!
+(A tortoise, having pretty good sense of a hare's nature, challenges one to a race.)
+julien@ubuntu:~/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-low_level_programming
+            Directory: singly_linked_lists
+            File: 100-first.c
+
+      Score of the task
+
+              0
+
+            /7
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                5. The Hare and the Tortoise
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "5. The Hare and the Tortoise"
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -805,9 +893,9 @@ julien@ubuntu:~/Singly linked lists$
 
                   4
 
-            Task 4 of 4
+                  5
 
-      Done with the mandatory tasks? Unlock 1 advanced task now!
+            Task 4 of 5
 
                        Previous project
 
@@ -838,5 +926,11 @@ julien@ubuntu:~/Singly linked lists$
               4. Free list
 
                   5.2/8
+
+              5. The Hare and the Tortoise
+
+                  Advanced
+
+                  0/7
 
         ×Recommended User container

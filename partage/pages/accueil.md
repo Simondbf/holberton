@@ -13,7 +13,7 @@ Your learning path
 
                 S.E.I.P. - Advanced Topics
 
-            C - Sorting algorithms & Big O
+            C - Simple Shell
 
             Current project
 
@@ -29,16 +29,14 @@ Your learning path
 
                             My score
 
-                            My score: 95%
+                            My score: 100%
 
                       Details
 
-                      Projects 0/42
+                      Projects 0/4
 
                             100%
 
-                      Tasks 0/405
+                      Tasks 0/40
 
-                            79%
-
-                          Technical average: 94.57%
+                            35%

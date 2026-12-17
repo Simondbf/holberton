@@ -24,10 +24,10 @@ By the end of this project, learners will be able to:
 
 ### Resources
 
-* [Scratch Wiki – Sensing Blocks](/rltoken/OPSKXv0ric1ixtu612O50w)
-* [Scratch Wiki – Motion Blocks](/rltoken/2dAYmn1c7PsQKS0NxFf-Cw)
-* [Scratch Wiki – Operators (Conditions)](/rltoken/rxG7e6MZbdxi1FccL-mX-g)
-* [Scratch Wiki – Direction and Point Towards](/rltoken/raNx3Lzb8X5Qg5O-JbBm-Q)
+* [Scratch Wiki – Sensing Blocks](https://en.scratch-wiki.info/wiki/Sensing_Blocks)
+* [Scratch Wiki – Motion Blocks](https://en.scratch-wiki.info/wiki/Motion_Blocks)
+* [Scratch Wiki – Operators (Conditions)](https://en.scratch-wiki.info/wiki/Operators_Blocks)
+* [Scratch Wiki – Direction and Point Towards](https://en.scratch-wiki.info/wiki/Point_Towards_%28%29)
 
     Tasks
 
@@ -70,8 +70,8 @@ Every interactive program needs a controlled environment. In this task, you’ll
 
 **References:**
 
-* [Scratch Wiki – Stage](/rltoken/SqtDxHS-4HCQ4bVeRVBySA)
-* [Scratch Wiki – Sprite Management](/rltoken/PI-Y07WOWwHhAwcc8Dplhw)
+* [Scratch Wiki – Stage](https://en.scratch-wiki.info/wiki/Stage)
+* [Scratch Wiki – Sprite Management](https://en.scratch-wiki.info/wiki/Sprites)
 
 **Instructions:**
 
@@ -112,8 +112,8 @@ You’ll use `forever` and `point towards [mouse pointer]` blocks to make your s
 
 **References:**
 
-* [Scratch Wiki – Point Towards (Block)](/rltoken/Z5KVf7jcKCFPSHsoe1nDRQ)
-* [Scratch Wiki – Forever Loop](/rltoken/FvD_9nVeVmj6gv4we9yk5Q)
+* [Scratch Wiki – Point Towards (Block)](https://en.scratch-wiki.info/wiki/Point_towards_%28%29)
+* [Scratch Wiki – Forever Loop](https://en.scratch-wiki.info/wiki/Forever_%28block%29)
 
 **Instructions:**
 
@@ -159,7 +159,7 @@ You’ll use the `if on edge, bounce` block — an introduction to **boundary ma
 
 **References:**
 
-* [Scratch Wiki – Edge Detection](/rltoken/548aG2IrLfoX6l8QttYHbQ)
+* [Scratch Wiki – Edge Detection](https://en.scratch-wiki.info/wiki/If_on_Edge,_Bounce)
 
 **Instructions:**
 
@@ -201,8 +201,8 @@ You’ll make the sprite respond when it gets close to the mouse — similar to 
 
 **References:**
 
-* [Scratch Wiki – Distance to (Block)](/rltoken/u35sW15FH44_MR1dTinNHw)
-* [Scratch Wiki – If Block](/rltoken/W0XsHCp-KqF95tFL6x37zA)
+* [Scratch Wiki – Distance to (Block)](https://en.scratch-wiki.info/wiki/Distance_to_%28%29)
+* [Scratch Wiki – If Block](https://en.scratch-wiki.info/wiki/If_%28%29)
 
 **Instructions:**
 
@@ -246,7 +246,7 @@ Adding randomness simulates more natural or unpredictable movement, helping intr
 
 **References:**
 
-* [Scratch Wiki – Pick Random (Block)](/rltoken/F9AWQwNbicZFoCXIT2wV5A)
+* [Scratch Wiki – Pick Random (Block)](https://en.scratch-wiki.info/wiki/Pick_Random_%28%29_to_%28%29)
 
 **Instructions:**
 
@@ -287,7 +287,7 @@ This challenge introduces **multi-agent interaction**. You’ll apply all previo
 
 **References:**
 
-* [Scratch Wiki – Cloning and Multi-Sprite Interaction](/rltoken/PC3Gqwpix1tr1Cs8llg7bw)
+* [Scratch Wiki – Cloning and Multi-Sprite Interaction](https://en.scratch-wiki.info/wiki/Cloning)
 
 **Instructions:**
 

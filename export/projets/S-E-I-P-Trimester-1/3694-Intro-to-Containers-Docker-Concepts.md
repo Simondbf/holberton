@@ -51,30 +51,30 @@ The following resources are recommended for research and reference:
 ### **Official Documentation**
 
 * Docker Overview:
-  [https://docs.docker.com/get-started/overview/](/rltoken/CWf0UEavtbjb1-dwKxsllw)
+  [https://docs.docker.com/get-started/overview/](https://docs.docker.com/get-started/overview/)
 * Docker Installation Guide:
-  [https://docs.docker.com/get-docker/](/rltoken/CaEBI3VtsbmsMJWtrgSyDA)
+  [https://docs.docker.com/get-docker/](https://docs.docker.com/get-docker/)
 * Docker Command-Line Reference:
-  [https://docs.docker.com/engine/reference/commandline/docker/](/rltoken/E3xmzS-z8m0v2wN6OxLd9A)
+  [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)
 * Dockerfile Reference:
-  [https://docs.docker.com/engine/reference/builder/](/rltoken/1KjrU3Qd23EW1wGTfRRC_Q)
+  [https://docs.docker.com/engine/reference/builder/](https://docs.docker.com/engine/reference/builder/)
 
 ### **Storage and Persistence**
 
 * Docker Storage Overview:
-  [https://docs.docker.com/storage/](/rltoken/MZl5aqsg4i5AtoAkIMcLQQ)
+  [https://docs.docker.com/storage/](https://docs.docker.com/storage/)
 * Docker Volumes Documentation:
-  [https://docs.docker.com/storage/volumes/](/rltoken/8AnTybE7wedHkWJUgifing)
+  [https://docs.docker.com/storage/volumes/](https://docs.docker.com/storage/volumes/)
 
 ### **Images and Layers**
 
 * Images, Containers, and Storage Drivers:
-  [https://docs.docker.com/storage/storagedriver/](/rltoken/yUzh9mddjR5YOMZF7OoqnQ)
+  [https://docs.docker.com/storage/storagedriver/](https://docs.docker.com/storage/storagedriver/)
 
 ### **Supplementary Reading**
 
 * Containers vs. Virtual Machines (conceptual comparison):
-  [https://www.redhat.com/en/topics/containers/containers-vs-vms](/rltoken/BTKBJqzlvgq0srN1bVnE1Q)
+  [https://www.redhat.com/en/topics/containers/containers-vs-vms](https://www.redhat.com/en/topics/containers/containers-vs-vms)
 
 You are expected to use these resources to **investigate, verify, and reason** about container behavior rather than relying on surface-level explanations.
 
@@ -463,7 +463,7 @@ Install Docker Desktop and verify that both the application and the command-line
 
 1. Download Docker Desktop for your operating system using the official documentation:
 
-   * [https://docs.docker.com/get-docker/](/rltoken/CaEBI3VtsbmsMJWtrgSyDA)
+   * [https://docs.docker.com/get-docker/](https://docs.docker.com/get-docker/)
 
 2. Complete the installation according to your platform’s requirements.
    Ensure that Docker Desktop launches successfully and shows that the Docker Engine is running (e.g., the status indicator is green or shows “Running”).

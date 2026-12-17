@@ -8,12 +8,12 @@ Description
 
 **Read or watch**:
 
-- [Expansions](/rltoken/qvjamZX_aoZmdZOiEapxzw)
-- [Shell Arithmetic](/rltoken/CuAnsjJ9mg_y-zBVwmn7mg)
-- [Variables](/rltoken/vjgJv9-2mvkhoMT05Mk-VA)
-- [Shell initialization files](/rltoken/0DxDIIG_UpoM7cKGhsuVWw)
-- [The alias Command](/rltoken/xiCCKpPNQRbFa1O4kvWgQA)
-- [Technical Writing](/rltoken/Q8zTND7LWon8lD__raFNUw)
+- [Expansions](http://linuxcommand.org/lc3_lts0080.php)
+- [Shell Arithmetic](https://www.gnu.org/software/bash/manual/html_node/Shell-Arithmetic.html)
+- [Variables](https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_02.html)
+- [Shell initialization files](https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_01.html)
+- [The alias Command](https://www.linfo.org/alias.html)
+- [Technical Writing](../../ressources-intranet/6ccaca3a6b55.pdf)
 
 **man or help**:
 
@@ -29,7 +29,7 @@ Description
 
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to [explain to anyone](/rltoken/CLvZslcIrGNiDBOI9u7HHA), __without the help of Google__:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), __without the help of Google__:
 
 ### General
 
@@ -175,6 +175,10 @@ $
                   Combination
                   Floats
                   Decimal to Hexadecimal
+                  What happens when you type ls *.c
+                  Everyone is a proponent of strong encryption
+                  The eggs of the brood need to be an odd number
+                  I'm an instant star. Just add water and stir.
 
               What kind of problem is it?
 
@@ -1282,6 +1286,315 @@ julien@production-503e7013:~/$
 
     ×Recommended Sandboxes
 
+      15. What happens when you type ls *.c
+
+              #advanced
+
+    Write a blog post describing step by step what happens when you type `ls *.c` and hit Enter in your shell.
+Try to explain every step you know of, and give examples. A total beginner should understand what you have written.
+
+- Have at least one picture, at the top of the blog post
+- Publish your blog post on Medium or LinkedIn
+- Share your blog post at least on LinkedIn
+- Write professionally and intelligibly
+- Please, remember that these blogs must be written in English to further your technical ability in a variety of settings
+
+***Remember, future employers will see your articles; take this seriously, and produce something that will be an asset to your future***
+
+When done, please add all urls below (blog post, LinkedIn post, etc.)
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: init_files_variables_and_expansions
+
+      Score of the task
+
+              0
+
+            /13
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+           QA Review
+
+                ×
+                15. What happens when you type ls *.c
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+          Add URLs here:
+
+                Save
+
+        ×
+        Students who are done with "15. What happens when you type ls *.c"
+
+      16. Everyone is a proponent of strong encryption
+
+              #advanced
+
+    Write a script that encodes and decodes text using the rot13 encryption. Assume ASCII.
+
+```
+julien@production-503e7013:~/shell/fun_with_the_shell$ cat quote
+"Everyone is a proponent of strong encryption."
+- Dorothy E. Denning
+julien@production-503e7013:~/shell/fun_with_the_shell$ ./15-rot13 < quote
+"Rirelbar vf n cebcbarag bs fgebat rapelcgvba."
+- Qbebgul R. Qraavat
+julien@production-503e7013:~/shell/fun_with_the_shell$
+
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: init_files_variables_and_expansions
+            File: 15-rot13
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                16. Everyone is a proponent of strong encryption
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "16. Everyone is a proponent of strong encryption"
+
+    ×Recommended Sandboxes
+
+      17. The eggs of the brood need to be an odd number
+
+              #advanced
+
+    Write a script that prints every other line from the input, starting with the first line.
+
+```
+ubuntu@ip-172-31-63-244:/$ \ls -1
+bin
+boot
+dev
+etc
+home
+initrd.img
+lib
+lib32
+lib64
+libx32
+lost+found
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+t
+#t#
+t~
+tmp
+usr
+var
+vmlinuz
+whoareyou
+ubuntu@ip-172-31-63-244:/$ \ls -1 | ./c-odd
+bin
+dev
+home
+lib
+lib64
+lost+found
+mnt
+proc
+run
+srv
+t
+t~
+usr
+vmlinuz
+ubuntu@ip-172-31-63-244:/$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: init_files_variables_and_expansions
+            File: 16-odd
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                17. The eggs of the brood need to be an odd number
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "17. The eggs of the brood need to be an odd number"
+
+    ×Recommended Sandboxes
+
+      18. I'm an instant star. Just add water and stir.
+
+              #advanced
+
+    Write a shell script that adds the two numbers stored in the environment variables `WATER`  and `STIR`  and prints the result.
+
+- `WATER`  is in base `water`
+- `STIR`  is in base `stir.`
+- The result should be in base `bestchol`
+
+```
+julien@production-503e7013:~$ export WATER="ewwatratewa"
+julien@production-503e7013:~$ export STIR="ti.itirtrtr"
+julien@production-503e7013:~$ ./17-water_and_stir
+shtbeolhc
+julien@production-503e7013:~$
+```
+
+        Repo:
+
+          GitHub repository: holbertonschool-shell
+            Directory: init_files_variables_and_expansions
+            File: 17-water_and_stir
+
+      Score of the task
+
+              0
+
+            /5
+
+              pts
+
+              0.0%
+
+               0 correction requests
+
+      My GitHub
+
+       Connect GitHub
+
+        Connect as:
+
+        Disconnect
+
+      Repository
+
+        Select a repository…
+
+      Folder (optional)
+
+               Run the correction
+
+               Get a sandbox
+
+               QA Review
+
+                ×
+                18. I'm an instant star. Just add water and stir.
+
+                        Commit used:
+
+                            User:  ---
+                            URL: Click here
+                            ID: ---
+                            Author: ---
+                            Subject: ---
+                            Date: ---
+
+        ×
+        Students who are done with "18. I'm an instant star. Just add water and stir."
+
+    ×Recommended Sandboxes
+
             Tasks list
 
                   0
@@ -1314,9 +1627,15 @@ julien@production-503e7013:~/$
 
                   14
 
-            Task 0 of 14
+                  15
 
-      Done with the mandatory tasks? Unlock 4 advanced tasks now!
+                  16
+
+                  17
+
+                  18
+
+            Task 15 of 18
 
                        Previous project
 
@@ -1387,5 +1706,29 @@ julien@production-503e7013:~/$
               14. Decimal to Hexadecimal
 
                   5/5
+
+              15. What happens when you type ls *.c
+
+                  Advanced
+
+                  0/13
+
+              16. Everyone is a proponent of strong encryption
+
+                  Advanced
+
+                  0/5
+
+              17. The eggs of the brood need to be an odd number
+
+                  Advanced
+
+                  0/5
+
+              18. I'm an instant star. Just add water and stir.
+
+                  Advanced
+
+                  0/5
 
         ×Recommended User container

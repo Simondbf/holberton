@@ -41,9 +41,9 @@ These exercises will give you the confidence needed to begin writing actual code
 
 You may use these resources to support your understanding of algorithms and pseudocode:
 
-* [GeeksForGeeks — Introduction to Algorithms](/rltoken/EKRKEkVMzqfrDQ5Tf6wjWQ)
-* [CodeLucky — What is an Algorithm?](/rltoken/j1upE-ewQfHzpJGiZ5m2pQ)
-* [SchmidScience — A Beginner’s Guide to Computer Science Pseudocode](/rltoken/8D2lmsagtK_x3cPTUhH9HA)
+* [GeeksForGeeks — Introduction to Algorithms](https://www.geeksforgeeks.org/dsa/introduction-to-algorithms/)
+* [CodeLucky — What is an Algorithm?](https://codelucky.com/algorithms/)
+* [SchmidScience — A Beginner’s Guide to Computer Science Pseudocode](https://schmidscience.com/a-beginner-s-guide-to-computer-science-pseudocode.html)
 
 These resources help you understand why we use pseudocode and how algorithms are built.
 
